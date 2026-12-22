@@ -1,0 +1,430 @@
+generated_at: "2026-12-18T16:12:40Z"
+complete: Y
+fields:
+  RecordGenerationDate:
+    master_field: null
+    confidence: 0.9
+    reason: Run-time record generation timestamp; not held in master data
+  PharmCode:
+    master_field: patient_journey.pharmcode
+    confidence: 0.9
+    reason: Pharmacy code field maps to patient_journey.pharmcode per convention
+  PharmNPI:
+    master_field: accounts.npi
+    confidence: 0.95
+    reason: NPI of dispensing pharmacy
+  transType:
+    master_field: product.transtype
+    confidence: 0.95
+    reason: Transaction type COM/PAP/BRG
+  spTransactionId:
+    master_field: null
+    confidence: 0.9
+    reason: Transaction identifier, not in master data
+  transSeq:
+    master_field: null
+    confidence: 0.95
+    reason: Restatement sequence number, not in master data
+  RefSource:
+    master_field: patients.source
+    confidence: 0.85
+    reason: Referral source e.g. Direct/Hub
+  RefDate:
+    master_field: null
+    confidence: 0.8
+    reason: Referral received date, no master field holds it
+  hubPatientId:
+    master_field: null
+    confidence: 0.7
+    reason: Hub patient ID; master patients.id is an internal key, not hub ID
+    review: true
+  spPatientId:
+    master_field: patients.id
+    confidence: 0.6
+    reason: Pharmacy-level patient identifier maps to patient id
+    review: true
+  PatLastName:
+    master_field: patients.lname
+    confidence: 0.98
+    reason: Patient last name
+  PatFirstName:
+    master_field: patients.fname
+    confidence: 0.98
+    reason: Patient first name
+  PatDOB:
+    master_field: patients.dob
+    confidence: 0.98
+    reason: Patient date of birth
+  PatGender:
+    master_field: patients.gender
+    confidence: 0.98
+    reason: Patient gender
+  PatAddr1:
+    master_field: patients.addr1
+    confidence: 0.98
+    reason: Patient address line 1
+  PatAddr2:
+    master_field: patients.addr2
+    confidence: 0.97
+    reason: Patient address line 2
+  PatCity:
+    master_field: patients.city
+    confidence: 0.98
+    reason: Patient city
+  PatState:
+    master_field: patients.state
+    confidence: 0.98
+    reason: Patient state
+  PatZip:
+    master_field: patients.zip
+    confidence: 0.98
+    reason: Patient zip
+  PatPhone:
+    master_field: patients.phone
+    confidence: 0.97
+    reason: Patient phone
+  Dx1Code:
+    master_field: dxcode.dxcode
+    instance: 1
+    confidence: 0.97
+    reason: Primary diagnosis code
+  Dx2Code:
+    master_field: dxcode.dxcode
+    instance: 2
+    confidence: 0.97
+    reason: Secondary diagnosis code
+  StatusDate:
+    master_field: null
+    confidence: 0.85
+    reason: Status activity timestamp; no master date field
+  StatusCode:
+    master_field: patient_journey.statuscode
+    confidence: 0.92
+    reason: Explicit status code column
+  SubStatus:
+    master_field: patient_journey.substatuscode
+    confidence: 0.85
+    reason: Sub-status code per description; explicit code column
+  hipaaAuthStatus:
+    master_field: patients.hipaa
+    confidence: 0.93
+    reason: HIPAA authorization indicator
+  hipaaAuthDate:
+    master_field: null
+    confidence: 0.85
+    reason: No HIPAA date field in master
+  PresLastName:
+    master_field: prescriber.lname
+    confidence: 0.98
+    reason: Prescriber last name
+  PresFirstName:
+    master_field: prescriber.fname
+    confidence: 0.98
+    reason: Prescriber first name
+  PresAddr1:
+    master_field: prescriber.addr1
+    confidence: 0.98
+    reason: Prescriber address line 1
+  PresAddr2:
+    master_field: prescriber.addr2
+    confidence: 0.95
+    reason: Prescriber address line 2
+  PresCity:
+    master_field: prescriber.city
+    confidence: 0.96
+    reason: Prescriber city
+  PresState:
+    master_field: prescriber.state
+    confidence: 0.96
+    reason: Prescriber state
+  PresZip:
+    master_field: prescriber.zip
+    confidence: 0.95
+    reason: Prescriber zip
+  PresPhone:
+    master_field: prescriber.phone
+    confidence: 0.95
+    reason: Prescriber phone
+  PresFax:
+    master_field: prescriber.fax
+    confidence: 0.95
+    reason: Prescriber fax
+  PresNPI:
+    master_field: prescriber.npi
+    confidence: 0.96
+    reason: Prescriber NPI
+  PresDEA:
+    master_field: prescriber.dea
+    confidence: 0.96
+    reason: Prescriber DEA
+  PresSLN:
+    master_field: prescriber.sln
+    confidence: 0.96
+    reason: Prescriber state license number
+  presSpecialty:
+    master_field: prescriber.speciality
+    confidence: 0.95
+    reason: Prescriber specialty
+  FacilityName:
+    master_field: null
+    confidence: 0.4
+    reason: Prescriber facility name not held in master; accounts.name is the pharmacy, not the facility
+    review: true
+  ContactName:
+    master_field: null
+    confidence: 0.5
+    reason: Office contact name has no master field
+    review: true
+  RxDate:
+    master_field: null
+    confidence: 0.6
+    reason: Rx written date not in master
+    review: true
+  RxNumber:
+    master_field: null
+    confidence: 0.6
+    reason: Encrypted Rx number not in master
+    review: true
+  RxRefills:
+    master_field: null
+    confidence: 0.6
+    reason: Refills allowed not in master
+    review: true
+  RxFill:
+    master_field: null
+    confidence: 0.85
+    reason: Fill number is not held in master data
+  RefillRemaining:
+    master_field: null
+    confidence: 0.85
+    reason: Refills remaining not in master data
+  DAW:
+    master_field: null
+    confidence: 0.9
+    reason: Leave blank; no master field
+  NDCNumber:
+    master_field: product.ndc
+    confidence: 0.97
+    reason: Product NDC
+  Medication:
+    master_field: product.medication
+    confidence: 0.95
+    reason: Product name
+  Quantity:
+    master_field: product.quantity
+    confidence: 0.97
+    reason: Product quantity
+  UnitMeasure:
+    master_field: product.unitmeasure
+    confidence: 0.97
+    reason: Unit of measure
+  DaySupply:
+    master_field: product.daysupply
+    confidence: 0.97
+    reason: Days supply
+  MaterialsSent:
+    master_field: null
+    confidence: 0.9
+    reason: Leave blank; no master field
+  ShipDate:
+    master_field: null
+    confidence: 0.85
+    reason: Shipping date not in master data
+  productLot:
+    master_field: null
+    confidence: 0.9
+    reason: Lot number not in master data
+  shipCarrier:
+    master_field: null
+    confidence: 0.92
+    reason: Shipping info not in master data
+  shipTrackingNum:
+    master_field: null
+    confidence: 0.93
+    reason: Tracking number not in master data
+  prevOthProdDisp:
+    master_field: null
+    confidence: 0.92
+    reason: Leave blank; no master field
+  Primary_CoverageType:
+    master_field: payer.coverage
+    instance: 1
+    confidence: 0.93
+    reason: Primary payer coverage type M/P/A/C
+    review: true
+  Primary_PayerName:
+    master_field: payer.name
+    instance: 1
+    confidence: 0.95
+    reason: Primary payer name
+    review: true
+  Primary_PayerType:
+    master_field: payer.type
+    instance: 1
+    confidence: 0.95
+    reason: Primary payer type
+  Medicare:
+    master_field: null
+    confidence: 0.6
+    reason: Medicare Part D indicator is not held in master data; payer.type is not a Y/N flag
+    review: true
+  PARequirements:
+    master_field: null
+    confidence: 0.9
+    reason: Free-text PA requirements not in master
+  Primary_PBM_Name:
+    master_field: payer.name
+    instance: 1
+    confidence: 0.6
+    reason: PBM name held in payer.name for pharmacy coverage; no separate PBM name column
+    review: true
+  Primary_PBM_BIN:
+    master_field: payer.bin
+    instance: 1
+    confidence: 0.95
+    reason: BIN of primary payer
+  Primary_PBM_PCN:
+    master_field: payer.pcn
+    instance: 1
+    confidence: 0.95
+    reason: PCN of primary payer
+  Primary_PBM_GroupId:
+    master_field: payer.groupid
+    instance: 1
+    confidence: 0.95
+    reason: Group ID of primary payer
+  Primary_PBM_PlanID:
+    master_field: null
+    confidence: 0.8
+    reason: No plan ID column in master
+  Secondary_CoverageType:
+    master_field: payer.coverage
+    instance: 2
+    confidence: 0.95
+    reason: Coverage type M/P/A/C for secondary payer
+  Secondary_PayerName:
+    master_field: payer.name
+    instance: 2
+    confidence: 0.95
+    reason: Secondary payer name
+    review: true
+  Secondary_PBM_Name:
+    master_field: payer.name
+    instance: 2
+    confidence: 0.5
+    reason: No separate PBM name column; payer.name instance 2
+    review: true
+  Secondary_PayerType:
+    master_field: payer.type
+    instance: 2
+    confidence: 0.95
+    reason: Secondary payer type
+  Secondary_PBM_BIN:
+    master_field: payer.bin
+    instance: 2
+    confidence: 0.95
+    reason: BIN of secondary payer
+  Secondary_PBM_PCN:
+    master_field: payer.pcn
+    instance: 2
+    confidence: 0.95
+    reason: PCN of secondary payer
+  Secondary_PBM_GroupId:
+    master_field: payer.groupid
+    instance: 2
+    confidence: 0.9
+    reason: Secondary PBM group number maps to payer group id, instance 2
+  Secondary_PBM_PlanID:
+    master_field: null
+    confidence: 0.6
+    reason: No plan ID column in payer master fields
+    review: true
+  Tertiary_CoverageType:
+    master_field: payer.coverage
+    instance: 3
+    confidence: 0.95
+    reason: Coverage type M/P/A, tertiary instance 3
+  Tertiary_PayerName:
+    master_field: payer.name
+    instance: 3
+    confidence: 0.95
+    reason: Tertiary payer name
+    review: true
+  Tertiary_PayerType:
+    master_field: payer.type
+    instance: 3
+    confidence: 0.95
+    reason: Tertiary payer type
+  Tertiary_PBM_Name:
+    master_field: payer.name
+    instance: 3
+    confidence: 0.6
+    reason: PBM name held in payer name, tertiary
+    review: true
+  Tertiary_PBM_BIN:
+    master_field: payer.bin
+    instance: 3
+    confidence: 0.95
+    reason: Tertiary BIN
+  Tertiary_PBM_PCN:
+    master_field: payer.pcn
+    instance: 3
+    confidence: 0.95
+    reason: Tertiary PCN
+  Tertiary_PBM_GroupId:
+    master_field: payer.groupid
+    instance: 3
+    confidence: 0.95
+    reason: Tertiary group id
+  Tertiary_PBM_PlanID:
+    master_field: null
+    confidence: 0.6
+    reason: No plan ID column in master
+    review: true
+  ClaimType:
+    master_field: payer.coverage
+    instance: 1
+    confidence: 0.8
+    reason: Correlates with primary coverage type
+    review: true
+  PlanPaidAmt:
+    master_field: null
+    confidence: 0.95
+    reason: Claim amount not held in master
+  PatCopay:
+    master_field: null
+    confidence: 0.95
+    reason: Copay amount not in master
+  CopayAssistAmount:
+    master_field: null
+    confidence: 0.95
+    reason: Assistance amount not in master
+  OthPayerAmt:
+    master_field: null
+    confidence: 0.95
+    reason: Other payer amount not in master
+  XferPharmName:
+    master_field: accounts.name
+    confidence: 0.55
+    reason: Name of the pharmacy receiving the transfer; accounts.name is the only pharmacy name field, though the receiving pharmacy may not be the dispensing one.
+    review: true
+  Dosage:
+    master_field: null
+    confidence: 0.85
+    reason: Rx dosage instructions are not held in product or any other master table.
+  Primary_PlanName:
+    master_field: payer.name
+    instance: 1
+    confidence: 0.9
+    reason: Primary plan name maps to the payer name, instance 1.
+    review: true
+  Secondary_PlanName:
+    master_field: payer.name
+    instance: 2
+    confidence: 0.9
+    reason: Secondary plan name maps to the payer name, instance 2.
+    review: true
+  ShieldID:
+    master_field: null
+    confidence: 0.9
+    reason: Aggregator-generated encrypted ID; the master data has no equivalent.

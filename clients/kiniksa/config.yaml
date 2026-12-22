@@ -1,0 +1,42 @@
+client: kiniksa
+domain: healthcare
+ib_requirement: "C:\\Users\\RonakRathore\\OneDrive - ConcertAI\\Shared Documents - DA QA SharePoint\\data_forge_requirements\\kiniksa\\Kiniksa_Inbound_Extracts_Layout.xlsx"
+ob_requirement: "C:\\Users\\RonakRathore\\OneDrive - ConcertAI\\Shared Documents - DA QA SharePoint\\data_forge_requirements\\kiniksa\\Kiniksa_Outbound_Extracts_Layouts.xlsx"
+main_requirement: "C:\\Users\\RonakRathore\\OneDrive - ConcertAI\\Shared Documents - DA QA SharePoint\\data_forge_requirements\\kiniksa\\Kiniksa_Requirements.xlsx"
+product_details_sheet: "Product Details "
+status_map_sheet: status_map
+sp_pharmcodes:
+  - "TC"
+  - "OSI"
+  - "ATX"
+  - "CMK"
+  - "WSP"
+
+ib:
+  arcalyst:
+    sp_status:
+      WSP: Walgreens Daily Status
+      TC: TrialCard Daily Status
+      OSI: Orsini Daily Status
+      ATX: Accredo Daily Status
+      CMK: CVS Daily Status
+    control_total:
+      WSP: Walgreens Control Sale
+    inventory:
+      WSP: Walgreens Inventory
+    adherence:
+      WSP: Walgreens Adherence
+
+ob:
+  arcalyst:
+    - SP Transactions
+    - Control Total
+    - DX Code
+    - Plan Master
+    - Customer Master
+    - Customer Address
+    - Product Movement Aggregate
+    - Product Movement Detail
+    - Hub Transactions
+    - Patient Aggregate
+    - Sp Shipment & Dispense

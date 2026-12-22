@@ -1,0 +1,44 @@
+PRESCRIBER TEST CASES
+
+Task
+Create test cases that check how prescriber records from different sources are matched to the customer master (prescriber master) and its customer address, stamped in the staging files, and reported in the outbound files.
+
+Terms
+- Sources: the pharmcodes listed in the client config (sp_pharmcodes) and HUB. A pharmcode record is in its sp_status file; a HUB record is in the hub_status file.
+- customer master / customer address: inbound prescriber and prescriber address reference tables.
+- sp_status, hub_status: staging tables that hold the inbound records; each record is stamped with prescriber_id and prescriber_addrid.
+- outbound customer master / outbound customer address: tables sent to the client.
+- Prescriber data: take first name, last name, NPI and address from the generated valid data file for the pharmcode (and the HUB file when HUB is used). Never invent prescriber values. Change only the field the case states.
+
+Categories (use these labels exactly; 3 cases each, 12 total)
+1. EXACT_MATCH
+   - Records from the chosen sources carry a prescriber whose first name, last name, NPI and address match exactly an entry in the customer master and customer address.
+   - Confirm: records in sp_status and hub_status are stamped with the prescriber_id and prescriber_addrid of the customer master and customer address. One record for that prescriber is present in the outbound customer master and outbound customer address, associated with that prescriber_id and prescriber_addrid.
+   - Expected: the prescriber and address exist in the customer master, so they are associated with the right prescriber_id and prescriber_addrid; the link is present in the outbound tables.
+2. NPI_MISMATCH
+   - First name, last name and address match the customer master and customer address, but the NPI belongs to a different prescriber in the customer master.
+   - Confirm: stamping with prescriber_id and prescriber_addrid of the matching name/address entry; one record in outbound customer master and outbound customer address for that prescriber, associated with that prescriber_id.
+   - Expected: the wrong NPI does not affect the association with the correct prescriber_id; the prescriber and address exist in the customer master so they are associated.
+3. ADDRESS_MISMATCH
+   - First name, last name and NPI match the customer master, but the reported address differs from the customer address (for example a different city; also vary one other address field such as zip or address line 1 across cases).
+   - Confirm: stamping with prescriber_id and prescriber_addrid present in the customer master and customer address; one record in outbound customer master and outbound customer address, associated with that prescriber_id and prescriber_addrid.
+   - Expected: the prescriber and address exist in the customer master, so the association is made; the link is present in the outbound tables.
+4. NEW_ADDRESS
+   - One record per source, each for a different prescriber whose first name, last name and NPI match the customer master. All records report the same address, which is not in the customer address.
+   - Confirm: records in sp_status and hub_status are stamped with a unique prescriber_id for each prescriber; the prescriber_id / prescriber_addrid combination is unique for each prescriber/address combination. One record per prescriber in the outbound customer master and outbound customer address; each is associated with its prescriber_id; prescriber_addrid is NULL.
+   - Expected: the prescribers are in the customer master so they are associated with their prescriber_id; the address is not in the customer address, so only prescriber_id is populated and prescriber_addrid stays NULL.
+
+Sources per case
+- Pick 2 or 3 distinct pharmcodes from the client config sp_pharmcodes. Optionally add HUB; HUB is not always present.
+- Within each category at least one case includes HUB and at least one does not. Vary the combinations across cases and categories; do not repeat the same combination inside a category.
+- One input record per source. Use only pharmcodes that exist in the config.
+
+Output format
+- Pipe-delimited text. First line exactly: TCID|Category|Test_Description|Expected_Result
+- One case per line, 4 columns, no blank lines, no line breaks inside a column.
+- TCID: TC001, TC002, ... sequential across the output.
+- Category: one of the 4 labels above.
+- Test_Description: the input records (source, which prescriber values are used and what is changed) and the confirmations, in plain sentences. Name the sources (e.g. CMK, WSP, HUB).
+- Expected_Result: the expected outcome in plain sentences.
+- Text must not contain the pipe character; replace it with "/". No markdown, no code fences, no commentary before or after the table.
+- 12 rows (3 per category), ordered by category 1 to 4.

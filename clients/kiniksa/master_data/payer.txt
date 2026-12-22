@@ -1,0 +1,1 @@
+id|uuid_id|coverage|name|type|bin|pcn|groupid

@@ -1,0 +1,269 @@
+id|category|category_desc|status|substatus|statuscode|substatuscode|pharmcode
+1|C01|Patient never responds — SP makes 3+ contact attempts then returns to authorized designee|PENDING|NEW|PD|NE01|ALL
+2|C01|Patient never responds — SP makes 3+ contact attempts then returns to authorized designee|PENDING|BENEFITS|PD|BE02|ALL
+3|C01|Patient never responds — SP makes 3+ contact attempts then returns to authorized designee|PENDING|PATIENT_CONT|PD|PA03|ALL
+4|C01|Patient never responds — SP makes 3+ contact attempts then returns to authorized designee|CANCELLED|PATIENT_RESP|CA|PA04|ALL
+5|C02|Patient opts out after PA obtained — chooses not to fill with SP|PENDING|NEW|PD|NE01|ALL
+6|C02|Patient opts out after PA obtained — chooses not to fill with SP|PENDING|BENEFITS|PD|BE02|ALL
+7|C02|Patient opts out after PA obtained — chooses not to fill with SP|PENDING|PRIORAUTH|PD|PR05|ALL
+8|C02|Patient opts out after PA obtained — chooses not to fill with SP|CANCELLED|PATIENT_END|CA|PA06|ALL
+9|C03|PA denied, SP appeals, appeal fails — insurance cannot be secured|PENDING|NEW|PD|NE01|ALL
+10|C03|PA denied, SP appeals, appeal fails — insurance cannot be secured|PENDING|BENEFITS|PD|BE02|ALL
+11|C03|PA denied, SP appeals, appeal fails — insurance cannot be secured|PENDING|PRIORAUTH|PD|PR05|ALL
+12|C03|PA denied, SP appeals, appeal fails — insurance cannot be secured|DENIED|PRIORAUTH|DN|PR05|ALL
+13|C03|PA denied, SP appeals, appeal fails — insurance cannot be secured|PENDING|APPEAL|PD|AP07|ALL
+14|C03|PA denied, SP appeals, appeal fails — insurance cannot be secured|CANCELLED|INSURANCE_DENIED|CA|IN08|ALL
+15|C04|Financial barrier — copay assistance explored but patient still cannot afford OOP cost|PENDING|NEW|PD|NE01|ALL
+16|C04|Financial barrier — copay assistance explored but patient still cannot afford OOP cost|PENDING|BENEFITS|PD|BE02|ALL
+17|C04|Financial barrier — copay assistance explored but patient still cannot afford OOP cost|PENDING|PATIENT_FINA|PD|PA09|ALL
+18|C04|Financial barrier — copay assistance explored but patient still cannot afford OOP cost|PENDING|COPAY_ASSIST|PD|CO10|ALL
+19|C04|Financial barrier — copay assistance explored but patient still cannot afford OOP cost|CANCELLED|PATIENT_FINA|CA|PA09|ALL
+20|C05|SP is out-of-network — cannot service under patient benefits; transferred to in-network SP|PENDING|NEW|PD|NE01|ALL
+21|C05|SP is out-of-network — cannot service under patient benefits; transferred to in-network SP|PENDING|BENEFITS|PD|BE02|ALL
+22|C05|SP is out-of-network — cannot service under patient benefits; transferred to in-network SP|CANCELLED|INSURANCE_OON|CA|IN11|ALL
+23|C05|SP is out-of-network — cannot service under patient benefits; transferred to in-network SP|CANCELLED|TRANSFER_SP|CA|TR12|ALL
+24|C06|Prescriber cancels referral — not fulfilling with this SP for non-clinical reasons|PENDING|NEW|PD|NE01|ALL
+25|C06|Prescriber cancels referral — not fulfilling with this SP for non-clinical reasons|PENDING|PRIORAUTH|PD|PR05|ALL
+26|C06|Prescriber cancels referral — not fulfilling with this SP for non-clinical reasons|CANCELLED|PRESCRIBER_END|CA|PR13|ALL
+27|C07|Formulary denial leads to copay issue SP cannot resolve|PENDING|NEW|PD|NE01|ALL
+28|C07|Formulary denial leads to copay issue SP cannot resolve|PENDING|BENEFITS|PD|BE02|ALL
+29|C07|Formulary denial leads to copay issue SP cannot resolve|PENDING|PRIORAUTH|PD|PR05|ALL
+30|C07|Formulary denial leads to copay issue SP cannot resolve|DENIED|FORMULARY|DN|FO14|ALL
+31|C07|Formulary denial leads to copay issue SP cannot resolve|CANCELLED|INSURANCE_COPAY|CA|IN15|ALL
+32|C08|Patient switches to alternate therapy before first fill|PENDING|NEW|PD|NE01|ALL
+33|C08|Patient switches to alternate therapy before first fill|PENDING|BENEFITS|PD|BE02|ALL
+34|C08|Patient switches to alternate therapy before first fill|CANCELLED|ALT_THERAPY|CA|AL16|ALL
+35|C09|Missing referral information — SP returns case to Hub for follow-up|PENDING|NEW|PD|NE01|ALL
+36|C09|Missing referral information — SP returns case to Hub for follow-up|PENDING|INFORMATION|PD|IN17|ALL
+37|C09|Missing referral information — SP returns case to Hub for follow-up|CANCELLED|TRANSFER_HUB|CA|TR18|ALL
+38|C10|Step therapy denied then appealed — other insurance denial reason closes case|PENDING|NEW|PD|NE01|ALL
+39|C10|Step therapy denied then appealed — other insurance denial reason closes case|PENDING|BENEFITS|PD|BE02|ALL
+40|C10|Step therapy denied then appealed — other insurance denial reason closes case|PENDING|PRIORAUTH|PD|PR05|ALL
+41|C10|Step therapy denied then appealed — other insurance denial reason closes case|DENIED|STEP_EDIT|DN|ST19|ALL
+42|C10|Step therapy denied then appealed — other insurance denial reason closes case|PENDING|APPEAL|PD|AP07|ALL
+43|C10|Step therapy denied then appealed — other insurance denial reason closes case|CANCELLED|INSURANCE_OTH|CA|IN20|ALL
+44|C11|Prescriber hold transitions to prescriber ending therapy before first fill|PENDING|NEW|PD|NE01|ALL
+45|C11|Prescriber hold transitions to prescriber ending therapy before first fill|PENDING|BENEFITS|PD|BE02|ALL
+46|C11|Prescriber hold transitions to prescriber ending therapy before first fill|PENDING|PRIORAUTH|PD|PR05|ALL
+47|C11|Prescriber hold transitions to prescriber ending therapy before first fill|PENDING|PRESCRIBER_HOLD|PD|PR21|ALL
+48|C11|Prescriber hold transitions to prescriber ending therapy before first fill|CANCELLED|PRESCRIBER_END|CA|PR13|ALL
+49|C12|Therapy hold — initiation delayed then patient decides not to proceed|PENDING|NEW|PD|NE01|ALL
+50|C12|Therapy hold — initiation delayed then patient decides not to proceed|PENDING|BENEFITS|PD|BE02|ALL
+51|C12|Therapy hold — initiation delayed then patient decides not to proceed|PENDING|PRIORAUTH|PD|PR05|ALL
+52|C12|Therapy hold — initiation delayed then patient decides not to proceed|PENDING|THERAPY_HOLD|PD|TH22|ALL
+53|C12|Therapy hold — initiation delayed then patient decides not to proceed|CANCELLED|PATIENT_END|CA|PA06|ALL
+54|C13|Internal transfer — SP closes referral and transfers patient within the same network|PENDING|NEW|PD|NE01|ALL
+55|C13|Internal transfer — SP closes referral and transfers patient within the same network|PENDING|BENEFITS|PD|BE02|ALL
+56|C13|Internal transfer — SP closes referral and transfers patient within the same network|CANCELLED|TRANSFER_INTERNAL|CA|TR23|ALL
+57|D01|Patient completes therapy — all Rx fills dispensed|PENDING|NEW|PD|NE01|ALL
+58|D01|Patient completes therapy — all Rx fills dispensed|PENDING|BENEFITS|PD|BE02|ALL
+59|D01|Patient completes therapy — all Rx fills dispensed|PENDING|PRIORAUTH|PD|PR05|ALL
+60|D01|Patient completes therapy — all Rx fills dispensed|ACTIVE|READY|AC|RE24|ALL
+61|D01|Patient completes therapy — all Rx fills dispensed|ACTIVE|SHIPMENT|AC|SH25|ALL
+62|D01|Patient completes therapy — all Rx fills dispensed|ACTIVE|SHIPMENT|AC|SH25|ALL
+63|D01|Patient completes therapy — all Rx fills dispensed|ACTIVE|SHIPMENT|AC|SH25|ALL
+64|D01|Patient completes therapy — all Rx fills dispensed|DISCONTINUED|COMPLETED|DS|CO26|ALL
+65|D02|Patient voluntarily stops therapy after initial fills|PENDING|NEW|PD|NE01|ALL
+66|D02|Patient voluntarily stops therapy after initial fills|PENDING|BENEFITS|PD|BE02|ALL
+67|D02|Patient voluntarily stops therapy after initial fills|ACTIVE|READY|AC|RE24|ALL
+68|D02|Patient voluntarily stops therapy after initial fills|ACTIVE|SHIPMENT|AC|SH25|ALL
+69|D02|Patient voluntarily stops therapy after initial fills|ACTIVE|SHIPMENT|AC|SH25|ALL
+70|D02|Patient voluntarily stops therapy after initial fills|DISCONTINUED|PATIENT_END|DS|PA06|ALL
+71|D03|Insurance lost or denied mid-therapy — SP cannot continue service|PENDING|NEW|PD|NE01|ALL
+72|D03|Insurance lost or denied mid-therapy — SP cannot continue service|PENDING|BENEFITS|PD|BE02|ALL
+73|D03|Insurance lost or denied mid-therapy — SP cannot continue service|PENDING|PRIORAUTH|PD|PR05|ALL
+74|D03|Insurance lost or denied mid-therapy — SP cannot continue service|ACTIVE|READY|AC|RE24|ALL
+75|D03|Insurance lost or denied mid-therapy — SP cannot continue service|ACTIVE|SHIPMENT|AC|SH25|ALL
+76|D03|Insurance lost or denied mid-therapy — SP cannot continue service|DISCONTINUED|INSURANCE_DENIED|DS|IN08|ALL
+77|D04|Patient can no longer afford out-of-pocket cost after receiving initial fills|PENDING|NEW|PD|NE01|ALL
+78|D04|Patient can no longer afford out-of-pocket cost after receiving initial fills|PENDING|BENEFITS|PD|BE02|ALL
+79|D04|Patient can no longer afford out-of-pocket cost after receiving initial fills|ACTIVE|READY|AC|RE24|ALL
+80|D04|Patient can no longer afford out-of-pocket cost after receiving initial fills|ACTIVE|SHIPMENT|AC|SH25|ALL
+81|D04|Patient can no longer afford out-of-pocket cost after receiving initial fills|ACTIVE|SHIPMENT|AC|SH25|ALL
+82|D04|Patient can no longer afford out-of-pocket cost after receiving initial fills|DISCONTINUED|PATIENT_FINA|DS|PA09|ALL
+83|D05|Patient transferred to another SP after receiving first fill|PENDING|NEW|PD|NE01|ALL
+84|D05|Patient transferred to another SP after receiving first fill|PENDING|BENEFITS|PD|BE02|ALL
+85|D05|Patient transferred to another SP after receiving first fill|ACTIVE|READY|AC|RE24|ALL
+86|D05|Patient transferred to another SP after receiving first fill|ACTIVE|SHIPMENT|AC|SH25|ALL
+87|D05|Patient transferred to another SP after receiving first fill|DISCONTINUED|TRANSFER_SP|DS|TR12|ALL
+88|D06|Patient stops responding mid-therapy after active patient resp hold|PENDING|NEW|PD|NE01|ALL
+89|D06|Patient stops responding mid-therapy after active patient resp hold|PENDING|BENEFITS|PD|BE02|ALL
+90|D06|Patient stops responding mid-therapy after active patient resp hold|PENDING|PRIORAUTH|PD|PR05|ALL
+91|D06|Patient stops responding mid-therapy after active patient resp hold|ACTIVE|READY|AC|RE24|ALL
+92|D06|Patient stops responding mid-therapy after active patient resp hold|ACTIVE|SHIPMENT|AC|SH25|ALL
+93|D06|Patient stops responding mid-therapy after active patient resp hold|ACTIVE|PATIENT_RESP|AC|PA04|ALL
+94|D06|Patient stops responding mid-therapy after active patient resp hold|DISCONTINUED|PATIENT_RESP|DS|PA04|ALL
+95|D07|Patient switches to alternate therapy after several fills|PENDING|NEW|PD|NE01|ALL
+96|D07|Patient switches to alternate therapy after several fills|PENDING|BENEFITS|PD|BE02|ALL
+97|D07|Patient switches to alternate therapy after several fills|ACTIVE|READY|AC|RE24|ALL
+98|D07|Patient switches to alternate therapy after several fills|ACTIVE|SHIPMENT|AC|SH25|ALL
+99|D07|Patient switches to alternate therapy after several fills|ACTIVE|SHIPMENT|AC|SH25|ALL
+100|D07|Patient switches to alternate therapy after several fills|DISCONTINUED|ALT_THERAPY|DS|AL16|ALL
+101|D08|Prescriber ends therapy mid-treatment|PENDING|NEW|PD|NE01|ALL
+102|D08|Prescriber ends therapy mid-treatment|PENDING|BENEFITS|PD|BE02|ALL
+103|D08|Prescriber ends therapy mid-treatment|PENDING|PRIORAUTH|PD|PR05|ALL
+104|D08|Prescriber ends therapy mid-treatment|ACTIVE|READY|AC|RE24|ALL
+105|D08|Prescriber ends therapy mid-treatment|ACTIVE|SHIPMENT|AC|SH25|ALL
+106|D08|Prescriber ends therapy mid-treatment|DISCONTINUED|PRESCRIBER_END|DS|PR13|ALL
+107|D09|Therapy end confirmed jointly by prescriber and patient after multiple fills|PENDING|NEW|PD|NE01|ALL
+108|D09|Therapy end confirmed jointly by prescriber and patient after multiple fills|PENDING|BENEFITS|PD|BE02|ALL
+109|D09|Therapy end confirmed jointly by prescriber and patient after multiple fills|ACTIVE|READY|AC|RE24|ALL
+110|D09|Therapy end confirmed jointly by prescriber and patient after multiple fills|ACTIVE|SHIPMENT|AC|SH25|ALL
+111|D09|Therapy end confirmed jointly by prescriber and patient after multiple fills|ACTIVE|SHIPMENT|AC|SH25|ALL
+112|D09|Therapy end confirmed jointly by prescriber and patient after multiple fills|ACTIVE|SHIPMENT|AC|SH25|ALL
+113|D09|Therapy end confirmed jointly by prescriber and patient after multiple fills|DISCONTINUED|THERAPY_END|DS|TH27|ALL
+114|D10|SP becomes out-of-network mid-therapy — patient transferred to in-network SP|PENDING|NEW|PD|NE01|ALL
+115|D10|SP becomes out-of-network mid-therapy — patient transferred to in-network SP|PENDING|BENEFITS|PD|BE02|ALL
+116|D10|SP becomes out-of-network mid-therapy — patient transferred to in-network SP|ACTIVE|SHIPMENT|AC|SH25|ALL
+117|D10|SP becomes out-of-network mid-therapy — patient transferred to in-network SP|DISCONTINUED|INSURANCE_OON|DS|IN11|ALL
+118|D10|SP becomes out-of-network mid-therapy — patient transferred to in-network SP|DISCONTINUED|TRANSFER_SP|DS|TR12|ALL
+119|D11|Patient transferred to Hub after receiving fills|PENDING|NEW|PD|NE01|ALL
+120|D11|Patient transferred to Hub after receiving fills|PENDING|BENEFITS|PD|BE02|ALL
+121|D11|Patient transferred to Hub after receiving fills|ACTIVE|READY|AC|RE24|ALL
+122|D11|Patient transferred to Hub after receiving fills|ACTIVE|SHIPMENT|AC|SH25|ALL
+123|D11|Patient transferred to Hub after receiving fills|DISCONTINUED|TRANSFER_HUB|DS|TR18|ALL
+124|D12|Patient hold mid-therapy followed by patient deciding to stop|PENDING|NEW|PD|NE01|ALL
+125|D12|Patient hold mid-therapy followed by patient deciding to stop|PENDING|BENEFITS|PD|BE02|ALL
+126|D12|Patient hold mid-therapy followed by patient deciding to stop|PENDING|PRIORAUTH|PD|PR05|ALL
+127|D12|Patient hold mid-therapy followed by patient deciding to stop|ACTIVE|READY|AC|RE24|ALL
+128|D12|Patient hold mid-therapy followed by patient deciding to stop|ACTIVE|SHIPMENT|AC|SH25|ALL
+129|D12|Patient hold mid-therapy followed by patient deciding to stop|ACTIVE|PATIENT_HOLD|AC|PA28|ALL
+130|D12|Patient hold mid-therapy followed by patient deciding to stop|DISCONTINUED|PATIENT_END|DS|PA06|ALL
+131|D13|Orsini rescue program exhausted — all six outreach calls made, patient ends therapy|PENDING|NEW|PD|NE01|ALL
+132|D13|Orsini rescue program exhausted — all six outreach calls made, patient ends therapy|PENDING|BENEFITS|PD|BE02|ALL
+133|D13|Orsini rescue program exhausted — all six outreach calls made, patient ends therapy|ACTIVE|READY|AC|RE24|ALL
+134|D13|Orsini rescue program exhausted — all six outreach calls made, patient ends therapy|ACTIVE|SHIPMENT|AC|SH25|ALL
+135|D13|Orsini rescue program exhausted — all six outreach calls made, patient ends therapy|ACTIVE|HOLD_RESCUE_PROGRAM|AC|HO29|ALL
+136|D13|Orsini rescue program exhausted — all six outreach calls made, patient ends therapy|ACTIVE|HOLD_RESCUE_CALL_ONE|AC|HO30|ALL
+137|D13|Orsini rescue program exhausted — all six outreach calls made, patient ends therapy|ACTIVE|HOLD_RESCUE_CALL_TWO|AC|HO31|ALL
+138|D13|Orsini rescue program exhausted — all six outreach calls made, patient ends therapy|ACTIVE|HOLD_RESCUE_CALL_THREE|AC|HO32|ALL
+139|D13|Orsini rescue program exhausted — all six outreach calls made, patient ends therapy|ACTIVE|HOLD_RESCUE_CALL_FOUR|AC|HO33|ALL
+140|D13|Orsini rescue program exhausted — all six outreach calls made, patient ends therapy|ACTIVE|HOLD_RESCUE_CALL_FIVE|AC|HO34|ALL
+141|D13|Orsini rescue program exhausted — all six outreach calls made, patient ends therapy|ACTIVE|HOLD_RESCUE_CALL_SIX|AC|HO35|ALL
+142|D13|Orsini rescue program exhausted — all six outreach calls made, patient ends therapy|DISCONTINUED|PATIENT_END|DS|PA06|ALL
+143|D14|Services ended — no other specific discontinuation reason applies (SRX_END catch-all)|PENDING|NEW|PD|NE01|ALL
+144|D14|Services ended — no other specific discontinuation reason applies (SRX_END catch-all)|PENDING|BENEFITS|PD|BE02|ALL
+145|D14|Services ended — no other specific discontinuation reason applies (SRX_END catch-all)|ACTIVE|READY|AC|RE24|ALL
+146|D14|Services ended — no other specific discontinuation reason applies (SRX_END catch-all)|ACTIVE|SHIPMENT|AC|SH25|ALL
+147|D14|Services ended — no other specific discontinuation reason applies (SRX_END catch-all)|DISCONTINUED|SRX_END|DS|SR36|ALL
+148|D15|Internal transfer — SP closes and transfers patient within same network after active fills|PENDING|NEW|PD|NE01|ALL
+149|D15|Internal transfer — SP closes and transfers patient within same network after active fills|PENDING|BENEFITS|PD|BE02|ALL
+150|D15|Internal transfer — SP closes and transfers patient within same network after active fills|ACTIVE|READY|AC|RE24|ALL
+151|D15|Internal transfer — SP closes and transfers patient within same network after active fills|ACTIVE|SHIPMENT|AC|SH25|ALL
+152|D15|Internal transfer — SP closes and transfers patient within same network after active fills|DISCONTINUED|TRANSFER_INTERNAL|DS|TR23|ALL
+153|A01|Standard path — BI, PA obtained, ready, ongoing refill shipments|PENDING|NEW|PD|NE01|ALL
+154|A01|Standard path — BI, PA obtained, ready, ongoing refill shipments|PENDING|BENEFITS|PD|BE02|ALL
+155|A01|Standard path — BI, PA obtained, ready, ongoing refill shipments|PENDING|PRIORAUTH|PD|PR05|ALL
+156|A01|Standard path — BI, PA obtained, ready, ongoing refill shipments|ACTIVE|READY|AC|RE24|ALL
+157|A01|Standard path — BI, PA obtained, ready, ongoing refill shipments|ACTIVE|SHIPMENT|AC|SH25|ALL
+158|A01|Standard path — BI, PA obtained, ready, ongoing refill shipments|ACTIVE|SHIPMENT|AC|SH25|ALL
+159|A01|Standard path — BI, PA obtained, ready, ongoing refill shipments|ACTIVE|SHIPMENT|AC|SH25|ALL
+160|A02|PA denied, SP appeals successfully — patient then enters and stays on active therapy|PENDING|NEW|PD|NE01|ALL
+161|A02|PA denied, SP appeals successfully — patient then enters and stays on active therapy|PENDING|BENEFITS|PD|BE02|ALL
+162|A02|PA denied, SP appeals successfully — patient then enters and stays on active therapy|PENDING|PRIORAUTH|PD|PR05|ALL
+163|A02|PA denied, SP appeals successfully — patient then enters and stays on active therapy|DENIED|PRIORAUTH|DN|PR05|ALL
+164|A02|PA denied, SP appeals successfully — patient then enters and stays on active therapy|PENDING|APPEAL|PD|AP07|ALL
+165|A02|PA denied, SP appeals successfully — patient then enters and stays on active therapy|ACTIVE|READY|AC|RE24|ALL
+166|A02|PA denied, SP appeals successfully — patient then enters and stays on active therapy|ACTIVE|SHIPMENT|AC|SH25|ALL
+167|A02|PA denied, SP appeals successfully — patient then enters and stays on active therapy|ACTIVE|SHIPMENT|AC|SH25|ALL
+168|A03|Financial hold resolved via copay assistance program — patient ships and remains active|PENDING|NEW|PD|NE01|ALL
+169|A03|Financial hold resolved via copay assistance program — patient ships and remains active|PENDING|BENEFITS|PD|BE02|ALL
+170|A03|Financial hold resolved via copay assistance program — patient ships and remains active|PENDING|PATIENT_FINA|PD|PA09|ALL
+171|A03|Financial hold resolved via copay assistance program — patient ships and remains active|PENDING|COPAY_ASSIST|PD|CO10|ALL
+172|A03|Financial hold resolved via copay assistance program — patient ships and remains active|ACTIVE|READY|AC|RE24|ALL
+173|A03|Financial hold resolved via copay assistance program — patient ships and remains active|ACTIVE|SHIPMENT|AC|SH25|ALL
+174|A03|Financial hold resolved via copay assistance program — patient ships and remains active|ACTIVE|SHIPMENT|AC|SH25|ALL
+175|A04|Accumulator/maximizer program enrollment required and completed before dispense|PENDING|NEW|PD|NE01|ALL
+176|A04|Accumulator/maximizer program enrollment required and completed before dispense|PENDING|BENEFITS|PD|BE02|ALL
+177|A04|Accumulator/maximizer program enrollment required and completed before dispense|PENDING|PRIORAUTH|PD|PR05|ALL
+178|A04|Accumulator/maximizer program enrollment required and completed before dispense|PENDING|ACCUMULATOR_MAXIMIZER|PD|AC37|ALL
+179|A04|Accumulator/maximizer program enrollment required and completed before dispense|ACTIVE|READY|AC|RE24|ALL
+180|A04|Accumulator/maximizer program enrollment required and completed before dispense|ACTIVE|SHIPMENT|AC|SH25|ALL
+181|A04|Accumulator/maximizer program enrollment required and completed before dispense|ACTIVE|SHIPMENT|AC|SH25|ALL
+182|A05|Missing info delays enrollment; after resolution patient ships then requests hold|PENDING|NEW|PD|NE01|ALL
+183|A05|Missing info delays enrollment; after resolution patient ships then requests hold|PENDING|INFORMATION|PD|IN17|ALL
+184|A05|Missing info delays enrollment; after resolution patient ships then requests hold|PENDING|BENEFITS|PD|BE02|ALL
+185|A05|Missing info delays enrollment; after resolution patient ships then requests hold|PENDING|PRIORAUTH|PD|PR05|ALL
+186|A05|Missing info delays enrollment; after resolution patient ships then requests hold|ACTIVE|READY|AC|RE24|ALL
+187|A05|Missing info delays enrollment; after resolution patient ships then requests hold|ACTIVE|SHIPMENT|AC|SH25|ALL
+188|A05|Missing info delays enrollment; after resolution patient ships then requests hold|ACTIVE|PATIENT_HOLD|AC|PA28|ALL
+189|A06|Adherence outreach — attempt then successful call; patient continues refills|PENDING|NEW|PD|NE01|ALL
+190|A06|Adherence outreach — attempt then successful call; patient continues refills|PENDING|BENEFITS|PD|BE02|ALL
+191|A06|Adherence outreach — attempt then successful call; patient continues refills|PENDING|PRIORAUTH|PD|PR05|ALL
+192|A06|Adherence outreach — attempt then successful call; patient continues refills|ACTIVE|READY|AC|RE24|ALL
+193|A06|Adherence outreach — attempt then successful call; patient continues refills|ACTIVE|SHIPMENT|AC|SH25|ALL
+194|A06|Adherence outreach — attempt then successful call; patient continues refills|PENDING|ADHERENCE_ATTEMPT|PD|AD38|ALL
+195|A06|Adherence outreach — attempt then successful call; patient continues refills|PENDING|ADHERENCE_SUCCESS|PD|AD39|ALL
+196|A06|Adherence outreach — attempt then successful call; patient continues refills|ACTIVE|SHIPMENT|AC|SH25|ALL
+197|A07|Treatment delayed post-approval — patient not yet ready for refill, eventually resumes|PENDING|NEW|PD|NE01|ALL
+198|A07|Treatment delayed post-approval — patient not yet ready for refill, eventually resumes|PENDING|BENEFITS|PD|BE02|ALL
+199|A07|Treatment delayed post-approval — patient not yet ready for refill, eventually resumes|PENDING|PRIORAUTH|PD|PR05|ALL
+200|A07|Treatment delayed post-approval — patient not yet ready for refill, eventually resumes|ACTIVE|READY|AC|RE24|ALL
+201|A07|Treatment delayed post-approval — patient not yet ready for refill, eventually resumes|ACTIVE|SHIPMENT|AC|SH25|ALL
+202|A07|Treatment delayed post-approval — patient not yet ready for refill, eventually resumes|ACTIVE|TREATMENT_DELAY|AC|TR40|ALL
+203|A07|Treatment delayed post-approval — patient not yet ready for refill, eventually resumes|ACTIVE|SHIPMENT|AC|SH25|ALL
+204|A08|Patient requests refill hold, then resumes with additional shipments|PENDING|NEW|PD|NE01|ALL
+205|A08|Patient requests refill hold, then resumes with additional shipments|PENDING|BENEFITS|PD|BE02|ALL
+206|A08|Patient requests refill hold, then resumes with additional shipments|ACTIVE|READY|AC|RE24|ALL
+207|A08|Patient requests refill hold, then resumes with additional shipments|ACTIVE|SHIPMENT|AC|SH25|ALL
+208|A08|Patient requests refill hold, then resumes with additional shipments|ACTIVE|PATIENT_HOLD|AC|PA28|ALL
+209|A08|Patient requests refill hold, then resumes with additional shipments|ACTIVE|SHIPMENT|AC|SH25|ALL
+210|A09|Prescriber requests hold on refills mid-therapy, then allows continuation|PENDING|NEW|PD|NE01|ALL
+211|A09|Prescriber requests hold on refills mid-therapy, then allows continuation|PENDING|BENEFITS|PD|BE02|ALL
+212|A09|Prescriber requests hold on refills mid-therapy, then allows continuation|PENDING|PRIORAUTH|PD|PR05|ALL
+213|A09|Prescriber requests hold on refills mid-therapy, then allows continuation|ACTIVE|READY|AC|RE24|ALL
+214|A09|Prescriber requests hold on refills mid-therapy, then allows continuation|ACTIVE|SHIPMENT|AC|SH25|ALL
+215|A09|Prescriber requests hold on refills mid-therapy, then allows continuation|ACTIVE|PRESCRIBER_HOLD|AC|PR21|ALL
+216|A09|Prescriber requests hold on refills mid-therapy, then allows continuation|ACTIVE|SHIPMENT|AC|SH25|ALL
+217|A10|Insurance hold on refill resolved — therapy resumes normally|PENDING|NEW|PD|NE01|ALL
+218|A10|Insurance hold on refill resolved — therapy resumes normally|PENDING|BENEFITS|PD|BE02|ALL
+219|A10|Insurance hold on refill resolved — therapy resumes normally|PENDING|PRIORAUTH|PD|PR05|ALL
+220|A10|Insurance hold on refill resolved — therapy resumes normally|ACTIVE|READY|AC|RE24|ALL
+221|A10|Insurance hold on refill resolved — therapy resumes normally|ACTIVE|SHIPMENT|AC|SH25|ALL
+222|A10|Insurance hold on refill resolved — therapy resumes normally|ACTIVE|INSURANCE_HOLD|AC|IN41|ALL
+223|A10|Insurance hold on refill resolved — therapy resumes normally|ACTIVE|SHIPMENT|AC|SH25|ALL
+224|A11|Educational materials shipped first, then drug shipments initiated and ongoing|PENDING|NEW|PD|NE01|ALL
+225|A11|Educational materials shipped first, then drug shipments initiated and ongoing|PENDING|BENEFITS|PD|BE02|ALL
+226|A11|Educational materials shipped first, then drug shipments initiated and ongoing|ACTIVE|READY|AC|RE24|ALL
+227|A11|Educational materials shipped first, then drug shipments initiated and ongoing|ACTIVE|MATERIALS|AC|MA42|ALL
+228|A11|Educational materials shipped first, then drug shipments initiated and ongoing|ACTIVE|SHIPMENT|AC|SH25|ALL
+229|A11|Educational materials shipped first, then drug shipments initiated and ongoing|ACTIVE|SHIPMENT|AC|SH25|ALL
+230|A12|Loading dose PA correction delays initiation — quick start issued, then ongoing therapy|PENDING|NEW|PD|NE01|ALL
+231|A12|Loading dose PA correction delays initiation — quick start issued, then ongoing therapy|PENDING|BENEFITS|PD|BE02|ALL
+232|A12|Loading dose PA correction delays initiation — quick start issued, then ongoing therapy|PENDING|PRIORAUTH|PD|PR05|ALL
+233|A12|Loading dose PA correction delays initiation — quick start issued, then ongoing therapy|PENDING|PA_PENDING_CORRECTION|PD|PA43|ALL
+234|A12|Loading dose PA correction delays initiation — quick start issued, then ongoing therapy|ACTIVE|READY|AC|RE24|ALL
+235|A12|Loading dose PA correction delays initiation — quick start issued, then ongoing therapy|ACTIVE|SHIPMENT|AC|SH25|ALL
+236|A12|Loading dose PA correction delays initiation — quick start issued, then ongoing therapy|ACTIVE|SHIPMENT|AC|SH25|ALL
+237|A13|Orsini rescue program: patient unreachable after first shipment — outreach calls, then patient reached and resumes|PENDING|NEW|PD|NE01|ALL
+238|A13|Orsini rescue program: patient unreachable after first shipment — outreach calls, then patient reached and resumes|PENDING|BENEFITS|PD|BE02|ALL
+239|A13|Orsini rescue program: patient unreachable after first shipment — outreach calls, then patient reached and resumes|ACTIVE|READY|AC|RE24|ALL
+240|A13|Orsini rescue program: patient unreachable after first shipment — outreach calls, then patient reached and resumes|ACTIVE|SHIPMENT|AC|SH25|ALL
+241|A13|Orsini rescue program: patient unreachable after first shipment — outreach calls, then patient reached and resumes|ACTIVE|HOLD_RESCUE_PROGRAM|AC|HO29|ALL
+242|A13|Orsini rescue program: patient unreachable after first shipment — outreach calls, then patient reached and resumes|ACTIVE|HOLD_RESCUE_CALL_ONE|AC|HO30|ALL
+243|A13|Orsini rescue program: patient unreachable after first shipment — outreach calls, then patient reached and resumes|ACTIVE|HOLD_RESCUE_CALL_TWO|AC|HO31|ALL
+244|A13|Orsini rescue program: patient unreachable after first shipment — outreach calls, then patient reached and resumes|ACTIVE|HOLD_RESCUE_CALL_THREE|AC|HO32|ALL
+245|A13|Orsini rescue program: patient unreachable after first shipment — outreach calls, then patient reached and resumes|ACTIVE|SHIPMENT|AC|SH25|ALL
+246|A14|CMK: Active BI/PA re-verification and Rx clarification mid-therapy, then next shipment|PENDING|NEW|PD|NE01|ALL
+247|A14|CMK: Active BI/PA re-verification and Rx clarification mid-therapy, then next shipment|PENDING|BENEFITS|PD|BE02|ALL
+248|A14|CMK: Active BI/PA re-verification and Rx clarification mid-therapy, then next shipment|PENDING|PRIORAUTH|PD|PR05|ALL
+249|A14|CMK: Active BI/PA re-verification and Rx clarification mid-therapy, then next shipment|ACTIVE|READY|AC|RE24|ALL
+250|A14|CMK: Active BI/PA re-verification and Rx clarification mid-therapy, then next shipment|ACTIVE|SHIPMENT|AC|SH25|ALL
+251|A14|CMK: Active BI/PA re-verification and Rx clarification mid-therapy, then next shipment|ACTIVE|BENEFITS|AC|BE02|ALL
+252|A14|CMK: Active BI/PA re-verification and Rx clarification mid-therapy, then next shipment|ACTIVE|PRIORAUTH|AC|PR05|ALL
+253|A14|CMK: Active BI/PA re-verification and Rx clarification mid-therapy, then next shipment|ACTIVE|PRESCRIBER|AC|PR44|ALL
+254|A14|CMK: Active BI/PA re-verification and Rx clarification mid-therapy, then next shipment|ACTIVE|SHIPMENT|AC|SH25|ALL
+255|A15|Long-term therapy — 10 consecutive shipments, patient still active; ALL optional fields must be fully populated on every ACTIVE/SHIPMENT record|PENDING|NEW|PD|NE01|ALL
+256|A15|Long-term therapy — 10 consecutive shipments, patient still active; ALL optional fields must be fully populated on every ACTIVE/SHIPMENT record|PENDING|BENEFITS|PD|BE02|ALL
+257|A15|Long-term therapy — 10 consecutive shipments, patient still active; ALL optional fields must be fully populated on every ACTIVE/SHIPMENT record|PENDING|PRIORAUTH|PD|PR05|ALL
+258|A15|Long-term therapy — 10 consecutive shipments, patient still active; ALL optional fields must be fully populated on every ACTIVE/SHIPMENT record|ACTIVE|READY|AC|RE24|ALL
+259|A15|Long-term therapy — 10 consecutive shipments, patient still active; ALL optional fields must be fully populated on every ACTIVE/SHIPMENT record|ACTIVE|SHIPMENT|AC|SH25|ALL
+260|A15|Long-term therapy — 10 consecutive shipments, patient still active; ALL optional fields must be fully populated on every ACTIVE/SHIPMENT record|ACTIVE|SHIPMENT|AC|SH25|ALL
+261|A15|Long-term therapy — 10 consecutive shipments, patient still active; ALL optional fields must be fully populated on every ACTIVE/SHIPMENT record|ACTIVE|SHIPMENT|AC|SH25|ALL
+262|A15|Long-term therapy — 10 consecutive shipments, patient still active; ALL optional fields must be fully populated on every ACTIVE/SHIPMENT record|ACTIVE|SHIPMENT|AC|SH25|ALL
+263|A15|Long-term therapy — 10 consecutive shipments, patient still active; ALL optional fields must be fully populated on every ACTIVE/SHIPMENT record|ACTIVE|SHIPMENT|AC|SH25|ALL
+264|A15|Long-term therapy — 10 consecutive shipments, patient still active; ALL optional fields must be fully populated on every ACTIVE/SHIPMENT record|ACTIVE|SHIPMENT|AC|SH25|ALL
+265|A15|Long-term therapy — 10 consecutive shipments, patient still active; ALL optional fields must be fully populated on every ACTIVE/SHIPMENT record|ACTIVE|SHIPMENT|AC|SH25|ALL
+266|A15|Long-term therapy — 10 consecutive shipments, patient still active; ALL optional fields must be fully populated on every ACTIVE/SHIPMENT record|ACTIVE|SHIPMENT|AC|SH25|ALL
+267|A15|Long-term therapy — 10 consecutive shipments, patient still active; ALL optional fields must be fully populated on every ACTIVE/SHIPMENT record|ACTIVE|SHIPMENT|AC|SH25|ALL
+268|A15|Long-term therapy — 10 consecutive shipments, patient still active; ALL optional fields must be fully populated on every ACTIVE/SHIPMENT record|ACTIVE|SHIPMENT|AC|SH25|ALL

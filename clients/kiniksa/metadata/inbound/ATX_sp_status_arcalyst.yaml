@@ -1,0 +1,717 @@
+generated_at: "2026-12-18T15:56:21Z"
+complete: Y
+fields:
+  RecordGenerationDate:
+    position: 1
+    datatype: string
+    dataformat: yyyymmddhhmmss
+    description: Date and time record generated in SP system
+    rules:
+    - {then: {field: RecordGenerationDate, op: not_null}}
+  PharmCode:
+    position: 2
+    datatype: string
+    allowed_values:
+    - ATX
+    description: Code assigned by the Third Party Aggregator to identify submitting SP.
+    rules:
+    - {then: {field: PharmCode, op: not_null}}
+  PharmNPI:
+    position: 3
+    datatype: string
+    description: NPI of reporting/dispensing pharmacy
+    rules:
+    - {then: {field: PharmNPI, op: not_null}}
+  transType:
+    position: 4
+    datatype: string
+    allowed_values:
+    - COM
+    description: Code set indicating activity category for transaction within SP system. COM = commercial (non free-drug).
+    rules:
+    - {then: {field: transType, op: not_null}}
+    - {note: Always set to COM}
+  spTransactionId:
+    position: 5
+    datatype: string
+    description: Value that can uniquely identify the transaction in the SP's system.
+    rules:
+    - {then: {field: spTransactionId, op: not_null}}
+    - {note: Will be unique for each non-restatement record. Should differ for each status change reported by the SP.}
+  transSeq:
+    position: 6
+    datatype: integer
+    description: Transaction sequence number used for identifying restatements.
+    rules:
+    - {then: {field: transSeq, op: not_null}}
+    - {note: 'Will be 0 for original transaction submission; 1 for the first restatement, etc.'}
+  RefSource:
+    position: 7
+    datatype: string
+    allowed_values:
+    - DIRECT
+    description: Source of patient referral to SP
+    rules:
+    - {then: {field: RefSource, op: not_null}}
+  RefDate:
+    position: 8
+    datatype: string
+    dataformat: yyyymmdd
+    description: Date the patient referral was received at SP and entered into system.
+    rules:
+    - {then: {field: RefDate, op: not_null}}
+    - {note: Will be specific to drug(s) being reported in this file.}
+  hubPatientId:
+    position: 9
+    datatype: string
+    description: Patient's ID set by HUB program
+    rules:
+    - {note: 'flag CR, all statuses; if a valid HIPAA authorization is not on file, data will not be reported'}
+  spPatientId:
+    position: 10
+    datatype: string
+    description: Patient's encrypted internal ID at reporting/dispensing pharmacy
+    rules:
+    - {then: {field: spPatientId, op: not_null}}
+    - {note: SPs should apply consistent encryption logic to Pharmacy ID before sending to Aggregator. Encrypted ID should remain the same for a given patient.}
+  PatLastName:
+    position: 11
+    datatype: string
+    description: Patient Last Name
+    rules:
+    - {note: 'flag CR, all statuses; if a valid HIPAA authorization is not on file, data will not be reported'}
+  PatFirstName:
+    position: 12
+    datatype: string
+    description: Patient First Name
+    rules:
+    - {note: 'flag CR, all statuses; if a valid HIPAA authorization is not on file, data will not be reported'}
+  PatDOB:
+    position: 13
+    datatype: string
+    dataformat: yyyymmdd
+    description: Patient Date of Birth
+    rules:
+    - {then: {field: PatDOB, op: not_null}}
+    - {note: 'If valid HIPAA authorization is not on file, patient age reports in 5-year age bands (0 to 4 through 80 to 84, top-coded at 85) and DOB reports as ''99000701'', ''99050701'', ''99100701'', …, ''99800701'', ''99850701'' for the corresponding groups.'}
+  PatGender:
+    position: 14
+    datatype: string
+    allowed_values:
+    - M
+    - F
+    - U
+    description: Patient Gender
+    rules:
+    - {then: {field: PatGender, op: not_null}}
+  PatAddr1:
+    position: 15
+    datatype: string
+    description: Patient Address Line 1
+    rules:
+    - {note: 'flag CR, all statuses; undefined in source. If a valid HIPAA authorization is not on file, data will not be reported'}
+  PatAddr2:
+    position: 16
+    datatype: string
+    description: Patient Address Line 2
+    rules:
+    - {note: Required only where Pharmacy has received patient-signed HIPAA auth or Pharmacy has signed BAA agreement with Aggregator}
+    - {note: 'flag RIA, all statuses; undefined in source. If a valid HIPAA authorization is not on file, data will not be reported'}
+  PatCity:
+    position: 17
+    datatype: string
+    description: Patient City
+    rules:
+    - {note: 'flag CR, all statuses; undefined in source. If a valid HIPAA authorization is not on file, data will not be reported'}
+  PatState:
+    position: 18
+    datatype: string
+    dataformat: U.S. State and Territory Abbreviation
+    description: Patient State
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Denied, Active, Discontinued]}, then: {field: PatState, op: not_null}}
+    - {note: flag RIA for Pending and Cancelled; undefined in source}
+  PatZip:
+    position: 19
+    datatype: string
+    dataformat: Number
+    description: Patient Zip
+    rules:
+    - {note: 'flag CR, all statuses; undefined in source. If a valid HIPAA authorization is not on file, data will be reported separately in Patient Token File'}
+  PatPhone:
+    position: 20
+    datatype: string
+    dataformat: Number
+    description: Patient preferred contact phone number
+    rules:
+    - {note: No special characters}
+    - {note: 'flag CR, all statuses; undefined in source. If a valid HIPAA authorization is not on file, data will not be reported'}
+  Dx1Code:
+    position: 21
+    datatype: string
+    description: Primary Diagnosis Code
+    rules:
+    - {note: 'Utilize ICD-10 code if available, otherwise ICD-9'}
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  Dx2Code:
+    position: 22
+    datatype: string
+    description: Secondary Diagnosis Code
+    rules:
+    - {note: 'Utilize ICD-10 code if available, otherwise ICD-9'}
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  StatusDate:
+    position: 23
+    datatype: string
+    dataformat: yyyymmddhhmmss
+    description: Date and time that activity was performed that led to the assignment of the status / substatus combination
+    rules:
+    - {then: {field: StatusDate, op: not_null}}
+    - {note: This will be different than RecDate in historical files}
+  StatusCode:
+    position: 24
+    datatype: string
+    description: Status Code
+    rules:
+    - {then: {field: StatusCode, op: not_null}}
+    - {note: See Status Codes Table}
+  SubStatus:
+    position: 25
+    datatype: string
+    description: Sub-Status Code
+    rules:
+    - {then: {field: SubStatus, op: not_null}}
+    - {note: See Status Codes Table}
+  hipaaAuthStatus:
+    position: 26
+    datatype: string
+    allowed_values:
+    - Y
+    - N
+    - U
+    description: Indication if patient signed HIPAA Authorization.
+    rules:
+    - {then: {field: hipaaAuthStatus, op: not_null}}
+    - {note: Required even with signed BAA between SP and Aggregator; used by Aggregator to control downstream reporting}
+  hipaaAuthDate:
+    position: 27
+    datatype: string
+    dataformat: yyyymmdd
+    description: Date HIPAA Authorization was granted by patient
+    rules:
+    - {when: {field: hipaaAuthStatus, op: eq, value: Y}, then: {field: hipaaAuthDate, op: not_null}, note: Required when hipaaAuthStatus = Y}
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  PresLastName:
+    position: 28
+    datatype: string
+    description: Prescriber Last Name
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active, Discontinued]}, then: {field: PresLastName, op: not_null}}
+    - {note: 'flag RIA for Pending, Denied and Cancelled; undefined in source'}
+  PresFirstName:
+    position: 29
+    datatype: string
+    description: Prescriber First Name
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active, Discontinued]}, then: {field: PresFirstName, op: not_null}}
+    - {note: 'flag RIA for Pending, Denied and Cancelled; undefined in source'}
+  PresAddr1:
+    position: 30
+    datatype: string
+    description: Prescriber Address Line 1
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active, Discontinued]}, then: {field: PresAddr1, op: not_null}}
+    - {note: 'flag RIA for Pending, Denied, Cancelled; undefined in source'}
+    - {note: Prescriber address should be for the location where the Rx was written if prescriber has multiple practice locations and/or if different than the billing/business address}
+  PresAddr2:
+    position: 31
+    datatype: string
+    description: Prescriber Address Line 2
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  PresCity:
+    position: 32
+    datatype: string
+    description: Prescriber City
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active, Discontinued]}, then: {field: PresCity, op: not_null}}
+    - {note: 'flag RIA for Pending, Denied, Cancelled; undefined in source'}
+  PresState:
+    position: 33
+    datatype: string
+    description: Prescriber State
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active, Discontinued]}, then: {field: PresState, op: not_null}}
+    - {note: 'flag RIA for Pending, Denied, Cancelled; undefined in source'}
+  PresZip:
+    position: 34
+    datatype: integer
+    description: ''
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active, Discontinued]}, then: {field: PresZip, op: not_null}}
+    - {note: 'flag RIA for Pending, Denied, Cancelled; undefined in source'}
+  PresPhone:
+    position: 35
+    datatype: integer
+    description: ''
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+    - {note: No special characters}
+  PresFax:
+    position: 36
+    datatype: integer
+    description: ''
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+    - {note: No special characters}
+  PresNPI:
+    position: 37
+    datatype: integer
+    description: ''
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active]}, then: {field: PresNPI, op: not_null}}
+    - {note: 'flag RIA for Pending, Denied, Cancelled, Discontinued; undefined in source'}
+    - {note: 'At least one identifier (NPI, DEA, SLN) is necessary when required'}
+  PresDEA:
+    position: 38
+    datatype: string
+    description: ''
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  PresSLN:
+    position: 39
+    datatype: string
+    description: ''
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  presSpecialty:
+    position: 40
+    datatype: string
+    description: ''
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  FacilityName:
+    position: 41
+    datatype: string
+    description: ''
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  ContactName:
+    position: 42
+    datatype: string
+    description: ''
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  RxDate:
+    position: 43
+    datatype: string
+    dataformat: yyyymmdd
+    description: Date Rx was written by prescriber
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active]}, then: {field: RxDate, op: not_null}}
+    - {note: 'flag RIA for Pending, Denied, Cancelled, Discontinued; undefined in source'}
+    - {note: Rx Date should be in a one-to-one relationship with Rx Number for the NDC. Product Information only}
+  RxNumber:
+    position: 44
+    datatype: string
+    description: Encrypted Rx Number assigned by pharmacy
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active]}, then: {field: RxNumber, op: not_null}}
+    - {note: 'flag RIA for Pending, Denied, Cancelled, Discontinued; undefined in source'}
+    - {note: Pharmacy should apply consistent encryption logic to Rx Number before sending to Aggregator; encrypted Rx Number should apply to multiple refills under same Rx}
+    - {note: Rx Number should be in a one-to-one relationship with Rx Date for the NDC. Product Information only}
+  RxRefills:
+    position: 45
+    datatype: integer
+    description: Number of refills allowed on Rx
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active]}, then: {field: RxRefills, op: not_null}}
+    - {note: flag RIA for Denied; undefined in source}
+  RxFill:
+    position: 46
+    datatype: integer
+    description: Fill Number for Rx
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active]}, then: {field: RxFill, op: not_null}}
+    - {then: {field: RxFill, op: between, value: [0, 99]}, note: 0 = first dispense; 1 - 99 subsequent refills}
+  RefillRemaining:
+    position: 47
+    datatype: integer
+    description: Number of refills remaining on Rx
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active]}, then: {field: RefillRemaining, op: not_null}}
+  DAW:
+    position: 48
+    datatype: string
+    description: Dispense as Written Code
+    rules:
+    - {note: LEAVE BLANK. Code indicating whether prescriber's instructions regarding generic substitution were followed (NCPDP 408-D8)}
+  NDCNumber:
+    position: 49
+    datatype: string
+    datalength: 11
+    description: Product 11-digit NDC Number.
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active]}, then: {field: NDCNumber, op: not_null}}
+    - {note: 'flag RIA for Pending, Denied, Cancelled, Discontinued; undefined in source'}
+    - {note: No special characters}
+  Medication:
+    position: 50
+    datatype: string
+    description: Product name represented by NDC.
+    rules:
+    - {then: {field: Medication, op: not_null}}
+    - {note: Will be brand name; strength may be included}
+  Quantity:
+    position: 51
+    datatype: decimal
+    description: Amount of product authorized or dispensed.
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active]}, then: {field: Quantity, op: not_null}}
+    - {note: 'flag RIA for Pending, Denied, Cancelled; undefined in source'}
+    - {note: On PENDING amount originally prescribed of single dispense; on ACTIVE/SHIPMENT records amount dispensed}
+  UnitMeasure:
+    position: 52
+    datatype: string
+    description: Unit of measure for product dispensed.
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active]}, then: {field: UnitMeasure, op: not_null}}
+    - {note: flag RIA for Pending; undefined in source}
+  DaySupply:
+    position: 53
+    datatype: integer
+    description: Number of therapy days in product supply dispensed.
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active]}, then: {field: DaySupply, op: not_null}}
+    - {note: On ACTIVE/SHIPMENT records amount dispensed; on other statuses amount originally prescribed for a single dispense}
+  MaterialsSent:
+    position: 54
+    datatype: string
+    datalength: 1
+    allowed_values:
+    - Y
+    - N
+    - U
+    description: Indicator if educational materials was included with shipment.
+    rules:
+    - {note: (LEAVE BLANK)}
+    - {when: {all: [{field: StatusCode, op: eq, value: ACTIVE}, {field: SubStatus, op: in, value: [SHIPMENT, MATERIALS]}]}, then: {field: MaterialsSent, op: not_null}, note: Required on ACTIVE/SHIPMENT or ACTIVE/MATERIALS}
+  ShipDate:
+    position: 55
+    datatype: string
+    dataformat: yyyymmdd
+    description: Date and time product. For PENDING/CAP and PENDING/HER records, provide the appropriate regimen product (Capecitabine or Herceptin)
+    rules:
+    - {when: {all: [{field: StatusCode, op: eq, value: ACTIVE}, {field: SubStatus, op: in, value: [SHIPMENT, MATERIALS]}]}, then: {field: ShipDate, op: not_null}, note: Required on ACTIVE/SHIPMENT or ACTIVE/MATERIALS}
+    - {note: flag CR for Active; undefined in source}
+  productLot:
+    position: 56
+    datatype: string
+    description: Manufacturer's Lot Number(s) from which product was dispensed
+    rules:
+    - {when: {all: [{field: StatusCode, op: eq, value: ACTIVE}, {field: SubStatus, op: eq, value: SHIPMENT}]}, then: {field: productLot, op: not_null}, note: Required on ACTIVE/SHIPMENT}
+    - {note: Multiple lots should be semi-colon delimited (i.e. 12345; 67890)}
+    - {note: flag RIA for Active; undefined in source}
+  shipCarrier:
+    position: 57
+    datatype: string
+    description: Name of delivery courier
+    rules:
+    - {note: flag RIA for Active; undefined in source}
+  shipTrackingNum:
+    position: 58
+    datatype: string
+    description: Tracking Number of shipment
+    rules:
+    - {note: 'flag RIA for Active; undefined in source. If valid HIPAA authorization is not on file, then data will be encrypted'}
+    - {note: Required only where SP has received patient-signed HIPAA consent or SP has signed BAA agreement with Aggregator}
+  prevOthProdDisp:
+    position: 59
+    datatype: integer
+    description: Previous Other Product Dispenses
+    rules:
+    - {note: (LEAVE BLANK). Number of dispenses made to patient for drugs for other manufacturers in same therapeutic area}
+  Primary_CoverageType:
+    position: 60
+    datatype: string
+    allowed_values:
+    - M
+    - P
+    - A
+    - C
+    description: Type of primary benefit coverage
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active]}, then: {field: Primary_CoverageType, op: not_null}}
+    - {note: 'flag RIA for Pending, Denied, Cancelled, Discontinued; undefined in source'}
+    - {note: Will correlate with claimType}
+  Primary_PayerName:
+    position: 61
+    datatype: string
+    description: Name of primary payer for patient
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active]}, then: {field: Primary_PayerName, op: not_null}}
+    - {note: 'flag RIA for Pending, Denied, Cancelled, Discontinued; undefined in source'}
+    - {note: Data may be required to be blocked or masked}
+  Primary_PayerType:
+    position: 62
+    datatype: string
+    allowed_values:
+    - Self Pay
+    - Medicaid
+    - Tricare
+    - Commercial (Third party)
+    - Medicare
+    - Other
+    description: Primary Payer Type
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active]}, then: {field: Primary_PayerType, op: not_null}}
+    - {note: 'flag RIA for Pending, Denied, Cancelled, Discontinued; undefined in source'}
+  Medicare:
+    position: 63
+    datatype: string
+    allowed_values:
+    - Y
+    - N
+    - U
+    description: Indicator if patient is a member of a Medicare D plan.
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  PARequirements:
+    position: 64
+    datatype: string
+    description: Free form text field detailing PA requirements set by Primary Payer.
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  Primary_PBM_Name:
+    position: 65
+    datatype: string
+    description: Name of Patient's primary PBM
+    rules:
+    - {when: {field: Primary_CoverageType, op: eq, value: P}, then: {field: Primary_PBM_Name, op: not_null}, note: Required when primary coverage type is Pharmaceutical}
+    - {note: 'flag RIA, all statuses; undefined in source. Data may be required to be blocked or masked'}
+  Primary_PBM_BIN:
+    position: 66
+    datatype: integer
+    description: Primary PBM Bin
+    rules:
+    - {when: {field: Primary_CoverageType, op: eq, value: P}, then: {field: Primary_PBM_BIN, op: not_null}, note: Required when primary coverage type is Pharmaceutical}
+    - {note: NCPDP Code 1Ø1-A1}
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  Primary_PBM_PCN:
+    position: 67
+    datatype: string
+    description: Primary PBM secondary routing number linked to BIN
+    rules:
+    - {note: NCPDP Code 1Ø4-A4}
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  Primary_PBM_GroupId:
+    position: 68
+    datatype: string
+    description: Primary PBM Group Number
+    rules:
+    - {note: NCPDP Code 3Ø1-C1}
+    - {note: 'flag RIA, all statuses; undefined in source. If valid HIPAA authorization is not on file, data will not be reported'}
+  Primary_PBM_PlanID:
+    position: 69
+    datatype: string
+    description: Primary PBM plan ID
+    rules:
+    - {note: NCPDP Code 524-FO}
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  Secondary_CoverageType:
+    position: 70
+    datatype: string
+    allowed_values:
+    - M
+    - P
+    - A
+    - C
+    description: Type of secondary benefit coverage
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  Secondary_PayerName:
+    position: 71
+    datatype: string
+    description: Name of secondary payer for patient
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source. Data may be required to be blocked or masked'}
+  Secondary_PBM_Name:
+    position: 72
+    datatype: string
+    description: Name of Patient's secondary PBM
+    rules:
+    - {when: {field: Secondary_CoverageType, op: eq, value: P}, then: {field: Secondary_PBM_Name, op: not_null}, note: Required when secondary coverage type is Pharmaceutical}
+    - {note: 'flag RIA, all statuses; undefined in source. Data may be required to be blocked or masked'}
+  Secondary_PayerType:
+    position: 73
+    datatype: string
+    description: Secondary Payer Type
+    rules:
+    - {note: 'Examples - COMMERICAL, MEDICARE, MEDICAID, etc'}
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  Secondary_PBM_BIN:
+    position: 74
+    datatype: integer
+    description: Secondary PBM Bin
+    rules:
+    - {when: {field: Secondary_CoverageType, op: eq, value: P}, then: {field: Secondary_PBM_BIN, op: not_null}, note: Required when secondary coverage type is Pharmaceutical}
+    - {note: NCPDP Code 1Ø1-A1}
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  Secondary_PBM_PCN:
+    position: 75
+    datatype: string
+    description: Secondary PBM secondary routing number linked to BIN
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  Secondary_PBM_GroupId:
+    position: 76
+    datatype: string
+    description: Secondary PBM Group Number
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+    - {note: 'If valid HIPAA authorization is not on file, then data will not be reported'}
+  Secondary_PBM_PlanID:
+    position: 77
+    datatype: string
+    description: Secondary PBM Plan ID
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  Tertiary_CoverageType:
+    position: 78
+    datatype: string
+    allowed_values:
+    - M
+    - P
+    - A
+    - C
+    description: Type of tertiary benefit coverage
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  Tertiary_PayerName:
+    position: 79
+    datatype: string
+    description: Name of tertiary payer for patient
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+    - {note: Data may be required to be blocked or masked}
+  Tertiary_PayerType:
+    position: 80
+    datatype: string
+    description: Tertiary Payer Type
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  Tertiary_PBM_Name:
+    position: 81
+    datatype: string
+    description: Name of Patient's tertiary PBM
+    rules:
+    - {when: {field: Tertiary_CoverageType, op: eq, value: P}, then: {field: Tertiary_PBM_Name, op: not_null}, note: Required when tertiary coverage type is Pharmaceutical}
+    - {note: 'flag RIA, all statuses; undefined in source'}
+    - {note: Data may be required to be blocked or masked}
+  Tertiary_PBM_BIN:
+    position: 82
+    datatype: string
+    description: Tertiary PBM BIN
+    rules:
+    - {when: {field: Tertiary_CoverageType, op: eq, value: P}, then: {field: Tertiary_PBM_BIN, op: not_null}, note: Required when tertiary coverage type is Pharmaceutical}
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  Tertiary_PBM_PCN:
+    position: 83
+    datatype: string
+    description: Tertiary PBM secondary routing number linked to BIN
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  Tertiary_PBM_GroupId:
+    position: 84
+    datatype: string
+    description: Tertiary PBM Group Number
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+    - {note: 'If valid HIPAA authorization is not on file, then data will not be reported'}
+  Tertiary_PBM_PlanID:
+    position: 85
+    datatype: string
+    description: Tertiary PBM plan ID
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source'}
+  ClaimType:
+    position: 86
+    datatype: string
+    allowed_values:
+    - M
+    - P
+    - A
+    - C
+    description: Type of coverage applied to claim
+    rules:
+    - {when: {field: StatusCode, op: in, value: [Active]}, then: {field: ClaimType, op: not_null}}
+    - {note: Will correlate with primary coverage type}
+  PlanPaidAmt:
+    position: 87
+    datatype: decimal
+    datalength: (7,2)
+    dataformat: '#####.##'
+    description: Amount paid by Primary Payer to Pharmacy
+    rules:
+    - {note: Should be 0.00 if paid amount is zero dollars; blank (NULL) if unknown or SP cannot provide information due to contractual obligations}
+  PatCopay:
+    position: 88
+    datatype: decimal
+    datalength: (7,2)
+    dataformat: '#####.##'
+    description: ''
+    rules:
+    - {when: {any: [{all: [{field: StatusCode, op: eq, value: ACTIVE}, {field: SubStatus, op: eq, value: SHIPMENT}]}, {all: [{field: StatusCode, op: eq, value: ACTIVE}, {field: SubStatus, op: eq, value: MATERIALS}]}]}, then: {field: PatCopay, op: not_null}, note: Required on ACTIVE/SHIPMENT or ACTIVE/MATERIALS records}
+    - {note: Should be 0.00 if patient responsibility is zero dollars; blank (NULL) if plan does not include patient responsibility or unknown}
+    - {note: 'flag RIA, Active; undefined in source'}
+  CopayAssistAmount:
+    position: 89
+    datatype: decimal
+    datalength: (7,2)
+    dataformat: '#####.##'
+    description: ''
+    rules:
+    - {note: Should be 0.00 if patient is registered with an assistance program but zero dollars received; blank (NULL) if patient is not linked to an assistance program or unknown}
+    - {note: 'flag RIA, Active; undefined in source'}
+  OthPayerAmt:
+    position: 90
+    datatype: decimal
+    datalength: (7,2)
+    dataformat: '#####.##'
+    description: ''
+    rules:
+    - {note: 'Should be 0.00 if patient has secondary payer but zero dollars received; blank (NULL) if no secondary payer, amount unknown, or SP cannot provide information due to contractual obligations'}
+    - {note: 'flag RIA, Active status only; undefined in source'}
+  XferPharmName:
+    position: 91
+    datatype: string
+    description: Name of pharmacy receiving transfer
+    rules:
+    - {when: {field: SubStatus, op: in, value: [TRANSFER_SP, TRANSFER_HUB]}, then: {field: XferPharmName, op: not_null}, note: Required on records with a TRANSFER_SP or TRANSFER_HUB substatus code}
+    - {note: 'flag RIA, Cancelled and Discontinued statuses; undefined in source'}
+  Dosage:
+    position: 92
+    datatype: string
+    description: Rx Dosage instructions (2x per day, 1x per week, etc)
+    rules:
+    - {note: 'flag CR, Active status only; undefined in source'}
+  Primary_PlanName:
+    position: 93
+    datatype: string
+    description: Primary plan name
+    rules:
+    - {note: 'flag RIA, all statuses; undefined in source. Data may be required to be blocked or masked'}
+  Secondary_PlanName:
+    position: 94
+    datatype: string
+    description: Secondary plan name
+    rules:
+    - {note: 'flag RIA, Active status only; undefined in source. If available; data may be required to be blocked or masked'}
+  ShieldID:
+    position: 95
+    datatype: string
+    description: Encrypted Id generated by the Third Party Aggregator’s SHIELD system.
+    rules:
+    - {note: Required when utilizing the Third Party Aggregator’s Remote SHIELD system}
+    - {note: Should be blank (NULL) where SP provides full PHI under patient-signed HIPAA consent or signed BAA with Aggregator}
+    - {note: 'flag Not Required, all statuses'}

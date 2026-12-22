@@ -1,0 +1,537 @@
+id|category|category_desc|status|substatus|statuscode|substatuscode|pharmcode
+1|C01|PA denied, appeal fails, insurance coverage cannot be secured|PENDING|NEW|PD|NE01|ALL
+2|C01|PA denied, appeal fails, insurance coverage cannot be secured|PENDING|BENEFITS|PD|BE02|ALL
+3|C01|PA denied, appeal fails, insurance coverage cannot be secured|PENDING|PRIORAUTH|PD|PR03|ALL
+4|C01|PA denied, appeal fails, insurance coverage cannot be secured|DENIED|PRIORAUTH|DN|PR03|ALL
+5|C01|PA denied, appeal fails, insurance coverage cannot be secured|PENDING|APPEAL|PD|AP04|ALL
+6|C01|PA denied, appeal fails, insurance coverage cannot be secured|CANCELLED|INSURANCE_DENIED|CA|IN05|ALL
+7|C02|Patient cost too high, copay assistance tried, copay issue unresolved|PENDING|NEW|PD|NE01|ALL
+8|C02|Patient cost too high, copay assistance tried, copay issue unresolved|PENDING|BENEFITS|PD|BE02|ALL
+9|C02|Patient cost too high, copay assistance tried, copay issue unresolved|PENDING|PRIORAUTH|PD|PR03|ALL
+10|C02|Patient cost too high, copay assistance tried, copay issue unresolved|PENDING|PATIENT_FINA|PD|PA06|ALL
+11|C02|Patient cost too high, copay assistance tried, copay issue unresolved|PENDING|COPAY_ASSIST|PD|CO07|ALL
+12|C02|Patient cost too high, copay assistance tried, copay issue unresolved|CANCELLED|INSURANCE_COPAY|CA|IN08|ALL
+13|C03|Missing referral info then prescriber hold, prescriber ends fulfillment with SP|PENDING|NEW|PD|NE01|ALL
+14|C03|Missing referral info then prescriber hold, prescriber ends fulfillment with SP|PENDING|INFORMATION|PD|IN09|ALL
+15|C03|Missing referral info then prescriber hold, prescriber ends fulfillment with SP|PENDING|BENEFITS|PD|BE02|ALL
+16|C03|Missing referral info then prescriber hold, prescriber ends fulfillment with SP|PENDING|PRIORAUTH|PD|PR03|ALL
+17|C03|Missing referral info then prescriber hold, prescriber ends fulfillment with SP|PENDING|PRESCRIBER_HOLD|PD|PR10|ALL
+18|C03|Missing referral info then prescriber hold, prescriber ends fulfillment with SP|CANCELLED|PRESCRIBER_END|CA|PR11|ALL
+19|C04|Therapy start delayed after coverage cleared, patient moves to alternate therapy|PENDING|NEW|PD|NE01|ALL
+20|C04|Therapy start delayed after coverage cleared, patient moves to alternate therapy|PENDING|BENEFITS|PD|BE02|ALL
+21|C04|Therapy start delayed after coverage cleared, patient moves to alternate therapy|PENDING|PRIORAUTH|PD|PR03|ALL
+22|C04|Therapy start delayed after coverage cleared, patient moves to alternate therapy|PENDING|PATIENT_CONT|PD|PA12|ALL
+23|C04|Therapy start delayed after coverage cleared, patient moves to alternate therapy|PENDING|THERAPY_HOLD|PD|TH13|ALL
+24|C04|Therapy start delayed after coverage cleared, patient moves to alternate therapy|CANCELLED|ALT_THERAPY|CA|AL14|ALL
+25|C05|Referral stalls for other reason, patient never reachable after three attempts|PENDING|NEW|PD|NE01|ALL
+26|C05|Referral stalls for other reason, patient never reachable after three attempts|PENDING|OTHER|PD|OT15|ALL
+27|C05|Referral stalls for other reason, patient never reachable after three attempts|PENDING|BENEFITS|PD|BE02|ALL
+28|C05|Referral stalls for other reason, patient never reachable after three attempts|PENDING|PRIORAUTH|PD|PR03|ALL
+29|C05|Referral stalls for other reason, patient never reachable after three attempts|PENDING|PATIENT_CONT|PD|PA12|ALL
+30|C05|Referral stalls for other reason, patient never reachable after three attempts|PENDING|PATIENT_RESP|PD|PA16|ALL
+31|C05|Referral stalls for other reason, patient never reachable after three attempts|CANCELLED|PATIENT_RESP|CA|PA16|ALL
+32|C06|SP found out of network before any dispense, patient transferred to another SP|PENDING|NEW|PD|NE01|ALL
+33|C06|SP found out of network before any dispense, patient transferred to another SP|PENDING|BENEFITS|PD|BE02|ALL
+34|C06|SP found out of network before any dispense, patient transferred to another SP|CANCELLED|INSURANCE_OON|CA|IN17|ALL
+35|C06|SP found out of network before any dispense, patient transferred to another SP|CANCELLED|TRANSFER_SP|CA|TR18|ALL
+36|C07|Prior auth denied, appeal denied, cancelled for other insurance reasons|PENDING|NEW|PD|NE01|ALL
+37|C07|Prior auth denied, appeal denied, cancelled for other insurance reasons|PENDING|BENEFITS|PD|BE02|ALL
+38|C07|Prior auth denied, appeal denied, cancelled for other insurance reasons|PENDING|PRIORAUTH|PD|PR03|ALL
+39|C07|Prior auth denied, appeal denied, cancelled for other insurance reasons|DENIED|PRIORAUTH|DN|PR03|ALL
+40|C07|Prior auth denied, appeal denied, cancelled for other insurance reasons|PENDING|APPEAL|PD|AP04|ALL
+41|C07|Prior auth denied, appeal denied, cancelled for other insurance reasons|DENIED|OTHER|DN|OT15|ALL
+42|C07|Prior auth denied, appeal denied, cancelled for other insurance reasons|CANCELLED|INSURANCE_OTH|CA|IN19|ALL
+43|C08|Patient cannot afford copay even after assistance referral, cancelled|PENDING|NEW|PD|NE01|ALL
+44|C08|Patient cannot afford copay even after assistance referral, cancelled|PENDING|BENEFITS|PD|BE02|ALL
+45|C08|Patient cannot afford copay even after assistance referral, cancelled|PENDING|PRIORAUTH|PD|PR03|ALL
+46|C08|Patient cannot afford copay even after assistance referral, cancelled|PENDING|PATIENT_FINA|PD|PA06|ALL
+47|C08|Patient cannot afford copay even after assistance referral, cancelled|PENDING|COPAY_ASSIST|PD|CO07|ALL
+48|C08|Patient cannot afford copay even after assistance referral, cancelled|CANCELLED|PATIENT_FINA|CA|PA06|ALL
+49|C09|Missing info and slow PA correction delay start, patient then declines|PENDING|NEW|PD|NE01|ALL
+50|C09|Missing info and slow PA correction delay start, patient then declines|PENDING|INFORMATION|PD|IN09|ALL
+51|C09|Missing info and slow PA correction delay start, patient then declines|PENDING|BENEFITS|PD|BE02|ALL
+52|C09|Missing info and slow PA correction delay start, patient then declines|PENDING|PRIORAUTH|PD|PR03|ALL
+53|C09|Missing info and slow PA correction delay start, patient then declines|PENDING|PA_PENDING_CORRECTION|PD|PA20|ALL
+54|C09|Missing info and slow PA correction delay start, patient then declines|PENDING|DELAY|PD|DE21|ALL
+55|C09|Missing info and slow PA correction delay start, patient then declines|PENDING|PATIENT_HOLD|PD|PA22|ALL
+56|C09|Missing info and slow PA correction delay start, patient then declines|CANCELLED|PATIENT_END|CA|PA23|ALL
+57|C10|Referral stalls for an unclassified reason and is cancelled as other|PENDING|NEW|PD|NE01|ALL
+58|C10|Referral stalls for an unclassified reason and is cancelled as other|PENDING|INFORMATION|PD|IN09|ALL
+59|C10|Referral stalls for an unclassified reason and is cancelled as other|PENDING|OTHER|PD|OT15|ALL
+60|C10|Referral stalls for an unclassified reason and is cancelled as other|CANCELLED|OTHER|CA|OT15|ALL
+61|C11|SP is out of network, so the referral is closed and moved to the HUB|PENDING|NEW|PD|NE01|ALL
+62|C11|SP is out of network, so the referral is closed and moved to the HUB|PENDING|BENEFITS|PD|BE02|ALL
+63|C11|SP is out of network, so the referral is closed and moved to the HUB|CANCELLED|INSURANCE_OON|CA|IN17|ALL
+64|C11|SP is out of network, so the referral is closed and moved to the HUB|CANCELLED|TRANSFER_HUB|CA|TR24|ALL
+65|C12|Formulary denial is appealed, then the referral moves to an internal pharmacy|PENDING|NEW|PD|NE01|ALL
+66|C12|Formulary denial is appealed, then the referral moves to an internal pharmacy|PENDING|BENEFITS|PD|BE02|ALL
+67|C12|Formulary denial is appealed, then the referral moves to an internal pharmacy|PENDING|PRIORAUTH|PD|PR03|ALL
+68|C12|Formulary denial is appealed, then the referral moves to an internal pharmacy|DENIED|FORMULARY|DN|FO25|ALL
+69|C12|Formulary denial is appealed, then the referral moves to an internal pharmacy|PENDING|APPEAL|PD|AP04|ALL
+70|C12|Formulary denial is appealed, then the referral moves to an internal pharmacy|CANCELLED|TRANSFER_INTERNAL|CA|TR26|ALL
+71|C13|Referral lacks a valid Rx, PA is denied, appeal is submitted then denied, and the HCP cancels|PENDING|NEW|PD|NE01|OSI
+72|C13|Referral lacks a valid Rx, PA is denied, appeal is submitted then denied, and the HCP cancels|PENDING|MISSING_VALID_RX|PD|MI27|OSI
+73|C13|Referral lacks a valid Rx, PA is denied, appeal is submitted then denied, and the HCP cancels|PENDING|INFORMATION|PD|IN09|OSI
+74|C13|Referral lacks a valid Rx, PA is denied, appeal is submitted then denied, and the HCP cancels|PENDING|BENEFITS|PD|BE02|OSI
+75|C13|Referral lacks a valid Rx, PA is denied, appeal is submitted then denied, and the HCP cancels|PENDING|PRIORAUTH|PD|PR03|OSI
+76|C13|Referral lacks a valid Rx, PA is denied, appeal is submitted then denied, and the HCP cancels|DENIED|PRIORAUTH|DN|PR03|OSI
+77|C13|Referral lacks a valid Rx, PA is denied, appeal is submitted then denied, and the HCP cancels|PENDING|DENIED_APPEAL_SUBMITTED|PD|DE28|OSI
+78|C13|Referral lacks a valid Rx, PA is denied, appeal is submitted then denied, and the HCP cancels|CANCELLED|APPEAL_DENIED|CA|AP29|OSI
+79|C14|Missing patient info delays BI, formulary denial, HCP will not appeal and cancels|PENDING|NEW|PD|NE01|OSI
+80|C14|Missing patient info delays BI, formulary denial, HCP will not appeal and cancels|PENDING|MISSING_PATIENT_INFO|PD|MI30|OSI
+81|C14|Missing patient info delays BI, formulary denial, HCP will not appeal and cancels|PENDING|BENEFITS|PD|BE02|OSI
+82|C14|Missing patient info delays BI, formulary denial, HCP will not appeal and cancels|PENDING|PRIORAUTH|PD|PR03|OSI
+83|C14|Missing patient info delays BI, formulary denial, HCP will not appeal and cancels|DENIED|FORMULARY|DN|FO25|OSI
+84|C14|Missing patient info delays BI, formulary denial, HCP will not appeal and cancels|CANCELLED|PA_DENIED_NO_APPEAL|CA|PA31|OSI
+85|C15|Missing payer info delays BI, step edit denial, SP appeals, insurance denial cancels|PENDING|NEW|PD|NE01|OSI
+86|C15|Missing payer info delays BI, step edit denial, SP appeals, insurance denial cancels|PENDING|BENEFITS|PD|BE02|OSI
+87|C15|Missing payer info delays BI, step edit denial, SP appeals, insurance denial cancels|PENDING|MISSING_PAYER_INFO|PD|MI32|OSI
+88|C15|Missing payer info delays BI, step edit denial, SP appeals, insurance denial cancels|PENDING|BENEFITS|PD|BE02|OSI
+89|C15|Missing payer info delays BI, step edit denial, SP appeals, insurance denial cancels|PENDING|PRIORAUTH|PD|PR03|OSI
+90|C15|Missing payer info delays BI, step edit denial, SP appeals, insurance denial cancels|DENIED|STEP_EDIT|DN|ST33|OSI
+91|C15|Missing payer info delays BI, step edit denial, SP appeals, insurance denial cancels|PENDING|APPEAL|PD|AP04|OSI
+92|C15|Missing payer info delays BI, step edit denial, SP appeals, insurance denial cancels|CANCELLED|INSURANCE_DENIED|CA|IN05|OSI
+93|C16|Prior auth and formulary denials with a failed appeal end in cancellation for no coverage|PENDING|NEW|PD|NE01|ALL
+94|C16|Prior auth and formulary denials with a failed appeal end in cancellation for no coverage|PENDING|BENEFITS|PD|BE02|ALL
+95|C16|Prior auth and formulary denials with a failed appeal end in cancellation for no coverage|PENDING|PRIORAUTH|PD|PR03|ALL
+96|C16|Prior auth and formulary denials with a failed appeal end in cancellation for no coverage|DENIED|PRIORAUTH|DN|PR03|ALL
+97|C16|Prior auth and formulary denials with a failed appeal end in cancellation for no coverage|PENDING|APPEAL|PD|AP04|ALL
+98|C16|Prior auth and formulary denials with a failed appeal end in cancellation for no coverage|DENIED|FORMULARY|DN|FO25|ALL
+99|C16|Prior auth and formulary denials with a failed appeal end in cancellation for no coverage|CANCELLED|INSURANCE_DENIED|CA|IN05|ALL
+100|C17|Copay assistance cannot make the cost affordable so the patient cancels before any fill|PENDING|NEW|PD|NE01|ALL
+101|C17|Copay assistance cannot make the cost affordable so the patient cancels before any fill|PENDING|BENEFITS|PD|BE02|ALL
+102|C17|Copay assistance cannot make the cost affordable so the patient cancels before any fill|PENDING|COPAY_ASSIST|PD|CO07|ALL
+103|C17|Copay assistance cannot make the cost affordable so the patient cancels before any fill|PENDING|PATIENT_FINA|PD|PA06|ALL
+104|C17|Copay assistance cannot make the cost affordable so the patient cancels before any fill|CANCELLED|PATIENT_FINA|CA|PA06|ALL
+105|C18|Patient stalls on cost after benefits check and copay help fails|PENDING|NEW|PD|NE01|CMK
+106|C18|Patient stalls on cost after benefits check and copay help fails|ACTIVE|BENEFITS|AC|BE02|CMK
+107|C18|Patient stalls on cost after benefits check and copay help fails|ACTIVE|PATIENT_FINA|AC|PA06|CMK
+108|C18|Patient stalls on cost after benefits check and copay help fails|PENDING|COPAY_ASSIST|PD|CO07|CMK
+109|C18|Patient stalls on cost after benefits check and copay help fails|CANCELLED|INSURANCE_COPAY|CA|IN08|CMK
+110|C19|Formulary denial is appealed without success and referral is cancelled|PENDING|NEW|PD|NE01|ALL
+111|C19|Formulary denial is appealed without success and referral is cancelled|PENDING|BENEFITS|PD|BE02|ALL
+112|C19|Formulary denial is appealed without success and referral is cancelled|PENDING|PRIORAUTH|PD|PR03|ALL
+113|C19|Formulary denial is appealed without success and referral is cancelled|DENIED|FORMULARY|DN|FO25|ALL
+114|C19|Formulary denial is appealed without success and referral is cancelled|PENDING|APPEAL|PD|AP04|ALL
+115|C19|Formulary denial is appealed without success and referral is cancelled|CANCELLED|INSURANCE_OTH|CA|IN19|ALL
+116|C20|Referral missing information, prescriber delays, then ends with SP|PENDING|NEW|PD|NE01|ALL
+117|C20|Referral missing information, prescriber delays, then ends with SP|PENDING|INFORMATION|PD|IN09|ALL
+118|C20|Referral missing information, prescriber delays, then ends with SP|PENDING|PRESCRIBER_HOLD|PD|PR10|ALL
+119|C20|Referral missing information, prescriber delays, then ends with SP|CANCELLED|PRESCRIBER_END|CA|PR11|ALL
+120|C21|Prior auth denied, HCP appeals, appeal fails and referral is cancelled.|PENDING|NEW|PD|NE01|OSI
+121|C21|Prior auth denied, HCP appeals, appeal fails and referral is cancelled.|PENDING|BENEFITS|PD|BE02|OSI
+122|C21|Prior auth denied, HCP appeals, appeal fails and referral is cancelled.|PENDING|PRIORAUTH|PD|PR03|OSI
+123|C21|Prior auth denied, HCP appeals, appeal fails and referral is cancelled.|DENIED|PRIORAUTH|DN|PR03|OSI
+124|C21|Prior auth denied, HCP appeals, appeal fails and referral is cancelled.|PENDING|DENIED_APPEAL_SUBMITTED|PD|DE28|OSI
+125|C21|Prior auth denied, HCP appeals, appeal fails and referral is cancelled.|CANCELLED|APPEAL_DENIED|CA|AP29|OSI
+126|C22|Step edit denial and HCP chooses not to appeal, so the referral is cancelled.|PENDING|NEW|PD|NE01|OSI
+127|C22|Step edit denial and HCP chooses not to appeal, so the referral is cancelled.|PENDING|BENEFITS|PD|BE02|OSI
+128|C22|Step edit denial and HCP chooses not to appeal, so the referral is cancelled.|DENIED|STEP_EDIT|DN|ST33|OSI
+129|C22|Step edit denial and HCP chooses not to appeal, so the referral is cancelled.|PENDING|PRIORAUTH|PD|PR03|OSI
+130|C22|Step edit denial and HCP chooses not to appeal, so the referral is cancelled.|DENIED|PRIORAUTH|DN|PR03|OSI
+131|C22|Step edit denial and HCP chooses not to appeal, so the referral is cancelled.|CANCELLED|PA_DENIED_NO_APPEAL|CA|PA31|OSI
+132|C23|Referral lacks a valid Rx and patient info, then patient is unreachable and cancelled.|PENDING|NEW|PD|NE01|OSI
+133|C23|Referral lacks a valid Rx and patient info, then patient is unreachable and cancelled.|PENDING|MISSING_VALID_RX|PD|MI27|OSI
+134|C23|Referral lacks a valid Rx and patient info, then patient is unreachable and cancelled.|PENDING|MISSING_PATIENT_INFO|PD|MI30|OSI
+135|C23|Referral lacks a valid Rx and patient info, then patient is unreachable and cancelled.|PENDING|INFORMATION|PD|IN09|OSI
+136|C23|Referral lacks a valid Rx and patient info, then patient is unreachable and cancelled.|PENDING|PATIENT_RESP|PD|PA16|OSI
+137|C23|Referral lacks a valid Rx and patient info, then patient is unreachable and cancelled.|CANCELLED|PATIENT_RESP|CA|PA16|OSI
+138|C24|Patient cannot afford the out-of-pocket cost and cancels before any dispense.|PENDING|NEW|PD|NE01|ALL
+139|C24|Patient cannot afford the out-of-pocket cost and cancels before any dispense.|PENDING|BENEFITS|PD|BE02|ALL
+140|C24|Patient cannot afford the out-of-pocket cost and cancels before any dispense.|PENDING|PRIORAUTH|PD|PR03|ALL
+141|C24|Patient cannot afford the out-of-pocket cost and cancels before any dispense.|PENDING|PATIENT_FINA|PD|PA06|ALL
+142|C24|Patient cannot afford the out-of-pocket cost and cancels before any dispense.|PENDING|COPAY_ASSIST|PD|CO07|ALL
+143|C24|Patient cannot afford the out-of-pocket cost and cancels before any dispense.|CANCELLED|INSURANCE_COPAY|CA|IN08|ALL
+144|C24|Patient cannot afford the out-of-pocket cost and cancels before any dispense.|CANCELLED|PATIENT_FINA|CA|PA06|ALL
+145|D01|Patient delays start, ships twice, then patient ends therapy|PENDING|NEW|PD|NE01|ALL
+146|D01|Patient delays start, ships twice, then patient ends therapy|PENDING|BENEFITS|PD|BE02|ALL
+147|D01|Patient delays start, ships twice, then patient ends therapy|PENDING|PRIORAUTH|PD|PR03|ALL
+148|D01|Patient delays start, ships twice, then patient ends therapy|PENDING|PATIENT_CONT|PD|PA12|ALL
+149|D01|Patient delays start, ships twice, then patient ends therapy|PENDING|PATIENT_RESP|PD|PA16|ALL
+150|D01|Patient delays start, ships twice, then patient ends therapy|PENDING|PATIENT_HOLD|PD|PA22|ALL
+151|D01|Patient delays start, ships twice, then patient ends therapy|ACTIVE|READY|AC|RE34|ALL
+152|D01|Patient delays start, ships twice, then patient ends therapy|ACTIVE|SHIPMENT|AC|SH35|ALL
+153|D01|Patient delays start, ships twice, then patient ends therapy|ACTIVE|SHIPMENT|AC|SH35|ALL
+154|D01|Patient delays start, ships twice, then patient ends therapy|DISCONTINUED|PATIENT_END|DS|PA23|ALL
+155|D02|Inventory shortage delays first fill, later shipments, therapy ends|PENDING|NEW|PD|NE01|ALL
+156|D02|Inventory shortage delays first fill, later shipments, therapy ends|PENDING|BENEFITS|PD|BE02|ALL
+157|D02|Inventory shortage delays first fill, later shipments, therapy ends|PENDING|PRIORAUTH|PD|PR03|ALL
+158|D02|Inventory shortage delays first fill, later shipments, therapy ends|PENDING|INVENTORY_HOLD|PD|IN36|ALL
+159|D02|Inventory shortage delays first fill, later shipments, therapy ends|ACTIVE|READY|AC|RE34|ALL
+160|D02|Inventory shortage delays first fill, later shipments, therapy ends|ACTIVE|SHIPMENT|AC|SH35|ALL
+161|D02|Inventory shortage delays first fill, later shipments, therapy ends|ACTIVE|PATIENT_HOLD|AC|PA22|ALL
+162|D02|Inventory shortage delays first fill, later shipments, therapy ends|ACTIVE|SHIPMENT|AC|SH35|ALL
+163|D02|Inventory shortage delays first fill, later shipments, therapy ends|DISCONTINUED|THERAPY_END|DS|TH37|ALL
+164|D03|Formulary denial overturned on appeal, accumulator enrollment, ships, then out of network|PENDING|NEW|PD|NE01|ALL
+165|D03|Formulary denial overturned on appeal, accumulator enrollment, ships, then out of network|PENDING|BENEFITS|PD|BE02|ALL
+166|D03|Formulary denial overturned on appeal, accumulator enrollment, ships, then out of network|DENIED|FORMULARY|DN|FO25|ALL
+167|D03|Formulary denial overturned on appeal, accumulator enrollment, ships, then out of network|PENDING|APPEAL|PD|AP04|ALL
+168|D03|Formulary denial overturned on appeal, accumulator enrollment, ships, then out of network|PENDING|ACCUMULATOR_MAXIMIZER|PD|AC38|ALL
+169|D03|Formulary denial overturned on appeal, accumulator enrollment, ships, then out of network|ACTIVE|READY|AC|RE34|ALL
+170|D03|Formulary denial overturned on appeal, accumulator enrollment, ships, then out of network|ACTIVE|SHIPMENT|AC|SH35|ALL
+171|D03|Formulary denial overturned on appeal, accumulator enrollment, ships, then out of network|ACTIVE|INSURANCE_HOLD|AC|IN39|ALL
+172|D03|Formulary denial overturned on appeal, accumulator enrollment, ships, then out of network|DISCONTINUED|INSURANCE_OON|DS|IN17|ALL
+173|D03|Formulary denial overturned on appeal, accumulator enrollment, ships, then out of network|DISCONTINUED|TRANSFER_SP|DS|TR18|ALL
+174|D04|Dosage denial fixed with prescriber, ships, prescriber hold, prescriber ends service|PENDING|NEW|PD|NE01|ALL
+175|D04|Dosage denial fixed with prescriber, ships, prescriber hold, prescriber ends service|PENDING|BENEFITS|PD|BE02|ALL
+176|D04|Dosage denial fixed with prescriber, ships, prescriber hold, prescriber ends service|PENDING|PRIORAUTH|PD|PR03|ALL
+177|D04|Dosage denial fixed with prescriber, ships, prescriber hold, prescriber ends service|DENIED|DOSAGE|DN|DO40|ALL
+178|D04|Dosage denial fixed with prescriber, ships, prescriber hold, prescriber ends service|PENDING|PRESCRIBER|PD|PR41|ALL
+179|D04|Dosage denial fixed with prescriber, ships, prescriber hold, prescriber ends service|PENDING|PRIORAUTH|PD|PR03|ALL
+180|D04|Dosage denial fixed with prescriber, ships, prescriber hold, prescriber ends service|ACTIVE|READY|AC|RE34|ALL
+181|D04|Dosage denial fixed with prescriber, ships, prescriber hold, prescriber ends service|ACTIVE|SHIPMENT|AC|SH35|ALL
+182|D04|Dosage denial fixed with prescriber, ships, prescriber hold, prescriber ends service|ACTIVE|PRESCRIBER_HOLD|AC|PR10|ALL
+183|D04|Dosage denial fixed with prescriber, ships, prescriber hold, prescriber ends service|ACTIVE|SHIPMENT|AC|SH35|ALL
+184|D04|Dosage denial fixed with prescriber, ships, prescriber hold, prescriber ends service|DISCONTINUED|PRESCRIBER_END|DS|PR11|ALL
+185|D05|Early refill held as too soon, materials sent, patient switches to alternate therapy|PENDING|NEW|PD|NE01|ALL
+186|D05|Early refill held as too soon, materials sent, patient switches to alternate therapy|PENDING|BENEFITS|PD|BE02|ALL
+187|D05|Early refill held as too soon, materials sent, patient switches to alternate therapy|PENDING|PRIORAUTH|PD|PR03|ALL
+188|D05|Early refill held as too soon, materials sent, patient switches to alternate therapy|ACTIVE|READY|AC|RE34|ALL
+189|D05|Early refill held as too soon, materials sent, patient switches to alternate therapy|ACTIVE|SHIPMENT|AC|SH35|ALL
+190|D05|Early refill held as too soon, materials sent, patient switches to alternate therapy|ACTIVE|HOLD_RTS|AC|HO42|ALL
+191|D05|Early refill held as too soon, materials sent, patient switches to alternate therapy|ACTIVE|SHIPMENT|AC|SH35|ALL
+192|D05|Early refill held as too soon, materials sent, patient switches to alternate therapy|ACTIVE|MATERIALS|AC|MA43|ALL
+193|D05|Early refill held as too soon, materials sent, patient switches to alternate therapy|DISCONTINUED|ALT_THERAPY|DS|AL14|ALL
+194|D06|Patient ships once then stops responding to refill outreach|PENDING|NEW|PD|NE01|ALL
+195|D06|Patient ships once then stops responding to refill outreach|PENDING|BENEFITS|PD|BE02|ALL
+196|D06|Patient ships once then stops responding to refill outreach|PENDING|PRIORAUTH|PD|PR03|ALL
+197|D06|Patient ships once then stops responding to refill outreach|PENDING|PATIENT_CONT|PD|PA12|ALL
+198|D06|Patient ships once then stops responding to refill outreach|ACTIVE|READY|AC|RE34|ALL
+199|D06|Patient ships once then stops responding to refill outreach|ACTIVE|SHIPMENT|AC|SH35|ALL
+200|D06|Patient ships once then stops responding to refill outreach|ACTIVE|PATIENT_RESP|AC|PA16|ALL
+201|D06|Patient ships once then stops responding to refill outreach|PENDING|ADHERENCE_ATTEMPT|PD|AD44|ALL
+202|D06|Patient ships once then stops responding to refill outreach|DISCONTINUED|PATIENT_RESP|DS|PA16|ALL
+203|D07|Patient ships once, then copay becomes unaffordable and therapy ends|PENDING|NEW|PD|NE01|ALL
+204|D07|Patient ships once, then copay becomes unaffordable and therapy ends|PENDING|BENEFITS|PD|BE02|ALL
+205|D07|Patient ships once, then copay becomes unaffordable and therapy ends|PENDING|PRIORAUTH|PD|PR03|ALL
+206|D07|Patient ships once, then copay becomes unaffordable and therapy ends|ACTIVE|READY|AC|RE34|ALL
+207|D07|Patient ships once, then copay becomes unaffordable and therapy ends|ACTIVE|SHIPMENT|AC|SH35|ALL
+208|D07|Patient ships once, then copay becomes unaffordable and therapy ends|PENDING|COPAY_ASSIST|PD|CO07|ALL
+209|D07|Patient ships once, then copay becomes unaffordable and therapy ends|PENDING|PATIENT_FINA|PD|PA06|ALL
+210|D07|Patient ships once, then copay becomes unaffordable and therapy ends|DISCONTINUED|PATIENT_FINA|DS|PA06|ALL
+211|D08|Refill PA denied and appeal fails, so coverage cannot be secured|PENDING|NEW|PD|NE01|ALL
+212|D08|Refill PA denied and appeal fails, so coverage cannot be secured|PENDING|BENEFITS|PD|BE02|ALL
+213|D08|Refill PA denied and appeal fails, so coverage cannot be secured|PENDING|PRIORAUTH|PD|PR03|ALL
+214|D08|Refill PA denied and appeal fails, so coverage cannot be secured|ACTIVE|READY|AC|RE34|ALL
+215|D08|Refill PA denied and appeal fails, so coverage cannot be secured|ACTIVE|SHIPMENT|AC|SH35|ALL
+216|D08|Refill PA denied and appeal fails, so coverage cannot be secured|ACTIVE|INSURANCE_HOLD|AC|IN39|ALL
+217|D08|Refill PA denied and appeal fails, so coverage cannot be secured|DENIED|PRIORAUTH|DN|PR03|ALL
+218|D08|Refill PA denied and appeal fails, so coverage cannot be secured|PENDING|APPEAL|PD|AP04|ALL
+219|D08|Refill PA denied and appeal fails, so coverage cannot be secured|DENIED|OTHER|DN|OT15|ALL
+220|D08|Refill PA denied and appeal fails, so coverage cannot be secured|DISCONTINUED|INSURANCE_DENIED|DS|IN05|ALL
+221|D09|Refill held for accumulator enrollment, copay issue cannot be resolved|PENDING|NEW|PD|NE01|ALL
+222|D09|Refill held for accumulator enrollment, copay issue cannot be resolved|PENDING|BENEFITS|PD|BE02|ALL
+223|D09|Refill held for accumulator enrollment, copay issue cannot be resolved|PENDING|PRIORAUTH|PD|PR03|ALL
+224|D09|Refill held for accumulator enrollment, copay issue cannot be resolved|ACTIVE|READY|AC|RE34|ALL
+225|D09|Refill held for accumulator enrollment, copay issue cannot be resolved|ACTIVE|SHIPMENT|AC|SH35|ALL
+226|D09|Refill held for accumulator enrollment, copay issue cannot be resolved|ACTIVE|INSURANCE_HOLD|AC|IN39|ALL
+227|D09|Refill held for accumulator enrollment, copay issue cannot be resolved|PENDING|ACCUMULATOR_MAXIMIZER|PD|AC38|ALL
+228|D09|Refill held for accumulator enrollment, copay issue cannot be resolved|DISCONTINUED|INSURANCE_COPAY|DS|IN08|ALL
+229|D10|Two fills shipped, refill PA denied, appeal submitted and denied, HCP discontinues|PENDING|NEW|PD|NE01|OSI
+230|D10|Two fills shipped, refill PA denied, appeal submitted and denied, HCP discontinues|PENDING|BENEFITS|PD|BE02|OSI
+231|D10|Two fills shipped, refill PA denied, appeal submitted and denied, HCP discontinues|PENDING|PRIORAUTH|PD|PR03|OSI
+232|D10|Two fills shipped, refill PA denied, appeal submitted and denied, HCP discontinues|PENDING|PATIENT_CONT|PD|PA12|OSI
+233|D10|Two fills shipped, refill PA denied, appeal submitted and denied, HCP discontinues|ACTIVE|READY|AC|RE34|OSI
+234|D10|Two fills shipped, refill PA denied, appeal submitted and denied, HCP discontinues|ACTIVE|SHIPMENT|AC|SH35|OSI
+235|D10|Two fills shipped, refill PA denied, appeal submitted and denied, HCP discontinues|ACTIVE|READY|AC|RE34|OSI
+236|D10|Two fills shipped, refill PA denied, appeal submitted and denied, HCP discontinues|ACTIVE|SHIPMENT|AC|SH35|OSI
+237|D10|Two fills shipped, refill PA denied, appeal submitted and denied, HCP discontinues|ACTIVE|INSURANCE_HOLD|AC|IN39|OSI
+238|D10|Two fills shipped, refill PA denied, appeal submitted and denied, HCP discontinues|DENIED|PRIORAUTH|DN|PR03|OSI
+239|D10|Two fills shipped, refill PA denied, appeal submitted and denied, HCP discontinues|PENDING|DENIED_APPEAL_SUBMITTED|PD|DE28|OSI
+240|D10|Two fills shipped, refill PA denied, appeal submitted and denied, HCP discontinues|DISCONTINUED|APPEAL_DENIED|DS|AP29|OSI
+241|D11|One shipment, reauthorization denied, HCP will not appeal and discontinues|PENDING|NEW|PD|NE01|OSI
+242|D11|One shipment, reauthorization denied, HCP will not appeal and discontinues|PENDING|BENEFITS|PD|BE02|OSI
+243|D11|One shipment, reauthorization denied, HCP will not appeal and discontinues|PENDING|PRIORAUTH|PD|PR03|OSI
+244|D11|One shipment, reauthorization denied, HCP will not appeal and discontinues|ACTIVE|READY|AC|RE34|OSI
+245|D11|One shipment, reauthorization denied, HCP will not appeal and discontinues|ACTIVE|SHIPMENT|AC|SH35|OSI
+246|D11|One shipment, reauthorization denied, HCP will not appeal and discontinues|ACTIVE|INSURANCE_HOLD|AC|IN39|OSI
+247|D11|One shipment, reauthorization denied, HCP will not appeal and discontinues|DENIED|PRIORAUTH|DN|PR03|OSI
+248|D11|One shipment, reauthorization denied, HCP will not appeal and discontinues|DISCONTINUED|PA_DENIED_NO_APPEAL|DS|PA31|OSI
+249|D12|Full rescue call sequence fails to reach the patient and therapy is discontinued|PENDING|NEW|PD|NE01|OSI
+250|D12|Full rescue call sequence fails to reach the patient and therapy is discontinued|PENDING|BENEFITS|PD|BE02|OSI
+251|D12|Full rescue call sequence fails to reach the patient and therapy is discontinued|ACTIVE|READY|AC|RE34|OSI
+252|D12|Full rescue call sequence fails to reach the patient and therapy is discontinued|ACTIVE|SHIPMENT|AC|SH35|OSI
+253|D12|Full rescue call sequence fails to reach the patient and therapy is discontinued|ACTIVE|HOLD_RESCUE_PROGRAM|AC|HO45|OSI
+254|D12|Full rescue call sequence fails to reach the patient and therapy is discontinued|ACTIVE|HOLD_RESCUE_CALL_ONE|AC|HO46|OSI
+255|D12|Full rescue call sequence fails to reach the patient and therapy is discontinued|ACTIVE|HOLD_RESCUE_CALL_TWO|AC|HO47|OSI
+256|D12|Full rescue call sequence fails to reach the patient and therapy is discontinued|ACTIVE|HOLD_RESCUE_CALL_THREE|AC|HO48|OSI
+257|D12|Full rescue call sequence fails to reach the patient and therapy is discontinued|ACTIVE|HOLD_RESCUE_CALL_FOUR|AC|HO49|OSI
+258|D12|Full rescue call sequence fails to reach the patient and therapy is discontinued|ACTIVE|HOLD_RESCUE_CALL_FIVE|AC|HO50|OSI
+259|D12|Full rescue call sequence fails to reach the patient and therapy is discontinued|ACTIVE|HOLD_RESCUE_CALL_SIX|AC|HO51|OSI
+260|D12|Full rescue call sequence fails to reach the patient and therapy is discontinued|DISCONTINUED|PATIENT_RESP|DS|PA16|OSI
+261|D13|Adherence calls and an insurance change after shipment, then patient switches therapy|PENDING|NEW|PD|NE01|OSI
+262|D13|Adherence calls and an insurance change after shipment, then patient switches therapy|PENDING|BENEFITS|PD|BE02|OSI
+263|D13|Adherence calls and an insurance change after shipment, then patient switches therapy|PENDING|PRIORAUTH|PD|PR03|OSI
+264|D13|Adherence calls and an insurance change after shipment, then patient switches therapy|ACTIVE|READY|AC|RE34|OSI
+265|D13|Adherence calls and an insurance change after shipment, then patient switches therapy|ACTIVE|SHIPMENT|AC|SH35|OSI
+266|D13|Adherence calls and an insurance change after shipment, then patient switches therapy|PENDING|ADHERENCE_ATTEMPT|PD|AD44|OSI
+267|D13|Adherence calls and an insurance change after shipment, then patient switches therapy|PENDING|ADHERENCE_SUCCESS|PD|AD52|OSI
+268|D13|Adherence calls and an insurance change after shipment, then patient switches therapy|ACTIVE|HOLD_NEW_INSURANCE_NEEDED|AC|HO53|OSI
+269|D13|Adherence calls and an insurance change after shipment, then patient switches therapy|DISCONTINUED|ALT_THERAPY|DS|AL14|OSI
+270|D14|Shipped once, refill blocked by quantity denial, appeal fails, ends on other insurance reasons|PENDING|NEW|PD|NE01|ALL
+271|D14|Shipped once, refill blocked by quantity denial, appeal fails, ends on other insurance reasons|PENDING|BENEFITS|PD|BE02|ALL
+272|D14|Shipped once, refill blocked by quantity denial, appeal fails, ends on other insurance reasons|PENDING|PRIORAUTH|PD|PR03|ALL
+273|D14|Shipped once, refill blocked by quantity denial, appeal fails, ends on other insurance reasons|ACTIVE|READY|AC|RE34|ALL
+274|D14|Shipped once, refill blocked by quantity denial, appeal fails, ends on other insurance reasons|ACTIVE|SHIPMENT|AC|SH35|ALL
+275|D14|Shipped once, refill blocked by quantity denial, appeal fails, ends on other insurance reasons|ACTIVE|INSURANCE_HOLD|AC|IN39|ALL
+276|D14|Shipped once, refill blocked by quantity denial, appeal fails, ends on other insurance reasons|DENIED|QUANTITY|DN|QU54|ALL
+277|D14|Shipped once, refill blocked by quantity denial, appeal fails, ends on other insurance reasons|PENDING|APPEAL|PD|AP04|ALL
+278|D14|Shipped once, refill blocked by quantity denial, appeal fails, ends on other insurance reasons|DISCONTINUED|INSURANCE_OTH|DS|IN19|ALL
+279|D15|Shipped, then an unspecified hold and missed adherence call lead to services ending|PENDING|NEW|PD|NE01|ALL
+280|D15|Shipped, then an unspecified hold and missed adherence call lead to services ending|PENDING|BENEFITS|PD|BE02|ALL
+281|D15|Shipped, then an unspecified hold and missed adherence call lead to services ending|PENDING|PRIORAUTH|PD|PR03|ALL
+282|D15|Shipped, then an unspecified hold and missed adherence call lead to services ending|PENDING|PATIENT_CONT|PD|PA12|ALL
+283|D15|Shipped, then an unspecified hold and missed adherence call lead to services ending|ACTIVE|READY|AC|RE34|ALL
+284|D15|Shipped, then an unspecified hold and missed adherence call lead to services ending|ACTIVE|SHIPMENT|AC|SH35|ALL
+285|D15|Shipped, then an unspecified hold and missed adherence call lead to services ending|ACTIVE|HOLD_OTHER|AC|HO55|ALL
+286|D15|Shipped, then an unspecified hold and missed adherence call lead to services ending|PENDING|ADHERENCE_ATTEMPT|PD|AD44|ALL
+287|D15|Shipped, then an unspecified hold and missed adherence call lead to services ending|DISCONTINUED|SRX_END|DS|SR56|ALL
+288|D16|Patient completes therapy after two fills with a refill-too-soon delay between them|PENDING|NEW|PD|NE01|ALL
+289|D16|Patient completes therapy after two fills with a refill-too-soon delay between them|PENDING|BENEFITS|PD|BE02|ALL
+290|D16|Patient completes therapy after two fills with a refill-too-soon delay between them|PENDING|PRIORAUTH|PD|PR03|ALL
+291|D16|Patient completes therapy after two fills with a refill-too-soon delay between them|ACTIVE|READY|AC|RE34|ALL
+292|D16|Patient completes therapy after two fills with a refill-too-soon delay between them|ACTIVE|SHIPMENT|AC|SH35|ALL
+293|D16|Patient completes therapy after two fills with a refill-too-soon delay between them|PENDING|ADHERENCE_SUCCESS|PD|AD52|ALL
+294|D16|Patient completes therapy after two fills with a refill-too-soon delay between them|ACTIVE|HOLD_RTS|AC|HO42|ALL
+295|D16|Patient completes therapy after two fills with a refill-too-soon delay between them|ACTIVE|READY|AC|RE34|ALL
+296|D16|Patient completes therapy after two fills with a refill-too-soon delay between them|ACTIVE|SHIPMENT|AC|SH35|ALL
+297|D16|Patient completes therapy after two fills with a refill-too-soon delay between them|DISCONTINUED|COMPLETED|DS|CO57|ALL
+298|D17|Shipped, then pharmacy goes out of network and transfers the patient to the HUB|PENDING|NEW|PD|NE01|ALL
+299|D17|Shipped, then pharmacy goes out of network and transfers the patient to the HUB|PENDING|INFORMATION|PD|IN09|ALL
+300|D17|Shipped, then pharmacy goes out of network and transfers the patient to the HUB|PENDING|BENEFITS|PD|BE02|ALL
+301|D17|Shipped, then pharmacy goes out of network and transfers the patient to the HUB|ACTIVE|READY|AC|RE34|ALL
+302|D17|Shipped, then pharmacy goes out of network and transfers the patient to the HUB|ACTIVE|SHIPMENT|AC|SH35|ALL
+303|D17|Shipped, then pharmacy goes out of network and transfers the patient to the HUB|ACTIVE|INSURANCE_HOLD|AC|IN39|ALL
+304|D17|Shipped, then pharmacy goes out of network and transfers the patient to the HUB|DISCONTINUED|INSURANCE_OON|DS|IN17|ALL
+305|D17|Shipped, then pharmacy goes out of network and transfers the patient to the HUB|DISCONTINUED|TRANSFER_HUB|DS|TR24|ALL
+306|D18|Two shipments then the patient is moved to another internal pharmacy program|PENDING|NEW|PD|NE01|ALL
+307|D18|Two shipments then the patient is moved to another internal pharmacy program|PENDING|BENEFITS|PD|BE02|ALL
+308|D18|Two shipments then the patient is moved to another internal pharmacy program|PENDING|PRIORAUTH|PD|PR03|ALL
+309|D18|Two shipments then the patient is moved to another internal pharmacy program|ACTIVE|READY|AC|RE34|ALL
+310|D18|Two shipments then the patient is moved to another internal pharmacy program|ACTIVE|SHIPMENT|AC|SH35|ALL
+311|D18|Two shipments then the patient is moved to another internal pharmacy program|ACTIVE|READY|AC|RE34|ALL
+312|D18|Two shipments then the patient is moved to another internal pharmacy program|ACTIVE|SHIPMENT|AC|SH35|ALL
+313|D18|Two shipments then the patient is moved to another internal pharmacy program|DISCONTINUED|TRANSFER_INTERNAL|DS|TR26|ALL
+314|D19|Patient ships, refill is held as too soon, then therapy ends|PENDING|NEW|PD|NE01|CMK
+315|D19|Patient ships, refill is held as too soon, then therapy ends|PENDING|BENEFITS|PD|BE02|CMK
+316|D19|Patient ships, refill is held as too soon, then therapy ends|PENDING|PRIORAUTH|PD|PR03|CMK
+317|D19|Patient ships, refill is held as too soon, then therapy ends|PENDING|PATIENT_CONT|PD|PA12|CMK
+318|D19|Patient ships, refill is held as too soon, then therapy ends|ACTIVE|READY|AC|RE34|CMK
+319|D19|Patient ships, refill is held as too soon, then therapy ends|ACTIVE|SHIPMENT|AC|SH35|CMK
+320|D19|Patient ships, refill is held as too soon, then therapy ends|PENDING|HOLD_RTS|PD|HO42|CMK
+321|D19|Patient ships, refill is held as too soon, then therapy ends|ACTIVE|READY|AC|RE34|CMK
+322|D19|Patient ships, refill is held as too soon, then therapy ends|ACTIVE|SHIPMENT|AC|SH35|CMK
+323|D19|Patient ships, refill is held as too soon, then therapy ends|DISCONTINUED|THERAPY_END|DS|TH37|CMK
+324|D20|Patient ships once, then stops responding and is discontinued|PENDING|NEW|PD|NE01|ALL
+325|D20|Patient ships once, then stops responding and is discontinued|PENDING|BENEFITS|PD|BE02|ALL
+326|D20|Patient ships once, then stops responding and is discontinued|PENDING|PATIENT_CONT|PD|PA12|ALL
+327|D20|Patient ships once, then stops responding and is discontinued|PENDING|PATIENT_RESP|PD|PA16|ALL
+328|D20|Patient ships once, then stops responding and is discontinued|ACTIVE|READY|AC|RE34|ALL
+329|D20|Patient ships once, then stops responding and is discontinued|ACTIVE|SHIPMENT|AC|SH35|ALL
+330|D20|Patient ships once, then stops responding and is discontinued|PENDING|ADHERENCE_ATTEMPT|PD|AD44|ALL
+331|D20|Patient ships once, then stops responding and is discontinued|ACTIVE|PATIENT_RESP|AC|PA16|ALL
+332|D20|Patient ships once, then stops responding and is discontinued|DISCONTINUED|PATIENT_RESP|DS|PA16|ALL
+333|D21|Refill blocked by insurance, SP out of network, patient moves to another SP|PENDING|NEW|PD|NE01|ALL
+334|D21|Refill blocked by insurance, SP out of network, patient moves to another SP|PENDING|BENEFITS|PD|BE02|ALL
+335|D21|Refill blocked by insurance, SP out of network, patient moves to another SP|ACTIVE|READY|AC|RE34|ALL
+336|D21|Refill blocked by insurance, SP out of network, patient moves to another SP|ACTIVE|SHIPMENT|AC|SH35|ALL
+337|D21|Refill blocked by insurance, SP out of network, patient moves to another SP|ACTIVE|INSURANCE_HOLD|AC|IN39|ALL
+338|D21|Refill blocked by insurance, SP out of network, patient moves to another SP|DISCONTINUED|INSURANCE_OON|DS|IN17|ALL
+339|D21|Refill blocked by insurance, SP out of network, patient moves to another SP|DISCONTINUED|TRANSFER_SP|DS|TR18|ALL
+340|D22|Patient ships for a while, rescue program calls go unanswered, then discontinued.|PENDING|NEW|PD|NE01|OSI
+341|D22|Patient ships for a while, rescue program calls go unanswered, then discontinued.|PENDING|BENEFITS|PD|BE02|OSI
+342|D22|Patient ships for a while, rescue program calls go unanswered, then discontinued.|PENDING|PRIORAUTH|PD|PR03|OSI
+343|D22|Patient ships for a while, rescue program calls go unanswered, then discontinued.|PENDING|PATIENT_CONT|PD|PA12|OSI
+344|D22|Patient ships for a while, rescue program calls go unanswered, then discontinued.|ACTIVE|READY|AC|RE34|OSI
+345|D22|Patient ships for a while, rescue program calls go unanswered, then discontinued.|ACTIVE|SHIPMENT|AC|SH35|OSI
+346|D22|Patient ships for a while, rescue program calls go unanswered, then discontinued.|ACTIVE|READY|AC|RE34|OSI
+347|D22|Patient ships for a while, rescue program calls go unanswered, then discontinued.|ACTIVE|SHIPMENT|AC|SH35|OSI
+348|D22|Patient ships for a while, rescue program calls go unanswered, then discontinued.|ACTIVE|HOLD_RESCUE_PROGRAM|AC|HO45|OSI
+349|D22|Patient ships for a while, rescue program calls go unanswered, then discontinued.|ACTIVE|HOLD_RESCUE_CALL_ONE|AC|HO46|OSI
+350|D22|Patient ships for a while, rescue program calls go unanswered, then discontinued.|ACTIVE|HOLD_RESCUE_CALL_TWO|AC|HO47|OSI
+351|D22|Patient ships for a while, rescue program calls go unanswered, then discontinued.|DISCONTINUED|PATIENT_RESP|DS|PA16|OSI
+352|D23|Refill coverage lost after formulary denial and appeal denied, HCP discontinues.|PENDING|NEW|PD|NE01|OSI
+353|D23|Refill coverage lost after formulary denial and appeal denied, HCP discontinues.|PENDING|BENEFITS|PD|BE02|OSI
+354|D23|Refill coverage lost after formulary denial and appeal denied, HCP discontinues.|PENDING|PRIORAUTH|PD|PR03|OSI
+355|D23|Refill coverage lost after formulary denial and appeal denied, HCP discontinues.|ACTIVE|READY|AC|RE34|OSI
+356|D23|Refill coverage lost after formulary denial and appeal denied, HCP discontinues.|ACTIVE|SHIPMENT|AC|SH35|OSI
+357|D23|Refill coverage lost after formulary denial and appeal denied, HCP discontinues.|ACTIVE|HOLD_NEW_INSURANCE_NEEDED|AC|HO53|OSI
+358|D23|Refill coverage lost after formulary denial and appeal denied, HCP discontinues.|ACTIVE|INSURANCE_HOLD|AC|IN39|OSI
+359|D23|Refill coverage lost after formulary denial and appeal denied, HCP discontinues.|DENIED|FORMULARY|DN|FO25|OSI
+360|D23|Refill coverage lost after formulary denial and appeal denied, HCP discontinues.|PENDING|APPEAL|PD|AP04|OSI
+361|D23|Refill coverage lost after formulary denial and appeal denied, HCP discontinues.|DISCONTINUED|APPEAL_DENIED|DS|AP29|OSI
+362|D24|SP goes out of network after shipments and transfers the patient to another SP.|PENDING|NEW|PD|NE01|ALL
+363|D24|SP goes out of network after shipments and transfers the patient to another SP.|PENDING|BENEFITS|PD|BE02|ALL
+364|D24|SP goes out of network after shipments and transfers the patient to another SP.|PENDING|PRIORAUTH|PD|PR03|ALL
+365|D24|SP goes out of network after shipments and transfers the patient to another SP.|ACTIVE|READY|AC|RE34|ALL
+366|D24|SP goes out of network after shipments and transfers the patient to another SP.|ACTIVE|SHIPMENT|AC|SH35|ALL
+367|D24|SP goes out of network after shipments and transfers the patient to another SP.|ACTIVE|SHIPMENT|AC|SH35|ALL
+368|D24|SP goes out of network after shipments and transfers the patient to another SP.|PENDING|ADHERENCE_SUCCESS|PD|AD52|ALL
+369|D24|SP goes out of network after shipments and transfers the patient to another SP.|DISCONTINUED|INSURANCE_OON|DS|IN17|ALL
+370|D24|SP goes out of network after shipments and transfers the patient to another SP.|DISCONTINUED|TRANSFER_SP|DS|TR18|ALL
+371|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|PENDING|NEW|PD|NE01|ALL
+372|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|PENDING|BENEFITS|PD|BE02|ALL
+373|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|PENDING|PRIORAUTH|PD|PR03|ALL
+374|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|ACTIVE|READY|AC|RE34|ALL
+375|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|ACTIVE|SHIPMENT|AC|SH35|ALL
+376|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|ACTIVE|SHIPMENT|AC|SH35|ALL
+377|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|ACTIVE|SHIPMENT|AC|SH35|ALL
+378|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|PENDING|ADHERENCE_ATTEMPT|PD|AD44|ALL
+379|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|PENDING|ADHERENCE_SUCCESS|PD|AD52|ALL
+380|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|ACTIVE|SHIPMENT|AC|SH35|ALL
+381|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|ACTIVE|SHIPMENT|AC|SH35|ALL
+382|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|ACTIVE|SHIPMENT|AC|SH35|ALL
+383|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|ACTIVE|INSURANCE_HOLD|AC|IN39|ALL
+384|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|ACTIVE|SHIPMENT|AC|SH35|ALL
+385|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|ACTIVE|SHIPMENT|AC|SH35|ALL
+386|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|ACTIVE|SHIPMENT|AC|SH35|ALL
+387|A01|Long-term patient with ten shipments, adherence calls and a brief insurance hold|ACTIVE|SHIPMENT|AC|SH35|ALL
+388|A02|Step edit denial appealed, then regular shipments with adherence call|PENDING|NEW|PD|NE01|ALL
+389|A02|Step edit denial appealed, then regular shipments with adherence call|PENDING|BENEFITS|PD|BE02|ALL
+390|A02|Step edit denial appealed, then regular shipments with adherence call|PENDING|PRIORAUTH|PD|PR03|ALL
+391|A02|Step edit denial appealed, then regular shipments with adherence call|DENIED|STEP_EDIT|DN|ST33|ALL
+392|A02|Step edit denial appealed, then regular shipments with adherence call|PENDING|APPEAL|PD|AP04|ALL
+393|A02|Step edit denial appealed, then regular shipments with adherence call|PENDING|PATIENT_CONT|PD|PA12|ALL
+394|A02|Step edit denial appealed, then regular shipments with adherence call|ACTIVE|READY|AC|RE34|ALL
+395|A02|Step edit denial appealed, then regular shipments with adherence call|ACTIVE|SHIPMENT|AC|SH35|ALL
+396|A02|Step edit denial appealed, then regular shipments with adherence call|PENDING|ADHERENCE_SUCCESS|PD|AD52|ALL
+397|A02|Step edit denial appealed, then regular shipments with adherence call|ACTIVE|READY|AC|RE34|ALL
+398|A02|Step edit denial appealed, then regular shipments with adherence call|ACTIVE|SHIPMENT|AC|SH35|ALL
+399|A03|Inventory hold delays first fill, patient pauses a refill, then resumes|PENDING|NEW|PD|NE01|ALL
+400|A03|Inventory hold delays first fill, patient pauses a refill, then resumes|PENDING|BENEFITS|PD|BE02|ALL
+401|A03|Inventory hold delays first fill, patient pauses a refill, then resumes|PENDING|PRIORAUTH|PD|PR03|ALL
+402|A03|Inventory hold delays first fill, patient pauses a refill, then resumes|PENDING|INVENTORY_HOLD|PD|IN36|ALL
+403|A03|Inventory hold delays first fill, patient pauses a refill, then resumes|ACTIVE|READY|AC|RE34|ALL
+404|A03|Inventory hold delays first fill, patient pauses a refill, then resumes|ACTIVE|SHIPMENT|AC|SH35|ALL
+405|A03|Inventory hold delays first fill, patient pauses a refill, then resumes|PENDING|ADHERENCE_SUCCESS|PD|AD52|ALL
+406|A03|Inventory hold delays first fill, patient pauses a refill, then resumes|ACTIVE|PATIENT_HOLD|AC|PA22|ALL
+407|A03|Inventory hold delays first fill, patient pauses a refill, then resumes|ACTIVE|READY|AC|RE34|ALL
+408|A03|Inventory hold delays first fill, patient pauses a refill, then resumes|ACTIVE|SHIPMENT|AC|SH35|ALL
+409|A04|Patient enters rescue program after a shipment, is reached on call two, and receives refill|PENDING|NEW|PD|NE01|OSI
+410|A04|Patient enters rescue program after a shipment, is reached on call two, and receives refill|PENDING|BENEFITS|PD|BE02|OSI
+411|A04|Patient enters rescue program after a shipment, is reached on call two, and receives refill|PENDING|PRIORAUTH|PD|PR03|OSI
+412|A04|Patient enters rescue program after a shipment, is reached on call two, and receives refill|ACTIVE|READY|AC|RE34|OSI
+413|A04|Patient enters rescue program after a shipment, is reached on call two, and receives refill|ACTIVE|SHIPMENT|AC|SH35|OSI
+414|A04|Patient enters rescue program after a shipment, is reached on call two, and receives refill|ACTIVE|HOLD_RESCUE_PROGRAM|AC|HO45|OSI
+415|A04|Patient enters rescue program after a shipment, is reached on call two, and receives refill|ACTIVE|HOLD_RESCUE_CALL_ONE|AC|HO46|OSI
+416|A04|Patient enters rescue program after a shipment, is reached on call two, and receives refill|ACTIVE|HOLD_RESCUE_CALL_TWO|AC|HO47|OSI
+417|A04|Patient enters rescue program after a shipment, is reached on call two, and receives refill|ACTIVE|READY|AC|RE34|OSI
+418|A04|Patient enters rescue program after a shipment, is reached on call two, and receives refill|ACTIVE|SHIPMENT|AC|SH35|OSI
+419|A05|Patient decides on M3P enrollment before first shipment, then vacation hold before refill|PENDING|NEW|PD|NE01|OSI
+420|A05|Patient decides on M3P enrollment before first shipment, then vacation hold before refill|PENDING|BENEFITS|PD|BE02|OSI
+421|A05|Patient decides on M3P enrollment before first shipment, then vacation hold before refill|PENDING|PRIORAUTH|PD|PR03|OSI
+422|A05|Patient decides on M3P enrollment before first shipment, then vacation hold before refill|PENDING|PATIENT_CONT|PD|PA12|OSI
+423|A05|Patient decides on M3P enrollment before first shipment, then vacation hold before refill|PENDING|PATIENT_HOLD_M3P_ENROLLMENT|PD|PA58|OSI
+424|A05|Patient decides on M3P enrollment before first shipment, then vacation hold before refill|ACTIVE|READY|AC|RE34|OSI
+425|A05|Patient decides on M3P enrollment before first shipment, then vacation hold before refill|ACTIVE|SHIPMENT|AC|SH35|OSI
+426|A05|Patient decides on M3P enrollment before first shipment, then vacation hold before refill|ACTIVE|HOLD_VACATION|AC|HO59|OSI
+427|A05|Patient decides on M3P enrollment before first shipment, then vacation hold before refill|ACTIVE|READY|AC|RE34|OSI
+428|A05|Patient decides on M3P enrollment before first shipment, then vacation hold before refill|ACTIVE|SHIPMENT|AC|SH35|OSI
+429|A06|Copay assistance used, then payer RTS and drug on hand holds resolved before refill|PENDING|NEW|PD|NE01|OSI
+430|A06|Copay assistance used, then payer RTS and drug on hand holds resolved before refill|PENDING|BENEFITS|PD|BE02|OSI
+431|A06|Copay assistance used, then payer RTS and drug on hand holds resolved before refill|PENDING|COPAY_ASSIST|PD|CO07|OSI
+432|A06|Copay assistance used, then payer RTS and drug on hand holds resolved before refill|PENDING|PRIORAUTH|PD|PR03|OSI
+433|A06|Copay assistance used, then payer RTS and drug on hand holds resolved before refill|ACTIVE|READY|AC|RE34|OSI
+434|A06|Copay assistance used, then payer RTS and drug on hand holds resolved before refill|ACTIVE|SHIPMENT|AC|SH35|OSI
+435|A06|Copay assistance used, then payer RTS and drug on hand holds resolved before refill|ACTIVE|HOLD_PAYER_RTS|AC|HO60|OSI
+436|A06|Copay assistance used, then payer RTS and drug on hand holds resolved before refill|ACTIVE|HOLD_PATIENT_DRUG_ON_HAND|AC|HO61|OSI
+437|A06|Copay assistance used, then payer RTS and drug on hand holds resolved before refill|ACTIVE|READY|AC|RE34|OSI
+438|A06|Copay assistance used, then payer RTS and drug on hand holds resolved before refill|ACTIVE|SHIPMENT|AC|SH35|OSI
+439|A07|New prescriber and lab appointment holds are cleared before the next shipment|PENDING|NEW|PD|NE01|OSI
+440|A07|New prescriber and lab appointment holds are cleared before the next shipment|PENDING|BENEFITS|PD|BE02|OSI
+441|A07|New prescriber and lab appointment holds are cleared before the next shipment|PENDING|PRIORAUTH|PD|PR03|OSI
+442|A07|New prescriber and lab appointment holds are cleared before the next shipment|PENDING|PATIENT_CONT|PD|PA12|OSI
+443|A07|New prescriber and lab appointment holds are cleared before the next shipment|PENDING|PATIENT_RESP|PD|PA16|OSI
+444|A07|New prescriber and lab appointment holds are cleared before the next shipment|ACTIVE|READY|AC|RE34|OSI
+445|A07|New prescriber and lab appointment holds are cleared before the next shipment|ACTIVE|SHIPMENT|AC|SH35|OSI
+446|A07|New prescriber and lab appointment holds are cleared before the next shipment|ACTIVE|HOLD_NEW_HCP_INFO_NEEDED|AC|HO62|OSI
+447|A07|New prescriber and lab appointment holds are cleared before the next shipment|ACTIVE|HOLD_APPT_LABS|AC|HO63|OSI
+448|A07|New prescriber and lab appointment holds are cleared before the next shipment|ACTIVE|READY|AC|RE34|OSI
+449|A07|New prescriber and lab appointment holds are cleared before the next shipment|ACTIVE|SHIPMENT|AC|SH35|OSI
+450|A08|Patient delays starting after first shipment, then refills and continues therapy|PENDING|NEW|PD|NE01|ALL
+451|A08|Patient delays starting after first shipment, then refills and continues therapy|PENDING|BENEFITS|PD|BE02|ALL
+452|A08|Patient delays starting after first shipment, then refills and continues therapy|PENDING|PRIORAUTH|PD|PR03|ALL
+453|A08|Patient delays starting after first shipment, then refills and continues therapy|PENDING|PATIENT_CONT|PD|PA12|ALL
+454|A08|Patient delays starting after first shipment, then refills and continues therapy|PENDING|PATIENT_RESP|PD|PA16|ALL
+455|A08|Patient delays starting after first shipment, then refills and continues therapy|ACTIVE|READY|AC|RE34|ALL
+456|A08|Patient delays starting after first shipment, then refills and continues therapy|ACTIVE|SHIPMENT|AC|SH35|ALL
+457|A08|Patient delays starting after first shipment, then refills and continues therapy|ACTIVE|TREATMENT_DELAY|AC|TR64|ALL
+458|A08|Patient delays starting after first shipment, then refills and continues therapy|ACTIVE|READY|AC|RE34|ALL
+459|A08|Patient delays starting after first shipment, then refills and continues therapy|ACTIVE|SHIPMENT|AC|SH35|ALL
+460|A09|PA correction delays start, then shipment, materials, prescriber hold and a later shipment|PENDING|NEW|PD|NE01|ALL
+461|A09|PA correction delays start, then shipment, materials, prescriber hold and a later shipment|PENDING|BENEFITS|PD|BE02|ALL
+462|A09|PA correction delays start, then shipment, materials, prescriber hold and a later shipment|PENDING|PRIORAUTH|PD|PR03|ALL
+463|A09|PA correction delays start, then shipment, materials, prescriber hold and a later shipment|PENDING|PA_PENDING_CORRECTION|PD|PA20|ALL
+464|A09|PA correction delays start, then shipment, materials, prescriber hold and a later shipment|ACTIVE|READY|AC|RE34|ALL
+465|A09|PA correction delays start, then shipment, materials, prescriber hold and a later shipment|ACTIVE|SHIPMENT|AC|SH35|ALL
+466|A09|PA correction delays start, then shipment, materials, prescriber hold and a later shipment|ACTIVE|MATERIALS|AC|MA43|ALL
+467|A09|PA correction delays start, then shipment, materials, prescriber hold and a later shipment|ACTIVE|PRESCRIBER_HOLD|AC|PR10|ALL
+468|A09|PA correction delays start, then shipment, materials, prescriber hold and a later shipment|ACTIVE|READY|AC|RE34|ALL
+469|A09|PA correction delays start, then shipment, materials, prescriber hold and a later shipment|ACTIVE|SHIPMENT|AC|SH35|ALL
+470|A10|New referral clears benefits, PA and Rx clarification, then ships|PENDING|NEW|PD|NE01|CMK
+471|A10|New referral clears benefits, PA and Rx clarification, then ships|ACTIVE|BENEFITS|AC|BE02|CMK
+472|A10|New referral clears benefits, PA and Rx clarification, then ships|ACTIVE|PRIORAUTH|AC|PR03|CMK
+473|A10|New referral clears benefits, PA and Rx clarification, then ships|ACTIVE|PRESCRIBER|AC|PR41|CMK
+474|A10|New referral clears benefits, PA and Rx clarification, then ships|ACTIVE|READY|AC|RE34|CMK
+475|A10|New referral clears benefits, PA and Rx clarification, then ships|ACTIVE|SHIPMENT|AC|SH35|CMK
+476|A11|PA denial is appealed and approved, then shipments with adherence call|PENDING|NEW|PD|NE01|ALL
+477|A11|PA denial is appealed and approved, then shipments with adherence call|PENDING|BENEFITS|PD|BE02|ALL
+478|A11|PA denial is appealed and approved, then shipments with adherence call|PENDING|PRIORAUTH|PD|PR03|ALL
+479|A11|PA denial is appealed and approved, then shipments with adherence call|DENIED|PRIORAUTH|DN|PR03|ALL
+480|A11|PA denial is appealed and approved, then shipments with adherence call|PENDING|APPEAL|PD|AP04|ALL
+481|A11|PA denial is appealed and approved, then shipments with adherence call|ACTIVE|READY|AC|RE34|ALL
+482|A11|PA denial is appealed and approved, then shipments with adherence call|ACTIVE|SHIPMENT|AC|SH35|ALL
+483|A11|PA denial is appealed and approved, then shipments with adherence call|PENDING|ADHERENCE_SUCCESS|PD|AD52|ALL
+484|A11|PA denial is appealed and approved, then shipments with adherence call|ACTIVE|READY|AC|RE34|ALL
+485|A11|PA denial is appealed and approved, then shipments with adherence call|ACTIVE|SHIPMENT|AC|SH35|ALL
+486|A12|Inventory delay before first fill, then patient pauses a refill and resumes|PENDING|NEW|PD|NE01|ALL
+487|A12|Inventory delay before first fill, then patient pauses a refill and resumes|PENDING|BENEFITS|PD|BE02|ALL
+488|A12|Inventory delay before first fill, then patient pauses a refill and resumes|PENDING|INVENTORY_HOLD|PD|IN36|ALL
+489|A12|Inventory delay before first fill, then patient pauses a refill and resumes|ACTIVE|READY|AC|RE34|ALL
+490|A12|Inventory delay before first fill, then patient pauses a refill and resumes|ACTIVE|SHIPMENT|AC|SH35|ALL
+491|A12|Inventory delay before first fill, then patient pauses a refill and resumes|ACTIVE|PATIENT_HOLD|AC|PA22|ALL
+492|A12|Inventory delay before first fill, then patient pauses a refill and resumes|ACTIVE|READY|AC|RE34|ALL
+493|A12|Inventory delay before first fill, then patient pauses a refill and resumes|ACTIVE|SHIPMENT|AC|SH35|ALL
+494|A13|Patient delays for M3P enrollment decision, then enrolls and receives first shipment.|PENDING|NEW|PD|NE01|OSI
+495|A13|Patient delays for M3P enrollment decision, then enrolls and receives first shipment.|PENDING|BENEFITS|PD|BE02|OSI
+496|A13|Patient delays for M3P enrollment decision, then enrolls and receives first shipment.|PENDING|PRIORAUTH|PD|PR03|OSI
+497|A13|Patient delays for M3P enrollment decision, then enrolls and receives first shipment.|PENDING|PATIENT_CONT|PD|PA12|OSI
+498|A13|Patient delays for M3P enrollment decision, then enrolls and receives first shipment.|ACTIVE|HOLD_M3P_ENROLLMENT|AC|HO65|OSI
+499|A13|Patient delays for M3P enrollment decision, then enrolls and receives first shipment.|ACTIVE|READY|AC|RE34|OSI
+500|A13|Patient delays for M3P enrollment decision, then enrolls and receives first shipment.|ACTIVE|SHIPMENT|AC|SH35|OSI
+501|A14|M3P enrollment pending before dispense, then refill hold for M3P decision after first shipment.|PENDING|NEW|PD|NE01|OSI
+502|A14|M3P enrollment pending before dispense, then refill hold for M3P decision after first shipment.|PENDING|BENEFITS|PD|BE02|OSI
+503|A14|M3P enrollment pending before dispense, then refill hold for M3P decision after first shipment.|PENDING|PRIORAUTH|PD|PR03|OSI
+504|A14|M3P enrollment pending before dispense, then refill hold for M3P decision after first shipment.|PENDING|PATIENT_HOLD_M3P_ENROLLMENT|PD|PA58|OSI
+505|A14|M3P enrollment pending before dispense, then refill hold for M3P decision after first shipment.|ACTIVE|READY|AC|RE34|OSI
+506|A14|M3P enrollment pending before dispense, then refill hold for M3P decision after first shipment.|ACTIVE|SHIPMENT|AC|SH35|OSI
+507|A14|M3P enrollment pending before dispense, then refill hold for M3P decision after first shipment.|ACTIVE|HOLD_M3P_ENROLLMENT|AC|HO65|OSI
+508|A14|M3P enrollment pending before dispense, then refill hold for M3P decision after first shipment.|ACTIVE|READY|AC|RE34|OSI
+509|A14|M3P enrollment pending before dispense, then refill hold for M3P decision after first shipment.|ACTIVE|SHIPMENT|AC|SH35|OSI
+510|A15|Established patient pauses refills for vacation and then resumes shipments.|PENDING|NEW|PD|NE01|OSI
+511|A15|Established patient pauses refills for vacation and then resumes shipments.|PENDING|BENEFITS|PD|BE02|OSI
+512|A15|Established patient pauses refills for vacation and then resumes shipments.|PENDING|PRIORAUTH|PD|PR03|OSI
+513|A15|Established patient pauses refills for vacation and then resumes shipments.|ACTIVE|READY|AC|RE34|OSI
+514|A15|Established patient pauses refills for vacation and then resumes shipments.|ACTIVE|SHIPMENT|AC|SH35|OSI
+515|A15|Established patient pauses refills for vacation and then resumes shipments.|ACTIVE|HOLD_VACATION|AC|HO59|OSI
+516|A15|Established patient pauses refills for vacation and then resumes shipments.|ACTIVE|READY|AC|RE34|OSI
+517|A15|Established patient pauses refills for vacation and then resumes shipments.|ACTIVE|SHIPMENT|AC|SH35|OSI
+518|A16|Copay assistance enables start, later refill is held for payer refill-too-soon rejection.|PENDING|NEW|PD|NE01|OSI
+519|A16|Copay assistance enables start, later refill is held for payer refill-too-soon rejection.|PENDING|BENEFITS|PD|BE02|OSI
+520|A16|Copay assistance enables start, later refill is held for payer refill-too-soon rejection.|PENDING|COPAY_ASSIST|PD|CO07|OSI
+521|A16|Copay assistance enables start, later refill is held for payer refill-too-soon rejection.|PENDING|PATIENT_CONT|PD|PA12|OSI
+522|A16|Copay assistance enables start, later refill is held for payer refill-too-soon rejection.|ACTIVE|READY|AC|RE34|OSI
+523|A16|Copay assistance enables start, later refill is held for payer refill-too-soon rejection.|ACTIVE|SHIPMENT|AC|SH35|OSI
+524|A16|Copay assistance enables start, later refill is held for payer refill-too-soon rejection.|ACTIVE|HOLD_PAYER_RTS|AC|HO60|OSI
+525|A16|Copay assistance enables start, later refill is held for payer refill-too-soon rejection.|ACTIVE|HOLD_PATIENT_DRUG_ON_HAND|AC|HO61|OSI
+526|A16|Copay assistance enables start, later refill is held for payer refill-too-soon rejection.|ACTIVE|READY|AC|RE34|OSI
+527|A16|Copay assistance enables start, later refill is held for payer refill-too-soon rejection.|ACTIVE|SHIPMENT|AC|SH35|OSI
+528|A17|New prescriber and lab appointment cause holds before shipments continue.|PENDING|NEW|PD|NE01|OSI
+529|A17|New prescriber and lab appointment cause holds before shipments continue.|PENDING|BENEFITS|PD|BE02|OSI
+530|A17|New prescriber and lab appointment cause holds before shipments continue.|PENDING|PRIORAUTH|PD|PR03|OSI
+531|A17|New prescriber and lab appointment cause holds before shipments continue.|ACTIVE|READY|AC|RE34|OSI
+532|A17|New prescriber and lab appointment cause holds before shipments continue.|ACTIVE|SHIPMENT|AC|SH35|OSI
+533|A17|New prescriber and lab appointment cause holds before shipments continue.|ACTIVE|HOLD_NEW_HCP_INFO_NEEDED|AC|HO62|OSI
+534|A17|New prescriber and lab appointment cause holds before shipments continue.|ACTIVE|HOLD_APPT_LABS|AC|HO63|OSI
+535|A17|New prescriber and lab appointment cause holds before shipments continue.|ACTIVE|READY|AC|RE34|OSI
+536|A17|New prescriber and lab appointment cause holds before shipments continue.|ACTIVE|SHIPMENT|AC|SH35|OSI

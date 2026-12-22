@@ -1,0 +1,4 @@
+id|product|ndc|quantity|daysupply|unitmeasure|transtype|medication
+1|Arcalyst|73604091404|2|14|VIAL|COM|Arcalyst
+2|Arcalyst|73604091401|1|7|VIAL|COM|Arcalyst
+3|Arcalyst|61755000101|2|14|VIAL|COM|Arcalyst

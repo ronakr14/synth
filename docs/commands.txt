@@ -1,0 +1,14 @@
+python -m venv .venv   
+.venv\Scripts\activate   
+pip install -e .     
+
+
+onboard -- folder structure and necessary prerequisite file
+context -- data dump for the project (creates missing master_data files, appends product rows from the main requirement's product details sheet to product.txt using LLM, then generates patient journeys from the status_map_sheet into patient_journey.txt using LLM; skipped if that file already has rows, --force regenerates; finally creates context/<pharmcode>_context.txt per sp_pharmcodes entry with one row per journey category valid for that pharmcode (ALL or the code; scenario_code, scenarios_sequence = lowest journey id), a unique random patient, and random prescriber/pharmacy (accounts filtered by pharmcode)/payers (1-3, distinct)/dxcodes (1-2, distinct)/product ids taken from client master_data first, else root master_data; seeded per client+pharmcode so output is reproducible; skipped if the file exists, --force regenerates)
+metadata -- generate metadata from excel reqruiements and map default fields to requirements fields (inbound only for now: -i, -c client, -p product, -ft filetype, -ph pharmcode, --force; writes clients/<client>/metadata/inbound/<pharmcode>_<filetype>_<product>.yaml using LLM, see docs/metadata.md)
+map -- LLM-map every field of an inbound metadata yaml to a master field (<table>.<column>, with payer/dxcode instance) into clients/<client>/metadata/mapping/<pharmcode>_<filetype>_<product>.yaml; run after metadata, same args (-c, -p, -ft, -ph, --force); existing files are skipped unless --force (manual edits are lost); low-confidence/duplicate entries get review: true (see docs/map.md)
+generate -- fill master-data fields (patient, account, prescriber, dxcode, payer, product, journey status/substatus) into clients/<client>/output/<pharmcode>_<filetype>_<product>_<yyyymmddhhmmss>.txt (new file each run) from the metadata yaml + mapping yaml + context file, one row per journey step; other fields blank (-c, -ft, -p required; -ph optional, default all pharmacies; --status-codes; --force is deprecated and has no effect; see docs/generate.md)
+verify -- (planned, not implemented) verify the data generated based on testcases
+testcase -- (planned, not implemented) generate ingestion specific testcase
+
+Logs: every command writes logs/<command>_<client>_<yyyymmdd_hhmmss>.log (DEBUG, includes LLM prompts/responses); the console shows INFO and above. Docs: docs/onboard.md, context.md, metadata.md, map.md, generate.md.
