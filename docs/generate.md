@@ -15,6 +15,13 @@ synth generate -c kiniksa -ph WSP -ft sp_status -p arcalyst --status-codes --for
 | `--product` | `-p` | Required, key under `ib` in config.yaml. Only selects the metadata file. |
 | `--status-codes` | | Write statuscode/substatuscode (PD/NE01) instead of status/substatus names. |
 | `--force` | `-f` | Deprecated, no effect (each run writes a new timestamped file). |
+| `--testcase` | `-tc` | `validation`: write test case data instead of the normal file (see below). |
+
+## `-tc validation` (test case data)
+```powershell
+synth generate -c jazz -ft factory -p modeyso -tc validation
+```
+Needs `testcase/<PH>_<ft>_<prod>_validation.txt` (from `synth testcase -v`). Runs the normal generate stages for valid base rows, then writes `output/<PH>_<ft>_<prod>_validation_<yyyymmddhhmmss>.txt` with **one row per test case** (PASS, REJECT and WARN alike): the case's field is overwritten with a concrete value the LLM extracts from `Rule_Violated` (spec: `master_files/testcases/validation_data.txt`; long values come as `repeat`/`count` so lengths are exact; a case may also set a dependent field). Case *i* uses base row *i mod n*. Columns = metadata fields only, so the file loads as-is. A second file `output/<PH>_<ft>_<prod>_validation_<ts>_testcase_map.txt` (same timestamp) maps data rows to test cases: `DataRow|TCID|Category|Field|Rule_Violated|Expected_Result` (`DataRow` = 1-based data row, header not counted). The sp_status context run counter is not updated.
 
 Inputs: `metadata/inbound/<PH>_<ft>_<prod>.yaml` (must be `complete: Y`), `metadata/mapping/<PH>_<ft>_<prod>.yaml` (from `synth map`, must be `complete: Y`, see [map.md](map.md)) and `context/<PH>_context.txt`.
 Log: `logs/generate_<client>_<timestamp>.log` (INFO shows inputs, run number and result; DEBUG adds one line per context row).

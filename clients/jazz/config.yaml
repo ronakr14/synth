@@ -1,0 +1,17 @@
+client: jazz-modeyso
+domain: healthcare
+ib_requirement: "C:\\Users\\RonakRathore\\OneDrive - ConcertAI\\Shared Documents - DA QA SharePoint\\data_forge_requirements\\jazz\\epiodiolex\\Jazz_Inbound_to_CAI_Extracts_Layouts (1).xlsx"
+# ob_requirement: "C:\\Users\\RonakRathore\\OneDrive - ConcertAI\\Shared Documents - DA QA SharePoint\\data_forge_requirements\\jazz\\modeyso\\Modeyso_Outbound_to_ConcertAI_Extracts_Layouts (1).xlsx"
+main_requirement: "C:\\Users\\RonakRathore\\OneDrive - ConcertAI\\Shared Documents - DA QA SharePoint\\data_forge_requirements\\jazz\\epiodiolex\\Jazz_Requirements.xlsx"
+product_details_sheet: "Product Details "
+status_map_sheet: add status map sheet name from main_requirement
+sp_pharmcodes:
+- sp_1
+- sp_2
+
+ib:
+  modeyso:
+    chargebacks:
+      FACT: "Cardinal - Chargebacks "
+    factory:
+      FACT: "Cardinal - Xfactory (Shipments)"

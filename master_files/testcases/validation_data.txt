@@ -1,0 +1,25 @@
+VALIDATION TEST DATA
+
+Task
+You receive validation test cases (TCID, Category, Field, Rule_Violated, Expected_Result) together with the metadata of the fields they test. For every test case return the concrete value(s) to place in a data file row so that a validator can be run against it. Each test case becomes exactly one data row; every other field of the row is already filled with valid data, so return only the field(s) that must be changed.
+
+Rules
+- Return the value that the Rule_Violated text describes. If the text quotes a value (e.g. value 'ABC'), use exactly that value.
+- If the text only describes the value (e.g. "value of 41 characters", "13 total digits"), build a value that matches the description exactly, using the metadata (datalength, datatype, dataformat, allowed_values) for the field.
+- PASS cases need a value that is valid; REJECT and WARN cases need the value that violates the rule. Follow the text, do not second-guess it.
+- Empty / null cases: use the empty string "".
+- Leading and trailing spaces in a quoted value must be kept exactly.
+- When the rule depends on another field (CONDITIONAL_RULE, "when <other field> is <value>"), also return that other field with the value that makes the condition true or false as the text says.
+- Never use the pipe character or a line break in a value; replace a pipe with "/".
+- Field names must be spelled exactly as in the metadata.
+
+Value formats
+- Short value: a JSON string, e.g. "ABC-123 xyz".
+- Long value (more than 30 characters): do not write it out, because the character count would be unreliable. Use {"repeat": "A", "count": 250}, which means the string "A" repeated 250 times. "repeat" is a short non-empty string and "count" an integer from 1 to 1000. The expanded value must be exactly as long as the text says (e.g. 41 characters -> count 41). For numeric fields repeat a digit, e.g. {"repeat": "1", "count": 39}.
+
+Output format
+- One JSON object only, no markdown, no code fences, no commentary.
+- Keys are the TCIDs exactly as supplied; every TCID of the batch must be present.
+- Each value is an object mapping field name -> value (short or long format).
+- Example:
+{"TC001": {"Unique ID": "ABC-123 xyz"}, "TC002": {"Unique ID": {"repeat": "A", "count": 101}}, "TC003": {"Order Number": "ABC"}}

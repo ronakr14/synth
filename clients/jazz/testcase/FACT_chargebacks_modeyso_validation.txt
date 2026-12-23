@@ -1,0 +1,310 @@
+TCID|Category|Field|Rule_Violated|Expected_Result
+TC001|DATATYPE|Unique|datatype string; value 'ABC123'|PASS
+TC002|DATALENGTH|Unique|datalength 100; 101 characters (letter 'A' repeated 101 times)|REJECT
+TC003|DATALENGTH|Unique|datalength 100; 500 characters (letter 'A' repeated 500 times)|REJECT
+TC004|DATALENGTH|Unique|datalength 100; exactly 100 characters (letter 'A' repeated 100 times)|PASS
+TC005|DATALENGTH|Unique|datalength 100; 1 character 'A'|PASS
+TC006|DATATYPE|ORG_CODE|datatype string; value 'AB'|PASS
+TC007|CONDITIONAL_RULE|ORG_CODE|not_null on ORG_CODE; value empty|REJECT
+TC008|CONDITIONAL_RULE|ORG_CODE|not_null on ORG_CODE; value 'AB' (non-empty)|PASS
+TC009|DATALENGTH|ORG_CODE|datalength 8; 9 characters 'ABCDEFGHI'|REJECT
+TC010|DATALENGTH|ORG_CODE|datalength 8; 50 characters (letter 'A' repeated 50 times)|REJECT
+TC011|DATALENGTH|ORG_CODE|datalength 8; exactly 8 characters 'ABCDEFGH'|PASS
+TC012|DATALENGTH|ORG_CODE|datalength 8; 1 character 'A'|PASS
+TC013|DATATYPE|Wholesaler_DEA_number|datatype string; value 'AB1234563'|PASS
+TC014|DATALENGTH|Wholesaler_DEA_number|datalength 9; 10 characters 'AB12345678'|REJECT
+TC015|DATALENGTH|Wholesaler_DEA_number|datalength 9; 60 characters (digit '1' repeated 60 times)|REJECT
+TC016|DATALENGTH|Wholesaler_DEA_number|datalength 9; exactly 9 characters 'AB1234567'|PASS
+TC017|DATALENGTH|Wholesaler_DEA_number|datalength 9; 1 character 'A'|PASS
+TC018|DATATYPE|BACCS_indentifier|datatype integer; value 'ABC' (letters)|REJECT
+TC019|DATATYPE|BACCS_indentifier|datatype integer; value '12.5' (decimal number)|REJECT
+TC020|DATATYPE|BACCS_indentifier|datatype integer; value '#12' (special character)|REJECT
+TC021|DATATYPE|BACCS_indentifier|datatype integer; value '1 2' (embedded space)|REJECT
+TC022|DATATYPE|BACCS_indentifier|datatype integer; value '1,234' (thousands separator)|REJECT
+TC023|DATATYPE|BACCS_indentifier|datatype integer; value 'N/A' (text)|REJECT
+TC024|DATATYPE|BACCS_indentifier|datatype integer; value '12'|PASS
+TC025|DATATYPE|Wholesaler_customer_number|datatype string; valid value 'CUST12345'|PASS
+TC026|DATALENGTH|Wholesaler_customer_number|datalength 15; value of 1 character 'A'|PASS
+TC027|DATALENGTH|Wholesaler_customer_number|datalength 15; value of exactly 15 characters 'ABCDEFGHIJKLMNO'|PASS
+TC028|DATALENGTH|Wholesaler_customer_number|datalength 15; value of 16 characters 'ABCDEFGHIJKLMNOP'|REJECT
+TC029|DATALENGTH|Wholesaler_customer_number|datalength 15; value of 60 characters (much longer than 15) 'A' repeated 60 times|REJECT
+TC030|DATATYPE|Wholesaler_ship_to_number|datatype string; valid value 'SHIP7890'|PASS
+TC031|DATATYPE|Wholesaler_name|datatype string; valid value 'Acme Wholesale'|PASS
+TC032|DATALENGTH|Wholesaler_name|datalength 25; value of 1 character 'A'|PASS
+TC033|DATALENGTH|Wholesaler_name|datalength 25; value of exactly 25 characters 'ABCDEFGHIJKLMNOPQRSTUVWXY'|PASS
+TC034|DATALENGTH|Wholesaler_name|datalength 25; value of 26 characters 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'|REJECT
+TC035|DATALENGTH|Wholesaler_name|datalength 25; value of 80 characters (much longer than 25) 'A' repeated 80 times|REJECT
+TC036|DATATYPE|Wholesaler_city|datatype string; valid value 'Chicago'|PASS
+TC037|DATALENGTH|Wholesaler_city|datalength 25; value of 1 character 'C'|PASS
+TC038|DATALENGTH|Wholesaler_city|datalength 25; value of exactly 25 characters 'ABCDEFGHIJKLMNOPQRSTUVWXY'|PASS
+TC039|DATALENGTH|Wholesaler_city|datalength 25; value of 26 characters 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'|REJECT
+TC040|DATALENGTH|Wholesaler_city|datalength 25; value of 80 characters (much longer than 25) 'A' repeated 80 times|REJECT
+TC041|DATATYPE|Wholesaler_HIN_number|datatype string; valid string value 'HIN12345'|PASS
+TC042|DATALENGTH|Wholesaler_HIN_number|datalength 25; 26 characters 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'|REJECT
+TC043|DATALENGTH|Wholesaler_HIN_number|datalength 25; 100 characters of 'A'|REJECT
+TC044|DATALENGTH|Wholesaler_HIN_number|datalength 25; exactly 25 characters 'ABCDEFGHIJKLMNOPQRSTUVWXY'|PASS
+TC045|DATALENGTH|Wholesaler_HIN_number|datalength 25; 1 character 'A'|PASS
+TC046|DATATYPE|Debit_memo_number|datatype integer; letters 'ABC'|REJECT
+TC047|DATATYPE|Debit_memo_number|datatype integer; decimal number '123.45'|REJECT
+TC048|DATATYPE|Debit_memo_number|datatype integer; special characters '#12$%'|REJECT
+TC049|DATATYPE|Debit_memo_number|datatype integer; number with embedded spaces '12 345'|REJECT
+TC050|DATATYPE|Debit_memo_number|datatype integer; thousands separator '1,234'|REJECT
+TC051|DATATYPE|Debit_memo_number|datatype integer; text 'N/A'|REJECT
+TC052|DATATYPE|Debit_memo_number|datatype integer; valid integer '12345'|PASS
+TC053|CONDITIONAL_RULE|Debit_memo_number|rule not_null on Debit_memo_number; empty value|REJECT
+TC054|CONDITIONAL_RULE|Debit_memo_number|rule not_null on Debit_memo_number; value '987654' present|PASS
+TC055|DATALENGTH|Debit_memo_number|datalength 10; 11 digits '12345678901'|REJECT
+TC056|DATALENGTH|Debit_memo_number|datalength 10; exactly 10 digits '1234567890'|PASS
+TC057|DATATYPE|Debit_memo_line_number|datatype integer; letters 'ABC'|REJECT
+TC058|DATATYPE|Debit_memo_line_number|datatype integer; decimal number '1.5'|REJECT
+TC059|DATATYPE|Debit_memo_line_number|datatype integer; special characters '@#!'|REJECT
+TC060|DATATYPE|Debit_memo_line_number|datatype integer; number with embedded spaces '1 0'|REJECT
+TC061|DATATYPE|Debit_memo_line_number|datatype integer; thousands separator '1,000'|REJECT
+TC062|DATATYPE|Debit_memo_line_number|datatype integer; text 'N/A'|REJECT
+TC063|DATATYPE|Debit_memo_line_number|datatype integer; valid integer '10'|PASS
+TC064|DATATYPE|Create_date|datatype string; valid string value '20240115'|PASS
+TC065|CONDITIONAL_RULE|Create_date|rule not_null on Create_date; empty value|REJECT
+TC066|CONDITIONAL_RULE|Create_date|rule not_null on Create_date; value '2024-01-15' present|PASS
+TC067|DATATYPE|Member_DEA_number|datatype string; value 'AB1234567'|PASS
+TC068|DATALENGTH|Member_DEA_number|datalength 9; value 'AB12345678' (10 characters, one over)|REJECT
+TC069|DATALENGTH|Member_DEA_number|datalength 9; value 'AB1234567890ABCDEFGHIJKLMNOP123' (31 characters, much longer)|REJECT
+TC070|DATALENGTH|Member_DEA_number|datalength 9; value 'CD7654321' (exactly 9 characters)|PASS
+TC071|DATALENGTH|Member_DEA_number|datalength 9; value 'A' (1 character)|PASS
+TC072|DATATYPE|Contract_number|datatype string; value 'CONTRACT1'|PASS
+TC073|DATALENGTH|Contract_number|datalength 10; value 'CT202400012' (11 characters, one over)|REJECT
+TC074|DATALENGTH|Contract_number|datalength 10; value 'CT2024000123456789012345678901' (30 characters, much longer)|REJECT
+TC075|DATALENGTH|Contract_number|datalength 10; value 'CT20240001' (exactly 10 characters)|PASS
+TC076|DATALENGTH|Contract_number|datalength 10; value 'C' (1 character)|PASS
+TC077|DATATYPE|Wholesaler_Invoice_Number|datatype string; value 'INV1001'|PASS
+TC078|CONDITIONAL_RULE|Wholesaler_Invoice_Number|unconditional not_null; value empty|REJECT
+TC079|CONDITIONAL_RULE|Wholesaler_Invoice_Number|unconditional not_null; value 'INV20240001' (non-empty)|PASS
+TC080|DATALENGTH|Wholesaler_Invoice_Number|datalength 15; value 'INV-2024-0001234' (16 characters, one over)|REJECT
+TC081|DATALENGTH|Wholesaler_Invoice_Number|datalength 15; value 'INV-2024-000123456789012345678901' (32 characters, much longer)|REJECT
+TC082|DATALENGTH|Wholesaler_Invoice_Number|datalength 15; value 'INV-2024-000123' (exactly 15 characters)|PASS
+TC083|DATALENGTH|Wholesaler_Invoice_Number|datalength 15; value 'I' (1 character)|PASS
+TC084|DATATYPE|Wholesaler_NDC_Number|datatype string; value 'NDC12345'|PASS
+TC085|DATALENGTH|Wholesaler_NDC_Number|datalength 11; value '000930123012' (12 characters, one over)|REJECT
+TC086|DATALENGTH|Wholesaler_NDC_Number|datalength 11; value '00093012301234567890123456789' (29 characters, much longer)|REJECT
+TC087|DATALENGTH|Wholesaler_NDC_Number|datalength 11; value '00093012301' (exactly 11 characters)|PASS
+TC088|DATALENGTH|Wholesaler_NDC_Number|datalength 11; value '0' (1 character)|PASS
+TC089|DATATYPE|Item_number|datatype string; value 'ABC123' is a valid string|PASS
+TC090|DATALENGTH|Item_number|datalength 15; value 'ABCDE12345FGHIJK' (16 chars, one over)|REJECT
+TC091|DATALENGTH|Item_number|datalength 15; value 'ABCDE12345ABCDE12345ABCDE12345ABCDE12345' (40 chars)|REJECT
+TC092|DATALENGTH|Item_number|datalength 15; value 'ABCDE12345FGHIJ' (exactly 15 chars)|PASS
+TC093|DATALENGTH|Item_number|datalength 15; value 'A' (1 char)|PASS
+TC094|DATATYPE|Extended_contract_number|datatype string; value 'EXT123' is a valid string|PASS
+TC095|DATALENGTH|Extended_contract_number|datalength 10; value 'EXT12345678' (11 chars, one over)|REJECT
+TC096|DATALENGTH|Extended_contract_number|datalength 10; value 'EXT1234567EXT1234567EXT1234567EXT1234567' (40 chars)|REJECT
+TC097|DATALENGTH|Extended_contract_number|datalength 10; value 'EXT1234567' (exactly 10 chars)|PASS
+TC098|DATALENGTH|Extended_contract_number|datalength 10; value 'E' (1 char)|PASS
+TC099|DATATYPE|Actual_Quantity|datatype string; value '100' is a valid string|PASS
+TC100|DATALENGTH|Actual_Quantity|datalength 10; value '12345678901' (11 chars, one over)|REJECT
+TC101|DATALENGTH|Actual_Quantity|datalength 10; value '1234567890123456789012345678901234567890' (40 chars)|REJECT
+TC102|DATALENGTH|Actual_Quantity|datalength 10; value '1234567890' (exactly 10 chars)|PASS
+TC103|DATALENGTH|Actual_Quantity|datalength 10; value '5' (1 char)|PASS
+TC104|DATATYPE|Chargeback_quantity|datatype integer; value 'ABC' (letters)|REJECT
+TC105|DATATYPE|Chargeback_quantity|datatype integer; value '12.5' (decimal number)|REJECT
+TC106|DATATYPE|Chargeback_quantity|datatype integer; value '#12!' (special characters)|REJECT
+TC107|DATATYPE|Chargeback_quantity|datatype integer; value '1 000' (embedded space)|REJECT
+TC108|DATATYPE|Chargeback_quantity|datatype integer; value '1,000' (thousands separator)|REJECT
+TC109|DATATYPE|Chargeback_quantity|datatype integer; value 'N/A' (text)|REJECT
+TC110|DATATYPE|Chargeback_quantity|datatype integer; value '100' is a valid integer|PASS
+TC111|DATATYPE|Unit_of_measure|datatype string; no datatype violation possible without dataformat; value 'EA'|PASS
+TC112|DATALENGTH|Unit_of_measure|datalength 2; value 'EAA' is 3 characters (one over)|REJECT
+TC113|DATALENGTH|Unit_of_measure|datalength 2; value 'EACHBOXCASE' is much longer than 2|REJECT
+TC114|DATALENGTH|Unit_of_measure|datalength 2; value 'EA' is exactly 2 characters|PASS
+TC115|DATALENGTH|Unit_of_measure|datalength 2; value 'E' is 1 character|PASS
+TC116|DATATYPE|Actual_Price|datatype decimal; value 'ABC' (letters)|REJECT
+TC117|DATATYPE|Actual_Price|datatype decimal; value '12A.50' (letter inside number)|REJECT
+TC118|DATATYPE|Actual_Price|datatype decimal; value '12.34.56' (multiple decimal points)|REJECT
+TC119|DATATYPE|Actual_Price|datatype decimal; value '12,5' (comma as decimal separator)|REJECT
+TC120|DATATYPE|Actual_Price|datatype decimal; value '$12.50' (special character)|REJECT
+TC121|DATATYPE|Actual_Price|datatype decimal; value '12.50' (valid decimal)|PASS
+TC122|DATALENGTH|Actual_Price|datalength (11,6); value '123456.123456' has 12 total digits (more than 11)|REJECT
+TC123|DATALENGTH|Actual_Price|datalength (11,6); value '1.1234567' has 7 decimal places (more than 6)|REJECT
+TC124|DATALENGTH|Actual_Price|datalength (11,6); value '12345.123456' has exactly 11 total digits and 6 decimal places|PASS
+TC125|DATALENGTH|Actual_Price|datalength (11,6); value '1' is a single digit|PASS
+TC126|DATATYPE|Contract_price_per_unit|datatype decimal; value 'ABC' (letters)|REJECT
+TC127|DATATYPE|Contract_price_per_unit|datatype decimal; value '12A.50' (letter inside number)|REJECT
+TC128|DATATYPE|Contract_price_per_unit|datatype decimal; value '12.34.56' (multiple decimal points)|REJECT
+TC129|DATATYPE|Contract_price_per_unit|datatype decimal; value '12,5' (comma as decimal separator)|REJECT
+TC130|DATATYPE|Contract_price_per_unit|datatype decimal; value '$12.50' (special character)|REJECT
+TC131|DATATYPE|Contract_price_per_unit|datatype decimal; value '12.50' (valid decimal)|PASS
+TC132|DATALENGTH|Contract_price_per_unit|datalength (11,6); value '123456.123456' has 12 total digits (more than 11)|REJECT
+TC133|DATALENGTH|Contract_price_per_unit|datalength (11,6); value '1.1234567' has 7 decimal places (more than 6)|REJECT
+TC134|DATALENGTH|Contract_price_per_unit|datalength (11,6); value '12345.123456' has exactly 11 total digits and 6 decimal places|PASS
+TC135|DATALENGTH|Contract_price_per_unit|datalength (11,6); value '1' is a single digit|PASS
+TC136|DATATYPE|Chargeback_amount|datatype decimal; value 'ABC' (letters)|REJECT
+TC137|DATATYPE|Chargeback_amount|datatype decimal; value '12A.50' (letter inside number)|REJECT
+TC138|DATATYPE|Chargeback_amount|datatype decimal; value '12.34.56' (multiple decimal points)|REJECT
+TC139|DATATYPE|Chargeback_amount|datatype decimal; value '12,5' (comma as decimal separator)|REJECT
+TC140|DATATYPE|Chargeback_amount|datatype decimal; value '$12.50' (special character)|REJECT
+TC141|DATATYPE|Chargeback_amount|datatype decimal; value '12.50' (valid decimal)|PASS
+TC142|DATALENGTH|Chargeback_amount|datalength (12,6); value '1234567.123456' has 13 total digits (more than 12)|REJECT
+TC143|DATALENGTH|Chargeback_amount|datalength (12,6); value '1.1234567' has 7 decimal places (more than 6)|REJECT
+TC144|DATALENGTH|Chargeback_amount|datalength (12,6); value '123456.123456' has exactly 12 total digits and 6 decimal places|PASS
+TC145|DATALENGTH|Chargeback_amount|datalength (12,6); value '1' is a single digit|PASS
+TC146|DATATYPE|Chargeback_Status_Flag|datatype string; value 'A'|PASS
+TC147|ALLOWED_VALUES|Chargeback_Status_Flag|allowed_values; value 'A'|PASS
+TC148|ALLOWED_VALUES|Chargeback_Status_Flag|allowed_values; value not in list 'B'|REJECT
+TC149|ALLOWED_VALUES|Chargeback_Status_Flag|allowed_values; lower case variant 'a'|REJECT
+TC150|ALLOWED_VALUES|Chargeback_Status_Flag|allowed_values; leading space ' A'|REJECT
+TC151|ALLOWED_VALUES|Chargeback_Status_Flag|allowed_values; trailing space 'A '|REJECT
+TC152|ALLOWED_VALUES|Chargeback_Status_Flag|allowed_values; near-miss value 'AA'|REJECT
+TC153|ALLOWED_VALUES|Chargeback_Status_Flag|allowed_values; value from Chargeback_Processed_Flag list 'P'|REJECT
+TC154|DATALENGTH|Chargeback_Status_Flag|datalength 1; exactly 1 character 'A'|PASS
+TC155|DATALENGTH|Chargeback_Status_Flag|datalength 1; one character over 'AA'|REJECT
+TC156|DATALENGTH|Chargeback_Status_Flag|datalength 1; much longer value 'AAAAAAAAAAAAAAAAAAAA'|REJECT
+TC157|DATATYPE|Stat_date|datatype string; value 'Sample text'|PASS
+TC158|DATATYPE|Chargeback_Processed_Flag|datatype string; value 'P'|PASS
+TC159|ALLOWED_VALUES|Chargeback_Processed_Flag|allowed_values; value 'P'|PASS
+TC160|ALLOWED_VALUES|Chargeback_Processed_Flag|allowed_values; value not in list 'X'|REJECT
+TC161|ALLOWED_VALUES|Chargeback_Processed_Flag|allowed_values; lower case variant 'p'|REJECT
+TC162|ALLOWED_VALUES|Chargeback_Processed_Flag|allowed_values; leading space ' P'|REJECT
+TC163|ALLOWED_VALUES|Chargeback_Processed_Flag|allowed_values; trailing space 'P '|REJECT
+TC164|ALLOWED_VALUES|Chargeback_Processed_Flag|allowed_values; near-miss value 'PP'|REJECT
+TC165|ALLOWED_VALUES|Chargeback_Processed_Flag|allowed_values; value from Chargeback_Status_Flag list 'A'|REJECT
+TC166|DATALENGTH|Chargeback_Processed_Flag|datalength 1; exactly 1 character 'P'|PASS
+TC167|DATALENGTH|Chargeback_Processed_Flag|datalength 1; one character over 'PP'|REJECT
+TC168|DATALENGTH|Chargeback_Processed_Flag|datalength 1; much longer value 'PPPPPPPPPPPPPPPPPPPP'|REJECT
+TC169|DATATYPE|Chargeback_processing_date|datatype string; value 'Sample text'|PASS
+TC170|DATATYPE|Chargeback_Pending_Flag|datatype string; value 'C'|PASS
+TC171|ALLOWED_VALUES|Chargeback_Pending_Flag|allowed_values; value 'C'|PASS
+TC172|ALLOWED_VALUES|Chargeback_Pending_Flag|allowed_values; value 'X' not in list|REJECT
+TC173|ALLOWED_VALUES|Chargeback_Pending_Flag|allowed_values; lower case variant 'c'|REJECT
+TC174|ALLOWED_VALUES|Chargeback_Pending_Flag|allowed_values; leading space ' C'|REJECT
+TC175|ALLOWED_VALUES|Chargeback_Pending_Flag|allowed_values; trailing space 'C '|REJECT
+TC176|ALLOWED_VALUES|Chargeback_Pending_Flag|allowed_values; near-miss value 'D'|REJECT
+TC177|ALLOWED_VALUES|Chargeback_Pending_Flag|allowed_values; numeric value '1' not in list|REJECT
+TC178|DATALENGTH|Chargeback_Pending_Flag|datalength 1; value 'C' (exact length)|PASS
+TC179|DATALENGTH|Chargeback_Pending_Flag|datalength 1; value 'CC' (one character over)|REJECT
+TC180|DATALENGTH|Chargeback_Pending_Flag|datalength 1; value 'CCCCCCCCCCCCCCCCCCCC' (much longer)|REJECT
+TC181|DATATYPE|Member_HIN_number|datatype string; value 'ABC123456'|PASS
+TC182|DATALENGTH|Member_HIN_number|datalength 9; value '123456789' (exact length)|PASS
+TC183|DATALENGTH|Member_HIN_number|datalength 9; value '1' (1 character)|PASS
+TC184|DATALENGTH|Member_HIN_number|datalength 9; value '1234567890' (one character over)|REJECT
+TC185|DATALENGTH|Member_HIN_number|datalength 9; value '12345678901234567890123456789012345678901234567890' (much longer)|REJECT
+TC186|DATATYPE|Wholesaler_invoice_date|datatype string; value '20240115'|PASS
+TC187|DATATYPE|Wholesaler_debit_memo_number|datatype string; value 'DM000123456789A'|PASS
+TC188|DATALENGTH|Wholesaler_debit_memo_number|datalength 15; value '123456789012345' (exact length)|PASS
+TC189|DATALENGTH|Wholesaler_debit_memo_number|datalength 15; value '1' (1 character)|PASS
+TC190|DATALENGTH|Wholesaler_debit_memo_number|datalength 15; value '1234567890123456' (one character over)|REJECT
+TC191|DATALENGTH|Wholesaler_debit_memo_number|datalength 15; value '12345678901234567890123456789012345678901234567890' (much longer)|REJECT
+TC192|DATATYPE|Member_Type_ID|datatype string; valid text value 'MT00001'|PASS
+TC193|DATALENGTH|Member_Type_ID|datalength 7; value of 8 characters 'MT000012'|REJECT
+TC194|DATALENGTH|Member_Type_ID|datalength 7; value of 60 characters (much longer than the limit)|REJECT
+TC195|DATALENGTH|Member_Type_ID|datalength 7; value of exactly 7 characters 'ABCDEFG'|PASS
+TC196|DATALENGTH|Member_Type_ID|datalength 7; value of 1 character 'A'|PASS
+TC197|DATATYPE|Member_Type_Description|datatype string; valid text value 'Retail Pharmacy'|PASS
+TC198|DATALENGTH|Member_Type_Description|datalength 30; value of 31 characters 'ABCDEFGHIJKLMNOPQRSTUVWXYZABCDE'|REJECT
+TC199|DATALENGTH|Member_Type_Description|datalength 30; value of 200 characters (much longer than the limit)|REJECT
+TC200|DATALENGTH|Member_Type_Description|datalength 30; value of exactly 30 characters 'ABCDEFGHIJKLMNOPQRSTUVWXYZABCD'|PASS
+TC201|DATALENGTH|Member_Type_Description|datalength 30; value of 1 character 'A'|PASS
+TC202|DATATYPE|Member_name|datatype string; valid text value 'Acme Community Pharmacy'|PASS
+TC203|DATALENGTH|Member_name|datalength 40; value of 41 characters 'ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNO'|REJECT
+TC204|DATALENGTH|Member_name|datalength 40; value of 250 characters (much longer than the limit)|REJECT
+TC205|DATALENGTH|Member_name|datalength 40; value of exactly 40 characters 'ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMN'|PASS
+TC206|DATALENGTH|Member_name|datalength 40; value of 1 character 'A'|PASS
+TC207|DATATYPE|Member_address_line_1|datatype string; valid text value '12 High Street'|PASS
+TC208|DATALENGTH|Member_address_line_1|datalength 40; value of 41 characters 'ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNO'|REJECT
+TC209|DATALENGTH|Member_address_line_1|datalength 40; value of 250 characters (much longer than the limit)|REJECT
+TC210|DATALENGTH|Member_address_line_1|datalength 40; value of exactly 40 characters 'ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMN'|PASS
+TC211|DATALENGTH|Member_address_line_1|datalength 40; value of 1 character 'A'|PASS
+TC212|DATATYPE|Member_address_line_2|datatype string; value 'Suite 200' is a valid string|PASS
+TC213|DATALENGTH|Member_address_line_2|datalength 40; value of 41 characters (one over the limit)|REJECT
+TC214|DATALENGTH|Member_address_line_2|datalength 40; value of 120 characters (much longer than the limit)|REJECT
+TC215|DATALENGTH|Member_address_line_2|datalength 40; value of exactly 40 characters|PASS
+TC216|DATALENGTH|Member_address_line_2|datalength 40; value of 1 character 'A'|PASS
+TC217|DATATYPE|Member_city|datatype string; value 'Springfield' is a valid string|PASS
+TC218|DATALENGTH|Member_city|datalength 40; value of 41 characters (one over the limit)|REJECT
+TC219|DATALENGTH|Member_city|datalength 40; value of 120 characters (much longer than the limit)|REJECT
+TC220|DATALENGTH|Member_city|datalength 40; value of exactly 40 characters|PASS
+TC221|DATALENGTH|Member_city|datalength 40; value of 1 character 'A'|PASS
+TC222|DATATYPE|Member_state|datatype string; value 'Ohio' is a valid string|PASS
+TC223|DATALENGTH|Member_state|datalength 40; value of 41 characters (one over the limit)|REJECT
+TC224|DATALENGTH|Member_state|datalength 40; value of 120 characters (much longer than the limit)|REJECT
+TC225|DATALENGTH|Member_state|datalength 40; value of exactly 40 characters|PASS
+TC226|DATALENGTH|Member_state|datalength 40; value of 1 character 'A'|PASS
+TC227|DATATYPE|Member_zip_code|datatype string; value '45202' is a valid string|PASS
+TC228|DATALENGTH|Member_zip_code|datalength 5; value '123456' has 6 characters (one over the limit)|REJECT
+TC229|DATALENGTH|Member_zip_code|datalength 5; value of 50 characters (much longer than the limit)|REJECT
+TC230|DATALENGTH|Member_zip_code|datalength 5; value '12345' has exactly 5 characters|PASS
+TC231|DATALENGTH|Member_zip_code|datalength 5; value '1' has 1 character|PASS
+TC232|DATATYPE|Group_state|datatype integer; value 'ABC' (letters)|REJECT
+TC233|DATATYPE|Group_state|datatype integer; value '12.5' (decimal number)|REJECT
+TC234|DATATYPE|Group_state|datatype integer; value '12#' (special character)|REJECT
+TC235|DATATYPE|Group_state|datatype integer; value '1 2' (embedded space)|REJECT
+TC236|DATATYPE|Group_state|datatype integer; value '1,000' (thousands separator)|REJECT
+TC237|DATATYPE|Group_state|datatype integer; value 'N/A' (text)|REJECT
+TC238|DATATYPE|Group_state|datatype integer; value '12'|PASS
+TC239|DATATYPE|Group_number|datatype integer; value 'ABC' (letters)|REJECT
+TC240|DATATYPE|Group_number|datatype integer; value '12.5' (decimal number)|REJECT
+TC241|DATATYPE|Group_number|datatype integer; value '12#' (special character)|REJECT
+TC242|DATATYPE|Group_number|datatype integer; value '1 2' (embedded space)|REJECT
+TC243|DATATYPE|Group_number|datatype integer; value '1,000' (thousands separator)|REJECT
+TC244|DATATYPE|Group_number|datatype integer; value 'N/A' (text)|REJECT
+TC245|DATATYPE|Group_number|datatype integer; value '4567'|PASS
+TC246|DATATYPE|Company_division|datatype integer; value 'ABC' (letters)|REJECT
+TC247|DATATYPE|Company_division|datatype integer; value '12.5' (decimal number)|REJECT
+TC248|DATATYPE|Company_division|datatype integer; value '12#' (special character)|REJECT
+TC249|DATATYPE|Company_division|datatype integer; value '1 2' (embedded space)|REJECT
+TC250|DATATYPE|Company_division|datatype integer; value '1,000' (thousands separator)|REJECT
+TC251|DATATYPE|Company_division|datatype integer; value 'N/A' (text)|REJECT
+TC252|DATATYPE|Company_division|datatype integer; value '10'|PASS
+TC253|DATATYPE|Contract_Name|datatype string; value 'Contract A'|PASS
+TC254|DATALENGTH|Contract_Name|datalength 25; value 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' (26 characters)|REJECT
+TC255|DATALENGTH|Contract_Name|datalength 25; value of 100 characters 'A' (much longer)|REJECT
+TC256|DATALENGTH|Contract_Name|datalength 25; value 'ABCDEFGHIJKLMNOPQRSTUVWXY' (exactly 25 characters)|PASS
+TC257|DATALENGTH|Contract_Name|datalength 25; value 'A' (1 character)|PASS
+TC258|DATATYPE|Bid_contract_number|datatype string; value 'BID-0042' is a valid string|PASS
+TC259|DATALENGTH|Bid_contract_number|datalength 10; value 'BID12345678' has 11 characters|REJECT
+TC260|DATALENGTH|Bid_contract_number|datalength 10; value 'BID1234567890123456789012345678901234567890' has 42 characters|REJECT
+TC261|DATALENGTH|Bid_contract_number|datalength 10; value 'BID1234567' has exactly 10 characters|PASS
+TC262|DATALENGTH|Bid_contract_number|datalength 10; value 'B' has 1 character|PASS
+TC263|DATATYPE|Bid_contract_type|datatype integer; value 'ABC' contains letters|REJECT
+TC264|DATATYPE|Bid_contract_type|datatype integer; value '12.5' is a decimal number|REJECT
+TC265|DATATYPE|Bid_contract_type|datatype integer; value '12#4' contains a special character|REJECT
+TC266|DATATYPE|Bid_contract_type|datatype integer; value '1 234' has an embedded space|REJECT
+TC267|DATATYPE|Bid_contract_type|datatype integer; value '1,234' has a thousands separator|REJECT
+TC268|DATATYPE|Bid_contract_type|datatype integer; value 'N/A' is text|REJECT
+TC269|DATATYPE|Bid_contract_type|datatype integer; value '3' is a valid integer|PASS
+TC270|DATATYPE|Status_code|datatype string; value 'A' is a valid string|PASS
+TC271|DATALENGTH|Status_code|datalength 1; value 'AB' has 2 characters|REJECT
+TC272|DATALENGTH|Status_code|datalength 1; value 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' has 26 characters|REJECT
+TC273|DATALENGTH|Status_code|datalength 1; value '1' has exactly 1 character|PASS
+TC274|DATATYPE|Contract_reference_number|datatype integer; value 'REF' contains letters|REJECT
+TC275|DATATYPE|Contract_reference_number|datatype integer; value '100.25' is a decimal number|REJECT
+TC276|DATATYPE|Contract_reference_number|datatype integer; value '10@5' contains a special character|REJECT
+TC277|DATATYPE|Contract_reference_number|datatype integer; value '10 500' has an embedded space|REJECT
+TC278|DATATYPE|Contract_reference_number|datatype integer; value '10,500' has a thousands separator|REJECT
+TC279|DATATYPE|Contract_reference_number|datatype integer; value 'N/A' is text|REJECT
+TC280|DATATYPE|Contract_reference_number|datatype integer; value '1050' is a valid integer|PASS
+TC281|DATATYPE|Customer_contract_number|datatype string; valid string value 'CUST-001'|PASS
+TC282|DATALENGTH|Customer_contract_number|datalength 15; value 'CC12345678901234' (16 characters)|REJECT
+TC283|DATALENGTH|Customer_contract_number|datalength 15; value 'ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMN' (40 characters)|REJECT
+TC284|DATALENGTH|Customer_contract_number|datalength 15; value 'CC1234567890123' (exactly 15 characters)|PASS
+TC285|DATALENGTH|Customer_contract_number|datalength 15; value 'A' (1 character)|PASS
+TC286|DATATYPE|Sales_type|datatype string; valid string value 'A'|PASS
+TC287|DATALENGTH|Sales_type|datalength 1; value 'AB' (2 characters)|REJECT
+TC288|DATALENGTH|Sales_type|datalength 1; value 'ABCDEFGHIJ' (10 characters)|REJECT
+TC289|DATALENGTH|Sales_type|datalength 1; value 'B' (exactly 1 character)|PASS
+TC290|DATATYPE|Preparation_date|datatype string; valid string value '20240115'|PASS
+TC291|DATATYPE|Due_date|datatype string; valid string value '20240229'|PASS
+TC292|DATATYPE|Notification_date|datatype string; value 'Sample text'|PASS
+TC293|DATATYPE|Effective_from_date|datatype string; value 'Sample text'|PASS
+TC294|DATATYPE|Effective_to_date|datatype string; value 'Sample text'|PASS
+TC295|DATATYPE|Extension_date|datatype string; value 'Sample text'|PASS
+TC296|DATATYPE|Sales_volume|datatype integer; value 'ABC'|REJECT
+TC297|DATATYPE|Sales_volume|datatype integer; decimal number value '12.5'|REJECT
+TC298|DATATYPE|Sales_volume|datatype integer; special characters value '#$%'|REJECT
+TC299|DATATYPE|Sales_volume|datatype integer; number with embedded space value '1 000'|REJECT
+TC300|DATATYPE|Sales_volume|datatype integer; thousands separator value '1,000'|REJECT
+TC301|DATATYPE|Sales_volume|datatype integer; text value 'N/A'|REJECT
+TC302|DATATYPE|Sales_volume|datatype integer; letters mixed with digits value '12AB'|REJECT
+TC303|DATATYPE|Sales_volume|datatype integer; valid integer value '12'|PASS
+TC304|DATATYPE|Sales_volume|datatype integer; valid integer value '0'|PASS
+TC305|DATATYPE|Item_Description|datatype string; valid string value 'Aspirin 100mg tablets'|PASS
+TC306|DATALENGTH|Item_Description|datalength 40; 41 characters (letter 'A' repeated 41 times)|REJECT
+TC307|DATALENGTH|Item_Description|datalength 40; much longer value of 200 characters (letter 'A' repeated 200 times)|REJECT
+TC308|DATALENGTH|Item_Description|datalength 40; exactly 40 characters (letter 'A' repeated 40 times)|PASS
+TC309|DATALENGTH|Item_Description|datalength 40; 1 character value 'A'|PASS

@@ -1,0 +1,250 @@
+generated_at: "2026-12-23T07:15:33Z"
+complete: Y
+fields:
+  Unique:
+    master_field: null
+    confidence: 0.9
+    reason: Row identifier, not held in master data
+  ORG_CODE:
+    master_field: accounts.code
+    confidence: 0.5
+    reason: Client two-character identifier is closest to the account code
+    review: true
+  Wholesaler_DEA_number:
+    master_field: accounts.dea
+    confidence: 0.9
+    reason: Wholesaler account (config pharmcode, e.g. FACT) DEA
+  BACCS_indentifier:
+    master_field: null
+    confidence: 0.85
+    reason: Client BACCS identifier has no master equivalent
+  Wholesaler_customer_number:
+    master_field: null
+    confidence: 0.8
+    reason: Wholesaler account number is not in master
+  Wholesaler_ship_to_number:
+    master_field: null
+    confidence: 0.85
+    reason: Wholesaler ship-to number is not in master
+  Wholesaler_name:
+    master_field: accounts.name
+    confidence: 0.9
+    reason: Wholesaler account (config pharmcode, e.g. FACT) name
+  Wholesaler_city:
+    master_field: accounts.city
+    confidence: 0.9
+    reason: Wholesaler account (config pharmcode, e.g. FACT) city
+  Wholesaler_HIN_number:
+    master_field: null
+    confidence: 0.8
+    reason: Wholesaler HIN is not in master (prescriber.hin is for prescribers)
+  Debit_memo_number:
+    master_field: null
+    confidence: 0.95
+    reason: Transaction document number
+  Debit_memo_line_number:
+    master_field: null
+    confidence: 0.95
+    reason: Line sequence number
+  Create_date:
+    master_field: null
+    confidence: 0.9
+    reason: Record creation date, not master data
+  Member_DEA_number:
+    master_field: accounts.dea
+    confidence: 0.65
+    reason: Member (pharmacy) DEA number matches account DEA
+    review: true
+  Contract_number:
+    master_field: null
+    confidence: 0.9
+    reason: Contract number not held in master
+  Wholesaler_Invoice_Number:
+    master_field: null
+    confidence: 0.95
+    reason: Invoice number is transactional
+  Wholesaler_NDC_Number:
+    master_field: product.ndc
+    confidence: 0.6
+    reason: NDC of the product on the chargeback line
+    review: true
+  Item_number:
+    master_field: null
+    confidence: 0.4
+    reason: Wholesaler item number is not held in the master data
+    review: true
+  Extended_contract_number:
+    master_field: null
+    confidence: 0.9
+    reason: Contract number is not in the master data
+  Actual_Quantity:
+    master_field: product.quantity
+    confidence: 0.55
+    reason: Quantity maps to product.quantity
+    review: true
+  Chargeback_quantity:
+    master_field: product.quantity
+    confidence: 0.45
+    reason: Quantity on the chargeback line
+    review: true
+  Unit_of_measure:
+    master_field: product.unitmeasure
+    confidence: 0.9
+    reason: Unit of measure maps directly
+  Actual_Price:
+    master_field: null
+    confidence: 0.9
+    reason: Pricing is not in the master data
+  Contract_price_per_unit:
+    master_field: null
+    confidence: 0.9
+    reason: Pricing is not in the master data
+  Chargeback_amount:
+    master_field: null
+    confidence: 0.95
+    reason: Monetary amount is not in the master data
+  Chargeback_Status_Flag:
+    master_field: null
+    confidence: 0.8
+    reason: Chargeback flag is not a patient journey status
+  Stat_date:
+    master_field: null
+    confidence: 0.9
+    reason: Date is not in the master data
+  Chargeback_Processed_Flag:
+    master_field: null
+    confidence: 0.85
+    reason: Chargeback processing flag is not in the master data
+  Chargeback_processing_date:
+    master_field: null
+    confidence: 0.95
+    reason: Processing date is not in the master data
+  Chargeback_Pending_Flag:
+    master_field: null
+    confidence: 0.85
+    reason: Chargeback pending flag is not in the master data
+  Member_HIN_number:
+    master_field: null
+    confidence: 0.6
+    reason: Member HIN is a facility/member identifier; prescriber.hin is for the prescriber, not the member
+    review: true
+  Wholesaler_invoice_date:
+    master_field: null
+    confidence: 0.95
+    reason: Wholesaler invoice date is not held in master data
+  Wholesaler_debit_memo_number:
+    master_field: null
+    confidence: 0.95
+    reason: Debit memo number is a transaction identifier
+  Member_Type_ID:
+    master_field: null
+    confidence: 0.85
+    reason: Member type code has no master equivalent
+  Member_Type_Description:
+    master_field: null
+    confidence: 0.85
+    reason: Member type description has no master equivalent
+  Member_name:
+    master_field: accounts.name
+    confidence: 0.6
+    reason: The chargeback member is the purchasing pharmacy account
+    review: true
+  Member_address_line_1:
+    master_field: accounts.addr1
+    confidence: 0.6
+    reason: Pharmacy account address line 1
+    review: true
+  Member_address_line_2:
+    master_field: accounts.addr2
+    confidence: 0.6
+    reason: Pharmacy account address line 2
+    review: true
+  Member_city:
+    master_field: accounts.city
+    confidence: 0.6
+    reason: Pharmacy account city
+    review: true
+  Member_state:
+    master_field: accounts.state
+    confidence: 0.6
+    reason: Pharmacy account state
+    review: true
+  Member_zip_code:
+    master_field: accounts.zip
+    confidence: 0.6
+    reason: Pharmacy account zip
+    review: true
+  Group_state:
+    master_field: null
+    confidence: 0.85
+    reason: Contract group state is not in master data
+  Group_number:
+    master_field: null
+    confidence: 0.85
+    reason: Contract or GPO group number is not payer.groupid
+  Company_division:
+    master_field: null
+    confidence: 0.9
+    reason: Not in master data
+  Contract_Name:
+    master_field: null
+    confidence: 0.9
+    reason: Contract name is not in master data
+  Bid_contract_number:
+    master_field: null
+    confidence: 0.92
+    reason: Contract number is not in master data
+  Bid_contract_type:
+    master_field: null
+    confidence: 0.9
+    reason: Contract type for chargebacks; no master field holds contract data
+  Status_code:
+    master_field: null
+    confidence: 0.9
+    reason: No patient journey for chargebacks
+  Contract_reference_number:
+    master_field: null
+    confidence: 0.9
+    reason: Contract identifier; not held in master data
+  Customer_contract_number:
+    master_field: null
+    confidence: 0.9
+    reason: Contract identifier; not held in master data
+  Sales_type:
+    master_field: null
+    confidence: 0.7
+    reason: Contract sales type; not the same as product.transtype
+    review: true
+  Preparation_date:
+    master_field: null
+    confidence: 0.95
+    reason: Contract document date; no master field
+  Due_date:
+    master_field: null
+    confidence: 0.95
+    reason: Contract date; no master field
+  Notification_date:
+    master_field: null
+    confidence: 0.95
+    reason: Contract date; no master field
+  Effective_from_date:
+    master_field: null
+    confidence: 0.95
+    reason: Contract effective date; no master field
+  Effective_to_date:
+    master_field: null
+    confidence: 0.95
+    reason: Contract effective date; no master field
+  Extension_date:
+    master_field: null
+    confidence: 0.95
+    reason: Contract extension date; no master field
+  Sales_volume:
+    master_field: null
+    confidence: 0.9
+    reason: Report frequency; no master field
+  Item_Description:
+    master_field: product.medication
+    confidence: 0.5
+    reason: Item description is most likely the drug or medication name
+    review: true

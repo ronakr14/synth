@@ -1,0 +1,1 @@
+id|category|category_desc|status|substatus|statuscode|substatuscode|pharmcode

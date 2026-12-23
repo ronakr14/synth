@@ -1,0 +1,1 @@
+id|uuid_id|uuid_addrid|fname|lname|mname|addr1|addr2|city|state|zip|country|phone|fax|facilityname|email|npi|dea|sln|hin|speciality|zip_restrict|state_restrict

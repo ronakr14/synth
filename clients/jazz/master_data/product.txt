@@ -1,0 +1,14 @@
+id|product|ndc|quantity|daysupply|unitmeasure|transtype|medication
+1|Epidiolex Kit|70127010010|100|30|BOTTLE|COM|1 BOTTLE, GLASS in 1 CARTON (70127-100-10)
+2|Epidiolex Bottle|70127010001|100|30|BOTTLE|COM|100 mL in 1 BOTTLE, GLASS (70127-100-01)
+3|Epidiolex Kit|70127010060|60|30|BOTTLE|COM|1 BOTTLE, GLASS in 1 CARTON (70127-100-60)
+4|Epidiolex Bottle|70127010006|60|30|BOTTLE|COM|60 mL in 1 BOTTLE, GLASS (70127-100-06)
+5|Defitelio|68727080002|25||Pass what is received from vendor|COM|1 pack of 10 vials (68727-800-02)
+6|Defitelio|68727080001|||Pass what is received from vendor|COM|1 pack of 1 vial (68727-800-01)
+7|Rylaze|68727090003|10||Pass what is received from vendor|COM|3 vials in 1 pack (68727-0900-03)
+8|Vyxeos|68727074502|44||Pass what is received from vendor|COM|Pack of 2 vials (44 mg/100 mg) (68727-0745-02)
+9|Zepzelca|68727071201|4||Pass what is received from vendor|COM|1 vial (4 mg) (68727-0712-01)
+10|Ziihera|68727095002|300||Pass what is received from vendor|COM|2 vials/300 mg (50 mg/mL) (68727-0950-02)
+11|Vyxeos|68727074505|44||Pass what is received from vendor|COM|Pack of 2 vials (44 mg/100 mg) (68727-0745-05)
+12|Erwinaze|57902024905|125||Pass what is received from vendor|COM|Erwinaze
+13|Modeyso|68727025001|125||Pass what is received from vendor|COM|Modeyso 125 mg Capsule

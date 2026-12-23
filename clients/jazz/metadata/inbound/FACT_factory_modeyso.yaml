@@ -1,0 +1,208 @@
+generated_at: "2026-12-23T07:13:45Z"
+complete: Y
+fields:
+  Unique ID:
+    position: 1
+    datatype: string
+    datalength: 100
+    description: ''
+    rules: []
+  Charge to:
+    position: 2
+    datatype: string
+    datalength: 10
+    description: Parent Company Account Number - could be same as customer number
+    rules: []
+  Customer Number:
+    position: 3
+    datatype: string
+    datalength: 10
+    description: Customer Account Number - could be same as Parent/ChargeTo number
+    rules: []
+  Customer Name:
+    position: 4
+    datatype: string
+    datalength: 40
+    description: Billing Location Account Name
+    rules: []
+  Ship-to Number:
+    position: 5
+    datatype: string
+    datalength: 10
+    description: Shipping Location Account Number
+    rules: []
+  Ship-to Name:
+    position: 6
+    datatype: string
+    datalength: 40
+    description: Shipping Location Account Name
+    rules: []
+  Address1:
+    position: 7
+    datatype: string
+    datalength: 40
+    description: Shipping Address 1
+    rules: []
+  Address2:
+    position: 8
+    datatype: string
+    datalength: 40
+    description: Shipping Address 2
+    rules: []
+  City:
+    position: 9
+    datatype: string
+    datalength: 20
+    description: Shipping City
+    rules: []
+  State:
+    position: 10
+    datatype: string
+    datalength: 20
+    description: Shipping State
+    rules: []
+  Zip:
+    position: 11
+    datatype: string
+    datalength: 10
+    description: Shipping Zip Code
+    rules: []
+  Order Number:
+    position: 12
+    datatype: integer
+    datalength: 38
+    description: System Generated Order Number
+    rules: []
+  Order Date:
+    position: 13
+    datatype: string
+    description: Date order is created
+    rules: []
+  Request Receipt Date:
+    position: 14
+    datatype: string
+    description: ''
+    rules: []
+  Customer PO Number:
+    position: 15
+    datatype: string
+    datalength: 25
+    description: Customer Purchase Order Number
+    rules: []
+  NDC:
+    position: 16
+    datatype: string
+    datalength: 15
+    description: National Drug Code
+    rules: []
+  Item Description:
+    position: 17
+    datatype: string
+    datalength: 40
+    description: Item Description -From Item Setup Form
+    rules: []
+  Lot Code:
+    position: 18
+    datatype: string
+    datalength: 20
+    description: Batch Number
+    rules: []
+  Product Expiration Date:
+    position: 19
+    datatype: string
+    description: Date Product Expires
+    rules: []
+  PPS Number:
+    position: 20
+    datatype: integer
+    datalength: 38
+    description: Cardinal System Generated Shipping Number
+    rules: []
+  Ship Line ID:
+    position: 21
+    datatype: integer
+    datalength: 2
+    description: Cardinal System Generated line ID
+    rules: []
+  Shipped Quantity:
+    position: 22
+    datatype: decimal
+    datalength: (12,3)
+    description: Actual Quantity Shipped
+    rules: []
+  Shipped Date:
+    position: 23
+    datatype: string
+    description: Date Product Shipped
+    rules: []
+  Warehouse Code:
+    position: 24
+    datatype: string
+    datalength: 12
+    allowed_values:
+    - CORD100
+    - CORD400
+    description: Warehouse in which inventory is received. CORD100 is refer and Control, else CORD400
+    rules:
+    - {note: 'CORD100 is refer and Control, else CORD400'}
+  Carrier:
+    position: 25
+    datatype: string
+    datalength: 40
+    description: ''
+    rules: []
+  Ship Via Code:
+    position: 26
+    datatype: string
+    datalength: 6
+    description: Code identifying shipping method
+    rules:
+    - {note: 'Source format lists both CHAR (4 Byte) and (6Byte); length ambiguous, maximum 6 used'}
+  Tracking Number:
+    position: 27
+    datatype: string
+    datalength: 40
+    description: Shipment Tracking Number, e.g Fedex tracking number
+    rules: []
+  Container Weight:
+    position: 28
+    datatype: decimal
+    datalength: (17,5)
+    description: Shipment Container Weigth
+    rules: []
+  Invoice Number:
+    position: 29
+    datatype: integer
+    datalength: 38
+    description: Caridnal System Generated Invoice number
+    rules: []
+  Invoice Amount:
+    position: 30
+    datatype: decimal
+    datalength: (12,2)
+    description: Total Amount of Invoice/Transaction
+    rules: []
+  Total Net Amount:
+    position: 31
+    datatype: decimal
+    datalength: (12,2)
+    description: Total Amount Less Discounts
+    rules: []
+  EDI 810:
+    position: 32
+    datatype: string
+    datalength: 3
+    description: Flay to show if the Billing customer is setup to receive 856
+    rules: []
+  Customer Group:
+    position: 33
+    datatype: string
+    datalength: 4
+    description: ''
+    rules: []
+  Container Number:
+    position: 34
+    datatype: string
+    datalength: 20
+    description: Shipment Container number
+    rules: []

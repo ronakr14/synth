@@ -1,0 +1,341 @@
+generated_at: "2026-12-23T07:13:16Z"
+complete: Y
+fields:
+  Unique:
+    position: 1
+    datatype: string
+    datalength: 100
+    description: ''
+    rules: []
+  ORG_CODE:
+    position: 2
+    datatype: string
+    datalength: 8
+    description: Client two character Elite identifier
+    rules:
+    - {then: {field: ORG_CODE, op: not_null}}
+  Wholesaler_DEA_number:
+    position: 3
+    datatype: string
+    datalength: 9
+    description: Wholesaler DEA number
+    rules: []
+  BACCS_indentifier:
+    position: 4
+    datatype: integer
+    description: Client two character BACCS indentifier
+    rules: []
+  Wholesaler_customer_number:
+    position: 5
+    datatype: string
+    datalength: 15
+    description: Wholesaler customer number. Excludes two character org_code identifier from Elite.
+    rules: []
+  Wholesaler_ship_to_number:
+    position: 6
+    datatype: string
+    description: Wholesaler ship-to number. Excludes two character org_code identifier from Elite.
+    rules: []
+  Wholesaler_name:
+    position: 7
+    datatype: string
+    datalength: 25
+    description: Wholesaler name
+    rules: []
+  Wholesaler_city:
+    position: 8
+    datatype: string
+    datalength: 25
+    description: Wholesaler city
+    rules: []
+  Wholesaler_HIN_number:
+    position: 9
+    datatype: string
+    datalength: 25
+    description: Wholesaler HIN number
+    rules: []
+  Debit_memo_number:
+    position: 10
+    datatype: integer
+    datalength: 10
+    description: Debit memo number
+    rules:
+    - {then: {field: Debit_memo_number, op: not_null}}
+  Debit_memo_line_number:
+    position: 11
+    datatype: integer
+    description: Debit memo line number
+    rules: []
+  Create_date:
+    position: 12
+    datatype: string
+    description: create date
+    rules:
+    - {then: {field: Create_date, op: not_null}}
+  Member_DEA_number:
+    position: 13
+    datatype: string
+    datalength: 9
+    description: Member DEA number
+    rules: []
+  Contract_number:
+    position: 14
+    datatype: string
+    datalength: 10
+    description: Contract number
+    rules: []
+  Wholesaler_Invoice_Number:
+    position: 15
+    datatype: string
+    datalength: 15
+    description: Wholesaler Invoice Number
+    rules:
+    - {then: {field: Wholesaler_Invoice_Number, op: not_null}}
+  Wholesaler_NDC_Number:
+    position: 16
+    datatype: string
+    datalength: 11
+    description: Wholesaler NDC Number
+    rules: []
+  Item_number:
+    position: 17
+    datatype: string
+    datalength: 15
+    description: Item number
+    rules: []
+  Extended_contract_number:
+    position: 18
+    datatype: string
+    datalength: 10
+    description: Extended contract number
+    rules: []
+  Actual_Quantity:
+    position: 19
+    datatype: string
+    datalength: 10
+    description: Actual Quantity
+    rules: []
+  Chargeback_quantity:
+    position: 20
+    datatype: integer
+    description: Chargeback quantity
+    rules: []
+  Unit_of_measure:
+    position: 21
+    datatype: string
+    datalength: 2
+    description: Unit of measure
+    rules: []
+  Actual_Price:
+    position: 22
+    datatype: decimal
+    datalength: (11,6)
+    description: Actual Price
+    rules: []
+  Contract_price_per_unit:
+    position: 23
+    datatype: decimal
+    datalength: (11,6)
+    description: Contract price per unit
+    rules: []
+  Chargeback_amount:
+    position: 24
+    datatype: decimal
+    datalength: (12,6)
+    description: Chargeback amount (extended value for the chargeback line)
+    rules: []
+  Chargeback_Status_Flag:
+    position: 25
+    datatype: string
+    datalength: 1
+    allowed_values:
+    - A
+    description: Chargeback Status Flag = A
+    rules: []
+  Stat_date:
+    position: 26
+    datatype: string
+    description: stat date
+    rules: []
+  Chargeback_Processed_Flag:
+    position: 27
+    datatype: string
+    datalength: 1
+    allowed_values:
+    - P
+    description: Chargeback Processed Flag = P
+    rules: []
+  Chargeback_processing_date:
+    position: 28
+    datatype: string
+    description: Chargeback processing date
+    rules: []
+  Chargeback_Pending_Flag:
+    position: 29
+    datatype: string
+    datalength: 1
+    allowed_values:
+    - C
+    description: Chargeback Pending Flag = C
+    rules: []
+  Member_HIN_number:
+    position: 30
+    datatype: string
+    datalength: 9
+    description: Member HIN number
+    rules: []
+  Wholesaler_invoice_date:
+    position: 31
+    datatype: string
+    description: Wholesaler invoice date
+    rules: []
+  Wholesaler_debit_memo_number:
+    position: 32
+    datatype: string
+    datalength: 15
+    description: Wholesaler debit memo number
+    rules: []
+  Member_Type_ID:
+    position: 33
+    datatype: string
+    datalength: 7
+    description: Member Type ID
+    rules: []
+  Member_Type_Description:
+    position: 34
+    datatype: string
+    datalength: 30
+    description: Member Type Description
+    rules: []
+  Member_name:
+    position: 35
+    datatype: string
+    datalength: 40
+    description: Member name
+    rules: []
+  Member_address_line_1:
+    position: 36
+    datatype: string
+    datalength: 40
+    description: Member address line 1
+    rules: []
+  Member_address_line_2:
+    position: 37
+    datatype: string
+    datalength: 40
+    description: Member address line 2
+    rules: []
+  Member_city:
+    position: 38
+    datatype: string
+    datalength: 40
+    description: Member city
+    rules: []
+  Member_state:
+    position: 39
+    datatype: string
+    datalength: 40
+    description: Member state
+    rules: []
+  Member_zip_code:
+    position: 40
+    datatype: string
+    datalength: 5
+    description: Member zip code
+    rules: []
+  Group_state:
+    position: 41
+    datatype: integer
+    description: Group state
+    rules: []
+  Group_number:
+    position: 42
+    datatype: integer
+    description: Group number
+    rules: []
+  Company_division:
+    position: 43
+    datatype: integer
+    description: Company division
+    rules: []
+  Contract_Name:
+    position: 44
+    datatype: string
+    datalength: 25
+    description: Contract Name
+    rules: []
+  Bid_contract_number:
+    position: 45
+    datatype: string
+    datalength: 10
+    description: Bid contract number
+    rules: []
+  Bid_contract_type:
+    position: 46
+    datatype: integer
+    description: Bid contract type
+    rules: []
+  Status_code:
+    position: 47
+    datatype: string
+    datalength: 1
+    description: Status code
+    rules: []
+  Contract_reference_number:
+    position: 48
+    datatype: integer
+    description: Contract reference number
+    rules: []
+  Customer_contract_number:
+    position: 49
+    datatype: string
+    datalength: 15
+    description: Customer contract number
+    rules: []
+  Sales_type:
+    position: 50
+    datatype: string
+    datalength: 1
+    description: Sales type
+    rules: []
+  Preparation_date:
+    position: 51
+    datatype: string
+    description: Preparation date
+    rules: []
+  Due_date:
+    position: 52
+    datatype: string
+    description: Due date
+    rules: []
+  Notification_date:
+    position: 53
+    datatype: string
+    description: Notification date
+    rules: []
+  Effective_from_date:
+    position: 54
+    datatype: string
+    description: Effective from date
+    rules: []
+  Effective_to_date:
+    position: 55
+    datatype: string
+    description: Effective to date
+    rules: []
+  Extension_date:
+    position: 56
+    datatype: string
+    description: Extension date
+    rules: []
+  Sales_volume:
+    position: 57
+    datatype: integer
+    description: Sales volume report frequency
+    rules: []
+  Item_Description:
+    position: 58
+    datatype: string
+    datalength: 40
+    description: Item Description
+    rules: []

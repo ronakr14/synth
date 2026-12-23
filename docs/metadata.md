@@ -23,7 +23,7 @@ Values are matched case-insensitively and exactly. An unknown product, filetype 
 ## How it works
 
 1. `config.yaml`: `ib_requirement` is the workbook; `ib: product -> filetype -> PHARMCODE -> sheet name` selects the sheets.
-2. Sheet layouts are **not standardized**, so nothing is hard-coded. Phase 1 sends the first rows to the LLM, which reports the header row, first field row, what each column means and any doubts. If it is not confident or lists any ambiguity, that target stops (nothing is guessed). The reviewed layout is logged.
+2. Sheet layouts are **not standardized**, so nothing is hard-coded. Phase 1 sends the first rows to the LLM, which reports the header row, first field row, what each column means and any doubts. If it is not confident or lists any ambiguity, that target stops (nothing is guessed). Only real doubts count: several plausible header rows, an unclear field-name column, or an unknown column meaning. A title row above the header, a missing file name, or a field row with a blank description are not ambiguities. The reviewed layout is logged.
 3. Phase 2 sends the field rows in batches (a field is never split across batches). Every row sent must be accounted for in the answer, as part of a field or as a skipped row; otherwise the request is retried.
 4. Each batch is appended to the output file. `position` is assigned by the program in sheet order.
 
@@ -68,7 +68,7 @@ A condition is a leaf `{field, op, value}` or a combination `{all: [..]}` (AND),
 | `eq`, `ne`, `lt`, `le`, `gt`, `ge`, `like` | one string or number |
 | `length_eq`, `length_le`, `length_ge` | number (length of the field's text) |
 
-`field` must be a field name from the same sheet (matched case-insensitively and rewritten to the exact name). Per-status flags are read as `R` = required (a `when` status `in` the R statuses, `then` `not_null`) and `O` = optional (no rule); any other flag code the sheet uses is kept as a `note`. An unknown field or op, a missing `value`, or a malformed rule makes the request retry; if it keeps failing the target stays `complete: N`. The vocabulary is `RULE_OPS` in `src/synth/services/metadata.py`.
+`field` must be a field name from the same sheet (matched case-insensitively and rewritten to the exact name). Per-status flags are read as `R` = required (a `when` status `in` the R statuses, `then` `not_null`) and `O` = optional (no rule). A single `Required` column (Y/N or R/O, not per status; layout meaning `required_flag`) needs no legend: `Y`/`R` gives `{then: {field: <self>, op: not_null}}`, `N`/`O` gives no rule. Any other flag code the sheet uses is kept as a `note`. An unknown field or op, a missing `value`, or a malformed rule makes the request retry; if it keeps failing the target stays `complete: N`. The vocabulary is `RULE_OPS` in `src/synth/services/metadata.py`.
 
 ## Existing files and failures
 

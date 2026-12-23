@@ -27,7 +27,7 @@ BATCH_MAX_ROWS = 15  # keeps each reply well under the proxy's output-token cap 
 BATCH_MAX_CHARS = 6000
 _FIELD_ATTRS = ("position", "datatype", "datalength", "dataformat", "allowed_values", "description", "rules")
 _COL_RE = re.compile(r"[A-Z]{1,3}")
-_COLUMN_MEANINGS = ("field_name", "description", "format_values", "comments_conditional")
+_COLUMN_MEANINGS = ("field_name", "description", "format_values", "comments_conditional", "required_flag")
 
 GridRow = dict[str, Any]  # {"row": <excel row number>, "cells": {<column letter>: value}}
 
@@ -247,15 +247,19 @@ Rules:
 2. "first_data_row" is the Excel row number of the first field row, below the header.
 3. "columns" maps a column letter to its meaning, for every column that carries data. Meanings:
    "field_name", "description", "format_values" (data format / allowed values), "comments_conditional"
-   (comments or conditional requirements), "status_flag:<STATUS>" (per-status flags such as R/O, use the
-   status named in the header), or "other:<header text>" for anything else.
+   (comments or conditional requirements), "required_flag" (ONE column of Y/N or R/O or Required/Optional
+   that applies to the whole field, not per status; Y/R = required, N/O = optional, this needs no legend),
+   "status_flag:<STATUS>" (per-status flags such as R/O, use the status named in the header), or
+   "other:<header text>" for anything else.
 4. Exactly one column must be the "field_name" column; report an ambiguity if it is unclear.
 5. "legend" explains flag codes (e.g. {{"R": "Required", "O": "Optional"}}) only if the sheet states them,
-   otherwise null. Do not guess what a code means.
-6. "file_name_pattern" is the file name given in the sheet, or null.
-7. Set "confident" to false and list every doubt in "ambiguities" if there is more than one plausible header
+   otherwise null. Do not guess what a code means. Y/N and R/O in a "required_flag" column need no legend.
+6. "file_name_pattern" is the file name given in the sheet, or null. A missing file name is normal.
+7. Set "confident" to false and list doubts in "ambiguities" ONLY if there is more than one plausible header
    row, the field-name column is unclear, a column's meaning cannot be told, or the sheet does not look like
-   a field layout. Otherwise "confident" is true and "ambiguities" is an empty list.
+   a field layout. These are NOT ambiguities: a title or banner row above the header; a missing file name;
+   a field row with a blank description or flag (the first row below the header is the "first_data_row");
+   a missing legend for a "required_flag" column. Otherwise "confident" is true and "ambiguities" is [].
 
 Return exactly this JSON structure:
 {{
@@ -393,6 +397,9 @@ Rules:
      {{"then": {{"field": "<this field>", "op": "not_null"}}}}. Use the status names exactly as the column
      headers give them. The status field is the field in the field list that holds the record status; if you
      cannot identify exactly one, use a note-only rule (see next).
+   - A "required_flag" column applies to the field itself: Y or R means required, write
+     {{"then": {{"field": "<this field>", "op": "not_null"}}}}; N or O means optional, add no rule.
+     A field with a blank description or flag is still a field.
    - A status flag you cannot interpret (e.g. RIA, CR) that applies to every status is ONE short note, e.g.
      {{"note": "flag RIA, all statuses; undefined in source"}}. Do not list the statuses. If it applies to only
      some statuses, name just those.

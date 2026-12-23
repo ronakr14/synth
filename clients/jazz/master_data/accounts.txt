@@ -1,0 +1,1 @@
+id|uuid_id|code|name|addr1|addr2|city|state|zip|country|phone|fax|email|npi|dea|ncpdp|zip_restrict|state_restrict

@@ -33,7 +33,8 @@ SINGLE_SLOT = {
     "accounts": "pharm_id",
     "product": "product_id",
 }
-PAYER_SLOTS = {"primary_": "payer_id_1", "secondary_": "payer_id_2", "tertiary_": "payer_id_3"}
+WHOLESALER_PREFIX = "wholesaler_"
+PAYER_SLOTS ={"primary_": "payer_id_1", "secondary_": "payer_id_2", "tertiary_": "payer_id_3"}
 DX_RE = re.compile(r"^dx([12])", re.IGNORECASE)
 OUT_OF_SCOPE = {"caregiver"}
 CODE_TO_NAME = {"statuscode": "status", "substatuscode": "substatus"}
@@ -148,7 +149,10 @@ class RowResolver:
 
     def __call__(self, entity: str, name: str) -> Row | None:
         """Master row of ``entity`` for field ``name``; None when the context slot is blank."""
-        slot = SINGLE_SLOT.get(entity) or slot_for(entity, name, self._instances.get(name))
+        if entity == "accounts" and name.casefold().startswith(WHOLESALER_PREFIX) and "wholesaler_id" in self._ctx:
+            slot = "wholesaler_id"  # context-less filetypes (chargebacks): wholesaler account vs member account
+        else:
+            slot = SINGLE_SLOT.get(entity) or slot_for(entity, name, self._instances.get(name))
         if slot not in self._ctx:
             raise GenerateError(f"Context file {self._context_path} has no column '{slot}'")
         ident = self._ctx[slot].strip()

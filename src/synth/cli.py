@@ -15,6 +15,7 @@ from synth.services.journey import JourneyError, run_journey
 from synth.services.mapping import MappingError, run_mapping
 from synth.services.metadata import MetadataError, run_metadata
 from synth.services.onboard import DOMAINS, onboard_client
+from synth.services.testcase import TestcaseError, run_testcase
 from synth.utils.logging_setup import setup_logging
 
 app = typer.Typer(help="Synth - Synthetic Data Generator", no_args_is_help=True)
@@ -220,13 +221,20 @@ def generate(
     product: str = typer.Option(..., "--product", "-p", help="Product key under 'ib' in config.yaml"),
     status_codes: bool = typer.Option(False, "--status-codes", help="Write statuscode/substatuscode instead of status/substatus names"),
     force: bool = typer.Option(False, "--force", "-f", help="Deprecated, no effect: each run writes a new timestamped file"),
+    testcase: str = typer.Option(None, "--testcase", "-tc", help="'validation': write one row per validation test case (from 'testcase -v') instead of the normal file"),
 ) -> None:
     """Fill the master-data fields (patient, account, prescriber, dxcode, payer, product, journey status)
     of an inbound file from its metadata and context file, one row per journey step. Writes
     clients/<client>/output/<pharmcode>_<filetype>_<product>_<yyyymmddhhmmss>.txt; other fields are left blank.
+    With -tc validation, writes <pharmcode>_<filetype>_<product>_validation_<yyyymmddhhmmss>.txt with one row per
+    test case (tested field set by the LLM from the case text, TCID as last column).
     """
     log_path = setup_logging("generate", client)
     log = logging.getLogger("synth.generate")
+
+    if testcase is not None and testcase != "validation":
+        log.error("Unknown -tc value '%s'; only 'validation' is supported.", testcase)
+        raise typer.Exit(code=1)
 
     client_dir = CLIENTS_DIR / client
     if not client_dir.is_dir():
@@ -234,7 +242,7 @@ def generate(
         raise typer.Exit(code=1)
 
     try:
-        written = run_generate(client, client_dir, product, filetype, pharmcode, status_codes=status_codes, force=force)
+        written = run_generate(client, client_dir, product, filetype, pharmcode, status_codes=status_codes, force=force, testcase=testcase)
     except GenerateError as exc:
         log.error("generate stopped: %s", exc)
         raise typer.Exit(code=1)
@@ -242,6 +250,35 @@ def generate(
         log.exception("generate failed unexpectedly. Log: %s", log_path)
         raise typer.Exit(code=1)
     log.info("generate finished: wrote %d file(s): %s. Log: %s", len(written), ", ".join(str(p) for p in written), log_path)
+@app.command()
+def testcase(
+    client: str = typer.Option(..., "--client", "-c", help="Client name"),
+    pharmcode: str = typer.Option(None, "--pharmcode", "-ph", help="Pharmacy code, e.g. WSP (default: all)"),
+    filetype: str = typer.Option(..., "--filetype", "-ft", help="File type, e.g. sp_status"),
+    product: str = typer.Option(..., "--product", "-p", help="Product key under 'ib' in config.yaml"),
+    validation: bool = typer.Option(False, "--validation", "-v", help="Generate validation test cases (master_files/testcases/validation.txt)"),
+    force: bool = typer.Option(False, "--force", "-f", help="Regenerate test case files that already exist"),
+) -> None:
+    """Generate test cases from the inbound metadata using the LLM. With -v, writes validation test cases to
+    clients/<client>/testcase/<pharmcode>_<filetype>_<product>_validation.txt. Run after 'metadata'.
+    """
+    log_path = setup_logging("testcase", client)
+    log = logging.getLogger("synth.testcase")
+
+    client_dir = CLIENTS_DIR / client
+    if not client_dir.is_dir():
+        log.error("Client folder not found: %s. Run 'onboard' first.", client_dir)
+        raise typer.Exit(code=1)
+
+    try:
+        written = run_testcase(client, client_dir, product, filetype, pharmcode, validation=validation, force=force)
+    except TestcaseError as exc:
+        log.error("testcase stopped: %s", exc)
+        raise typer.Exit(code=1)
+    except Exception:
+        log.exception("testcase failed unexpectedly. Log: %s", log_path)
+        raise typer.Exit(code=1)
+    log.info("testcase finished: wrote %d file(s): %s. Log: %s", len(written), ", ".join(str(p) for p in written), log_path)
 
 
 if __name__ == "__main__":
