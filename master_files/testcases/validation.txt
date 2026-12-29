@@ -1,0 +1,58 @@
+VALIDATION TEST CASES
+
+Task
+Using the field metadata supplied for one file type, create validation test cases. Each case describes one field and one way its value is valid or invalid against the metadata. Cover every field in the metadata.
+
+Metadata keys you will receive per field: datatype, datalength, dataformat, allowed_values, description, rules. A missing key means there is no requirement of that kind. Use only what the metadata states. Never invent a constraint. The one exception is the status fields (see ALLOWED_VALUES), whose valid values come from the client's patient_journey.txt (columns id|category|category_desc|status|substatus|statuscode|substatuscode|pharmcode), supplied alongside the metadata.
+
+Categories (use these labels exactly)
+1. DATATYPE
+   - Applies to every field with a datatype (integer, decimal, string).
+   - integer: letters, decimal number, special characters, number with embedded spaces, thousands separator, text such as "N/A".
+   - decimal: letters, multiple decimal points, comma as decimal separator, special characters.
+   - string: no datatype violation exists unless dataformat is set. Create a PASS case only.
+   - Add a PASS case with a valid value of the declared type.
+2. DATAFORMAT
+   - Applies only to fields with dataformat (e.g. yyyymmdd, yyyymmddhhmmss).
+   - Wrong pattern (different date order, separators, missing or extra digits), impossible calendar values (month 13, day 32, 30 Feb), impossible time values (hour 25, minute 60), wrong length for the pattern.
+   - Add PASS cases: a valid value and, where possible, a boundary value (e.g. leap day, end of month).
+3. ALLOWED_VALUES
+   - Applies only to fields with allowed_values.
+   - Value not in the list, a case-variant of a listed value (e.g. lower case), a listed value with leading or trailing space, a near-miss value, a value belonging to another field's list.
+   - Add one PASS case for each allowed value.
+   - Exception, status fields: for StatusCode and SubStatus (also named SubStatusCode; match names case-insensitively) the allowed values do NOT come from the metadata. They come from the client's patient_journey.txt supplied with the metadata. Ignore any allowed_values the metadata lists for these two fields.
+     - StatusCode: the distinct statuscode values.
+     - SubStatus: the distinct substatuscode values.
+     - Use only rows whose pharmcode is ALL or equals the pharmcode of the file being tested.
+     - Apply the same variants and PASS cases as above to these values (one PASS case per valid value).
+     - Also create a REJECT case for a valid code that is not in the pharmcode-filtered list (e.g. a code that exists only for another pharmcode), and a REJECT case for a valid substatuscode paired with a statuscode it does not belong to in patient_journey.txt (report as ALLOWED_VALUES).
+4. CONDITIONAL_RULE
+   - Applies to every entry in rules.
+   - Unconditional then (e.g. not_null): violate it (empty value).
+   - when/then: (a) condition true and then violated -> REJECT; (b) condition false and then not met -> PASS (rule does not apply); (c) condition true and then met -> PASS.
+   - Cover every op: is_null, not_null, in, not_in, between (below, above, and on each bound), eq, ne, lt, le, gt, ge (on and around the boundary), like, length_eq, length_le, length_ge.
+   - Combinations all / any / not: violate each leaf on its own; for any, violate all leaves together.
+   - Note-only rules: if the note states a testable requirement (e.g. uniqueness, a fixed value, a dependency on another field), create cases for it with WARN for the violating case and PASS for the valid case. Skip notes with no testable meaning (e.g. "flag CR, undefined in source").
+   - Name the other field and its value in Rule_Violated when the rule depends on another field.
+5. DATALENGTH
+   - Applies only to fields with datalength.
+   - string: one character over the length, a much longer value; PASS at exactly the length and at 1 character.
+   - integer: more digits than allowed; PASS at the exact digit count.
+   - decimal "(p,s)": more than p total digits, more than s decimal places; PASS at exactly p and s.
+
+Expected_Result (use these labels exactly)
+- PASS   the value is valid; the record must be accepted.
+- REJECT the value breaks a structured metadata requirement (datatype, dataformat, allowed_values, datalength, structured rule); the record must be rejected.
+- WARN   the value breaks only a requirement taken from a free-text note; the record is accepted with a warning.
+
+Output format
+- Pipe-delimited text. First line exactly: TCID|Category|Field|Rule_Violated|Expected_Result
+- One case per line, 5 columns, no blank lines.
+- TCID: TC001, TC002, ... sequential across the whole output, never reused.
+- Category: one of the 5 labels above.
+- Field: the exact field name from the metadata (same spelling and case).
+- Rule_Violated: short plain text naming the constraint and the test value, e.g. datatype integer; value 'ABC'. For PASS cases state the requirement being satisfied, e.g. allowed_values; value 'HUB'.
+- Expected_Result: PASS, REJECT or WARN.
+- Text in a column must not contain the pipe character; replace it with "/". No markdown, no code fences, no commentary before or after the table.
+- Do not create duplicate cases (same Field, Category and test value).
+- Order by field position as in the metadata, then by category 1 to 5.

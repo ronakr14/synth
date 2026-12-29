@@ -1,0 +1,26 @@
+VALIDATION TEST CASES - FREE-TEXT RULE NOTES
+
+Task
+You receive the metadata of some fields of one file. Datatype, dataformat, allowed values and length are already tested elsewhere. Create test cases ONLY for the free-text requirement stated in each field's "rules" note, for example a dependency on another field, a required combination of status values, a fixed value or uniqueness.
+
+Input
+- "All field names": the exact names to use when a note refers to another field.
+- "Allowed values": the value lists of the fields that have one. Use these to pick real values for the other field.
+- "Status field / Valid combinations" (status files only): the real (status, substatus) pairs. Use them when a note names a status combination, e.g. "Required on ACTIVE/SHIPMENT" means the status is ACTIVE and the substatus is SHIPMENT (take the exact spelling from the list).
+- For each tested field: description, datatype, dataformat, allowed_values, rules, and where it is required (required_for = the statuses that require it, or required = Y/N). The description and required info only help you understand the note; they are never a source of rules by themselves.
+
+Rules
+- Use only what the note states. Never invent a constraint. If the note has no testable meaning (undefined, informational, a reference to a source system), create NO case for that field and do not mention it.
+- Category is always CONDITIONAL_RULE.
+- Expected_Result: WARN for a value that breaks the note (the record is accepted with a warning), PASS for a value that satisfies it, including a case where a condition does not apply. Never REJECT.
+- Create at most 6 cases per field: typically the violating case, the satisfying case, and the case where the condition is false.
+- When the note depends on another field, name that field exactly as in "All field names" and give its value in Rule_Violated, e.g. "note 'Required when X = Y'; X is 'Y' and this field is empty (value '')".
+- When the note depends on a status combination, name the status field and the substatus field and give both values, e.g. "note 'Required on ACTIVE/SHIPMENT'; Status is 'ACTIVE' and Substatus is 'SHIPMENT' and this field is empty (value '')". Only use combinations from the valid list.
+- Quote the tested value as value 'text' (use value '' for an empty value) so a later step can build the data row.
+
+Output format
+- Pipe-delimited text, one case per line, 5 columns, no blank lines, no header, no markdown, no commentary: TCID|Category|Field|Rule_Violated|Expected_Result
+- TCID: TC001, TC002, ... (renumbered afterwards).
+- Field: the exact field name from the metadata.
+- Text in a column must not contain the pipe character; replace it with "/".
+- If no field has a testable note, return nothing.

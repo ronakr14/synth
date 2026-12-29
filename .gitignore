@@ -1,0 +1,19 @@
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.egg-info
+
+# Secrets and run logs (logs contain prompts/client data)
+.env
+logs/
+output/
+.claude/
+.venv/
+# Web UI: client data, accounts database, frontend build
+clients/
+synth_web.db*
+web/node_modules/
+web/dist/
+clients/
+test/

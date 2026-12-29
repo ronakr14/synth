@@ -1,0 +1,101 @@
+id|fname|lname|mname|dob|gender|addr1|addr2|city|state|zip|country|phone|fax|email|relation|zip_restrict|state_restrict
+1|Sybyl|Meys|Carri|1969-10-13|F|418 Rutledge Drive|PO Box 14824|Cincinnati|OH|45213|US|5132713828|2515884887|cmeys0@cnbc.com|Mother|N|N
+2|Bertie|D'Alesco|Fidole|2002-10-16|M|86682 Springs Terrace|Room 596|Virginia Beach|VA|23459|US|7572763890|9035751337|fdalesco1@google.com|Father|N|N
+3|Ashien|Gleave|Cathy|1981-08-09|F|174 Straubel Circle|Room 1038|Stockton|CA|95219|US|2091934337|4045736751|cgleave2@vimeo.com|Relation|N|N
+4|Terrel|Hilley|Yankee|1993-09-14|M|92554 Corben Junction|14th Floor|Wilmington|DE|19892|US|3022747743|2064319970|yhilley3@addthis.com|Nurse|N|N
+5|Cross|Scholfield|Archibald|1977-06-02|M|15268 Mallory Trail||Los Angeles|CA|90094|US|3238326884|3095999880|ascholfield4@tripod.com|Practitioner|N|N
+6|Ashlee|Lowers|Erminie|2001-05-29|F|99 Steensland Park|17th Floor|Birmingham|AL|35205|US|2057221293|2024585110|elowers5@hostgator.com|Father|N|N
+7|Patin|Lavery|Pavlov|1992-11-22|M|12232 Moland Trail|PO Box 29700|South Bend|IN|46699|US|5742376096|7631071112|plavery6@plala.or.jp|Nurse|N|N
+8|Cris|Izkovitz|Ethelind|1998-06-26|F|036 Clove Way|Apt 641|Fort Wayne|IN|46814|US|2605814559|8131115317|eizkovitz7@imageshack.us|Relation|N|N
+9|Daria|Wemes|Viola|2006-05-06|F|6 Garrison Terrace|PO Box 22528|Laurel|MD|20709|US|4109178825|7198675378|vwemes8@xrea.com|Daughter|N|N
+10|Salem|Khilkov|Cullen|1953-09-16|M|1 Ruskin Trail|Apt 685|Grand Rapids|MI|49560|US|6164187653|7194984068|ckhilkov9@google.nl|Daughter|N|N
+11|Roxi|Massimi|Rivalee|1956-09-05|F|4442 Cherokee Drive|Room 1947|Omaha|NE|68197|US|4026280019|3611720132|rmassimia@123-reg.co.uk|Practitioner|N|N
+12|Fonz|Kitchinham|Griffy|1989-07-26|M|60097 Linden Junction|Suite 23|Charlotte|NC|28235|US|7047556406|8161183657|gkitchinhamb@arizona.edu|Daughter|N|N
+13|Cicily|Gallimore|Leandra|2010-04-27|F|2915 Waywood Place|Suite 12|Sacramento|CA|95894|US|9167144677|9151990604|lgallimorec@china.com.cn|Mother|N|N
+14|Tymon|Martonfi|Gearard|1950-07-15|M|8993 Shelley Point|4th Floor|Saint Paul|MN|55108|US|6121802856|3046829864|gmartonfid@wunderground.com|Father|N|N
+15|Keefer|Rendle|Zacharie|1986-12-05|M|91030 Del Mar Way||Denton|TX|76205|US|8172713928|8642614222|zrendlee@gov.uk|Nurse|N|N
+16|Damian|McMeanma|Vachel|1999-05-29|M|143 Corben Road||Houston|TX|77240|US|7133970119|2148203100|vmcmeanmaf@4shared.com|Daughter|N|N
+17|Ronny|Heavens|Tracey|1979-02-12|M|24766 Meadow Vale Street|PO Box 42660|San Francisco|CA|94169|US|4152012912|3046946834|theavensg@webnode.com|Father|N|N
+18|Hayward|Wittke|Wright|1991-07-29|M|713 Pawling Trail|PO Box 96000|Wichita Falls|TX|76310|US|9401676734|5626286881|wwittkeh@tuttocitta.it|Relation|N|N
+19|Jeniffer|Izkovici|Catherina|2007-08-05|F|19260 Rowland Circle|Apt 1942|Richmond|CA|94807|US|5109902095|2405465883|cizkovicii@barnesandnoble.com|Practitioner|N|N
+20|Tedmund|Luard|Tracie|2001-02-08|M|8 Anderson Terrace|Apt 52|Nashville|TN|37228|US|6155943045|4154134789|tluardj@weather.com|Mother|N|N
+21|Courtney|Amoss|Dex|1972-06-10|M|092 Bashford Lane|Room 714|New York City|NY|10019|US|3473873102|2096225454|damossk@fastcompany.com|Son|N|N
+22|Fabiano|Graves|Rourke|2006-07-04|M|097 Hallows Lane|1st Floor|Houston|TX|77060|US|2813327204|6519730477|rgravesl@economist.com|Son|N|N
+23|Dominica|Marples|Becki|2005-04-19|F|639 Pearson Center|4th Floor|Clearwater|FL|34629|US|7277406169|2023658564|bmarplesm@msu.edu|Daughter|N|N
+24|Palmer|Rainer|Flint|1979-02-28|M|7 Village Green Avenue||Albany|NY|12227|US|5182247501|5042759539|frainern@pinterest.com|Father|N|N
+25|Milena|Briddle|Alena|1972-07-21|F|96397 Derek Circle||Philadelphia|PA|19125|US|2153643617|6191932467|abriddleo@xing.com|Mother|N|N
+26|Graig|Lievesley|Aleksandr|1972-06-30|M|121 Redwing Avenue|Room 1133|Scranton|PA|18514|US|5702309412|2121594388|alievesleyp@slideshare.net|Daughter|N|N
+27|Rudiger|Grunnell|Calhoun|1987-07-11|M|999 Lakeland Alley|Suite 3|Charlotte|NC|28256|US|7047296146|6036762484|cgrunnellq@cmu.edu|Mother|N|N
+28|Jacenta|Livings|Priscilla|1981-10-01|F|2 Vera Terrace||Prescott|AZ|86305|US|9289177642|9166252657|plivingsr@reddit.com|Son|N|N
+29|Chane|Kinforth|Franklin|1984-12-01|M|57667 3rd Place|Suite 18|Lakeland|FL|33805|US|8633441904|5024096862|fkinforths@tripod.com|Nurse|N|N
+30|Bethanne|Keasy|Charmain|1999-08-31|F|82 Dunning Junction|Suite 51|Las Cruces|NM|88006|US|5055410478|9074922652|ckeasyt@istockphoto.com|Relation|N|N
+31|Charil|Booth|Dulcy|1990-04-10|F|50553 Karstens Road|10th Floor|Topeka|KS|66606|US|7851867951|4059563737|dboothu@cnn.com|Mother|N|N
+32|Blake|Cockshutt|Keir|1960-11-17|M|3239 Union Place|12th Floor|Hagerstown|MD|21747|US|2406132502|7139696467|kcockshuttv@dion.ne.jp|Mother|N|N
+33|Ronnie|Mulroy|Hope|1978-03-03|F|5672 Hansons Circle||Toledo|OH|43699|US|4194990244|9096714325|hmulroyw@mozilla.org|Son|N|N
+34|Stafani|Litchfield|Morgen|1990-04-09|F|0 Valley Edge Way|2nd Floor|Greensboro|NC|27415|US|3361200039|8042085729|mlitchfieldx@livejournal.com|Son|N|N
+35|Artair|Brager|Cosimo|2003-08-21|M|07 Sutteridge Way|Suite 37|Stamford|CT|06912|US|2036119866|4048804356|cbragery@seattletimes.com|Son|N|N
+36|Geri|Perrett|Hebert|1973-03-08|M|42 Forest Drive||Houston|TX|77065|US|8329668449|8089679870|hperrettz@wufoo.com|Practitioner|N|N
+37|Fanchon|Critch|Orsola|2003-10-29|F|099 Huxley Point|18th Floor|Orlando|FL|32854|US|4077146901|3162609146|ocritch10@sakura.ne.jp|Son|N|N
+38|Marsh|Stedman|Schuyler|1965-04-30|M|9 Burrows Park|Apt 1348|Jersey City|NJ|07310|US|9736771478|7139100922|sstedman11@vinaora.com|Mother|N|N
+39|Fanchon|Dannohl|Lolita|1965-11-22|F|494 Moose Terrace|Room 1889|Pasadena|CA|91109|US|6266599103|5158116211|ldannohl12@bloglines.com|Daughter|N|N
+40|Wald|Colls|Kane|1985-01-28|M|38819 Maple Wood Circle|Apt 1331|Lexington|KY|40515|US|8591726230|3176930339|kcolls13@photobucket.com|Nurse|N|N
+41|Eleen|Harriot|Iris|1994-04-06|F|5002 Loftsgordon Drive||Saint Louis|MO|63180|US|3148511465|3602800927|iharriot14@house.gov|Relation|N|N
+42|Rodge|O'Mahoney|Jayme|1995-06-11|M|3806 Stone Corner Crossing||Lansing|MI|48930|US|5176430680|9177955650|jomahoney15@zdnet.com|Nurse|N|N
+43|Emmy|Pickston|Trev|2002-07-23|M|267 Ridgeview Plaza|Room 695|Monroe|LA|71213|US|3189778880|3611469889|tpickston16@php.net|Daughter|N|N
+44|Maximilian|Gellett|Pip|1967-02-19|M|91 Luster Trail|Apt 1341|Fairbanks|AK|99709|US|9074541150|8058108841|pgellett17@nps.gov|Father|N|N
+45|Gabe|Balsdon|Clayson|1983-11-14|M|62 Monument Avenue|Apt 93|Jacksonville|FL|32277|US|9046259637|2394235250|cbalsdon18@wikispaces.com|Practitioner|N|N
+46|Gilberta|Balden|Wynny|2001-03-14|F|0 Blackbird Lane||Dallas|TX|75265|US|2143032899|4151948810|wbalden19@plala.or.jp|Father|N|N
+47|Harmony|Week|Carly|1999-11-03|F|91 Nova Center||Brooklyn|NY|11231|US|2126974575|3123678986|cweek1a@tamu.edu|Relation|N|N
+48|Deane|Brewins|Roze|1961-10-25|F|1288 Roth Way||Washington|DC|20067|US|2024846503|2035676258|rbrewins1b@hubpages.com|Relation|N|N
+49|Goraud|Rollason|D'arcy|1964-10-18|M|94 Lotheville Trail||El Paso|TX|79911|US|9153381828|4082657797|drollason1c@csmonitor.com|Mother|N|N
+50|Madison|Hamberston|Abbe|2004-09-14|M|4 Darwin Court||Atlanta|GA|30392|US|4044955358|4196673093|ahamberston1d@acquirethisname.com|Nurse|N|N
+51|Kristos|Poulett|Dmitri|1961-11-15|M|6293 John Wall Terrace||Ogden|UT|84409|US|8012082244|8431358065|dpoulett1e@gnu.org|Nurse|N|N
+52|Carlyn|Enrich|Rosabelle|2006-04-21|F|403 Scofield Pass|PO Box 17362|Richmond|VA|23213|US|8042103070|7856194435|renrich1f@home.pl|Practitioner|N|N
+53|Shem|Otteridge|Lem|1979-07-10|M|3 Mayer Lane|Room 1347|Columbia|SC|29203|US|8038632319|2135780599|lotteridge1g@netscape.com|Practitioner|N|N
+54|Nellie|Alenshev|Margalit|1956-04-28|F|876 Brentwood Hill|Apt 652|Pittsburgh|PA|15215|US|4129894296|5711956634|malenshev1h@mozilla.org|Son|N|N
+55|Munmro|Droghan|Robb|1991-08-29|M|029 Upham Way|Suite 37|Newark|NJ|07112|US|2012970992|5131260009|rdroghan1i@exblog.jp|Relation|N|N
+56|Dedie|Barnewall|Jorey|1953-05-06|F|4 Erie Point||Charleston|WV|25331|US|3041851327|8185957775|jbarnewall1j@reuters.com|Father|N|N
+57|Lowell|Tulloch|Frasco|2000-09-26|M|3153 Longview Lane||Louisville|KY|40215|US|5027785162|4126771271|ftulloch1k@tmall.com|Daughter|N|N
+58|Eleanora|Redemile|Katharine|1966-11-12|F|337 Ridgeview Parkway|10th Floor|Evansville|IN|47705|US|8128533786|5025448727|kredemile1l@devhub.com|Son|N|N
+59|Gaultiero|Stowe|Caddric|1998-08-05|M|3376 Forest Terrace||North Hollywood|CA|91606|US|8186540952|2028609365|cstowe1m@creativecommons.org|Father|N|N
+60|Jonie|Iremonger|Stefanie|1971-05-31|F|61 Rutledge Parkway||Orlando|FL|32885|US|4073613355|9175198490|siremonger1n@spiegel.de|Father|N|N
+61|Hagen|Debold|Antonin|1963-03-03|M|901 Barnett Road|6th Floor|Brooklyn|NY|11241|US|3476376363|7139978657|adebold1o@sphinn.com|Practitioner|N|N
+62|Lorita|Sycamore|Alessandra|1979-09-07|F|69267 Carpenter Terrace|Suite 83|Anchorage|AK|99599|US|9074024753|6017255813|asycamore1p@ebay.co.uk|Son|N|N
+63|Auberon|Mc Carrick|Shaun|1955-09-29|M|47 Hanover Lane|14th Floor|Maple Plain|MN|55579|US|9524617227|8109900518|smccarrick1q@whitehouse.gov|Son|N|N
+64|Aldin|Hebblewhite|Benjy|1955-11-29|M|03 Stone Corner Junction||San Antonio|TX|78278|US|2107772629|8631468120|bhebblewhite1r@java.com|Relation|N|N
+65|Tucker|Cremin|Cobb|1997-09-29|M|05 Schlimgen Hill||Hot Springs National Park|AR|71914|US|5015979294|3169915431|ccremin1s@soundcloud.com|Mother|N|N
+66|Tamas|Paz|Araldo|1960-07-25|M|4 Montana Hill||Washington|DC|20041|US|7038102649|2156709023|apaz1t@4shared.com|Nurse|N|N
+67|Denney|Dash|Vinny|1981-04-24|M|92 Anderson Avenue|Room 846|Orlando|FL|32859|US|4073728095|2124997558|vdash1u@nydailynews.com|Nurse|N|N
+68|Diannne|Orro|Nanny|2001-03-31|F|558 Jenifer Terrace||Portland|OR|97296|US|5032747042|2149950391|norro1v@nih.gov|Mother|N|N
+69|Ralf|Milburn|Ogdon|1967-10-23|M|76521 Pennsylvania Plaza|9th Floor|Mobile|AL|36610|US|2514493540|9094486598|omilburn1w@marketwatch.com|Son|N|N
+70|Michaelina|Sawday|Misha|1958-03-21|F|6 Birchwood Pass|PO Box 27454|Laredo|TX|78044|US|9569948044|5058546765|msawday1x@1688.com|Son|N|N
+71|Celeste|Forge|Bobette|1977-10-05|F|98840 Scoville Terrace||Tacoma|WA|98405|US|2534207597|2182118833|bforge1y@telegraph.co.uk|Daughter|N|N
+72|Nels|Shaylor|Ernestus|2009-02-05|M|087 Springview Terrace|PO Box 18104|San Jose|CA|95160|US|4089501141|2027686696|eshaylor1z@ustream.tv|Relation|N|N
+73|Cherish|Lodwick|Jermaine|1960-06-14|F|23354 Hallows Court|Room 1228|Washington|DC|20226|US|2025624688|9157385172|jlodwick20@nasa.gov|Father|N|N
+74|Wittie|Fricker|Nikolaus|1954-12-14|M|777 Trailsway Center||Chicago|IL|60636|US|7733695023|3096784358|nfricker21@tripod.com|Practitioner|N|N
+75|Maximilianus|Hatzar|Massimiliano|2000-02-24|M|14 Anhalt Crossing||Lake Charles|LA|70607|US|3375758850|5638186154|mhatzar22@dailymotion.com|Daughter|N|N
+76|Duke|Fishley|Murdock|1971-02-06|M|287 Miller Place||Pensacola|FL|32526|US|8501163900|5058959257|mfishley23@bloglines.com|Son|N|N
+77|Quill|Greenacre|Nahum|1959-08-11|M|723 Graedel Plaza|Apt 1044|Arlington|TX|76096|US|2148858716|6821241635|ngreenacre24@geocities.com|Mother|N|N
+78|Read|Avrahamoff|Nehemiah|2005-04-28|M|76 Butterfield Point|Apt 561|Peoria|IL|61614|US|3091068435|8106762959|navrahamoff25@hc360.com|Practitioner|N|N
+79|Bren|Bento|Shamus|1993-09-17|M|3795 Drewry Center|Apt 692|Washington|DC|20551|US|2026094544|6024450994|sbento26@jimdo.com|Relation|N|N
+80|Jordan|Piel|Judie|1958-02-22|F|332 Superior Trail|PO Box 45428|Tacoma|WA|98481|US|2533794625|3301849339|jpiel27@bigcartel.com|Mother|N|N
+81|Brion|Klejna|Ollie|1982-03-19|M|304 Novick Street|Suite 77|Beaverton|OR|97075|US|5032806473|3234920355|oklejna28@artisteer.com|Father|N|N
+82|Elihu|Dudley|Graehme|1992-03-11|M|775 Cherokee Point|7th Floor|Boston|MA|02104|US|3185030438|8167170227|gdudley29@feedburner.com|Son|N|N
+83|Harmon|Ivain|Isaiah|1959-09-13|M|57 Carioca Way||San Diego|CA|92186|US|6198444415|9407017530|iivain2a@columbia.edu|Daughter|N|N
+84|Patrice|Fuidge|Ashton|1995-01-22|M|000 Saint Paul Avenue||Jamaica|NY|11499|US|2123863359|7135684909|afuidge2b@cam.ac.uk|Nurse|N|N
+85|Kamilah|Lightwing|Emelina|2005-07-20|F|60 Judy Street|Suite 65|Lima|OH|45807|US|4194024620|8051664031|elightwing2c@webs.com|Son|N|N
+86|Kerrie|Wanstall|Robyn|1957-05-26|F|6 Paget Parkway|Suite 43|Sacramento|CA|94273|US|9161171538|8137739190|rwanstall2d@nifty.com|Son|N|N
+87|Kassia|Buzza|Lynnelle|1988-04-07|F|127 Hanover Trail|PO Box 81500|San Rafael|CA|94913|US|4151903226|4056482498|lbuzza2e@deviantart.com|Nurse|N|N
+88|Sallyanne|Abyss|Kristi|1984-12-11|F|89 Forest Dale Junction||Aurora|CO|80015|US|7209199370|7857672833|kabyss2f@miibeian.gov.cn|Practitioner|N|N
+89|Bink|Blunderfield|Fons|1997-05-26|M|9 5th Pass|PO Box 82795|Buffalo|NY|14220|US|7169142755|2679864340|fblunderfield2g@google.it|Mother|N|N
+90|Jorie|Yakuntzov|Zsa zsa|1955-10-27|F|06043 Barby Court||Augusta|GA|30919|US|7065958740|4152886044|zyakuntzov2h@ocn.ne.jp|Practitioner|N|N
+91|Vivyan|Gratrix|Almira|1966-03-26|F|692 Rowland Way||New York City|NY|10110|US|7187018359|8062000024|agratrix2i@shareasale.com|Practitioner|N|N
+92|Luci|Halfhyde|Giulia|2006-08-16|F|985 Quincy Terrace||Santa Cruz|CA|95064|US|8318915112|3369748423|ghalfhyde2j@businessweek.com|Father|N|N
+93|Leland|Mcettrick|Yorker|1984-07-04|M|3 Maple Wood Street|PO Box 25462|Tucson|AZ|85732|US|5208288079|2074809054|ymcettrick2k@zdnet.com|Mother|N|N
+94|Maximo|Sneezem|Clement|1957-07-13|M|33 Ronald Regan Alley||Shawnee Mission|KS|66276|US|9137736497|9711872316|csneezem2l@google.co.uk|Father|N|N
+95|Pegeen|Collinwood|Aleta|1963-03-30|F|2 Express Park|PO Box 8110|Birmingham|AL|35285|US|2054390730|8174783829|acollinwood2m@vinaora.com|Mother|N|N
+96|Rabi|Glanert|Chance|2009-08-31|M|5285 Commercial Alley||Houston|TX|77030|US|2816466733|4155804653|cglanert2n@hao123.com|Practitioner|N|N
+97|Evelin|Gerant|Travus|2007-08-08|M|116 Hintze Drive||Mc Keesport|PA|15134|US|4124779908|4051320706|tgerant2o@yellowbook.com|Relation|N|N
+98|Alexis|Andrews|Jeniece|2003-03-15|F|691 Graedel Drive|PO Box 35462|Chicago|IL|60657|US|3127183158|2172142595|jandrews2p@deliciousdays.com|Mother|N|N
+99|Peterus|Harower|Ulrich|1998-12-23|M|6 Raven Road|Room 1003|Laredo|TX|78044|US|9568639674|4041460468|uharower2q@taobao.com|Relation|N|N
+100|Ange|Chadburn|Dimitry|1981-02-18|M|44201 Merrick Parkway|Suite 45|Hialeah|FL|33018|US|3054750705|6014808381|dchadburn2r@un.org|Son|N|N

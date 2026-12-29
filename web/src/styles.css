@@ -1,0 +1,20 @@
+.log {
+  height: 55vh;
+  overflow: auto;
+  margin: 0;
+  padding: 12px;
+  background: #16181d;
+  color: #d5d8de;
+  border-radius: 8px;
+  font: 12px/1.5 Consolas, ui-monospace, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.log .WARNING { color: #ffd166; }
+.log .ERROR, .log .CRITICAL { color: #ff7b72; }
+.log .DEBUG { color: #7f8794; }
+.cell-changed { background: #fff3bf; }
+.cell-low { background: #ffe3e3; }
+.cell-mid { background: #fff0d6; }
+.cell-new { background: #d3f9d8; }
+.map-column { background: #e7f5ff; }

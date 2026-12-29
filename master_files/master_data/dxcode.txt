@@ -1,0 +1,21 @@
+id|dxcode|description|restrict
+1|I71.02|Dissection of abdominal aorta|N
+2|I71.03|Dissection of thoracoabdominal aorta|N
+3|I71.1|Thoracic aortic aneurysm, ruptured|N
+4|I71.2|Thoracic aortic aneurysm, without rupture|N
+5|I71.3|Abdominal aortic aneurysm, ruptured|N
+6|I7102|Dissection of abdominal aorta|N
+7|I7103|Dissection of thoracoabdominal aorta|N
+8|I711|Thoracic aortic aneurysm, ruptured|N
+9|I712|Thoracic aortic aneurysm, without rupture|N
+10|I713|Abdominal aortic aneurysm, ruptured|N
+11|W61.52|Struck by goose|Y
+12|W61.52XA|Struck by goose, initial encounter|Y
+13|W61.52XD|Struck by goose, subsequent encounter|Y
+14|W61.59|Other contact with goose|Y
+15|W61.59XA|Other contact with goose, initial encounter|Y
+16|W6152|Struck by goose|Y
+17|W6152XA|Struck by goose, initial encounter|Y
+18|W6152XD|Struck by goose, subsequent encounter|Y
+19|W6159|Other contact with goose|Y
+20|W6159XA|Other contact with goose, initial encounter|Y

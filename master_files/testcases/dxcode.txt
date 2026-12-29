@@ -1,0 +1,12 @@
+DXCODE TESTCASES:
+
+Steps:
+1. Identify count of diagnosis code fields. There can be alias for them like (dxcode). There can be N instances of these fields.
+2. Create a dxcode matrix by using following dxcode values:
+    a. Restricted dxcode from dxcode.txt
+    b. Non Restricted dxcode from dxcode.txt
+    c. null dxcode
+    d. random 4 character string for dxcode
+    e. comma seperated dxcodes not used in steps 2.a, 2.b but from dxcode.txt. keep this dxcode count equal to count of diagnosiscode field.
+3. once combination are identified, update the test file diagnosis code fields with these values.
+4. If I have 2 diagnosis code field, I will have 24 combinations. So 24 rows in test file will need an update.

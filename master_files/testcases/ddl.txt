@@ -1,0 +1,10 @@
+DDL Testcases:
+
+These files should have 1 row + header row.
+
+Testcases should be like:
+1. one file with an extra field at last
+2. one file with a missing field inbetween
+3. one file with duplicate field.
+4. one file with a delimiter count mismatch
+5. incorrect filename

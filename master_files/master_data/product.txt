@@ -1,0 +1,5 @@
+id|product|ndc|quantity|daysupply|unitmeasure|transtype|medication
+1|test|12345678901|1|7|syringe|COM|test_1
+2|test|12345678902|1|7|syringe|PAP|test_2
+3|test|12345678903|1|7|syringe|BRG|test_3
+4|test|12345678904|1|7|syringe|Non-Com|test_4
