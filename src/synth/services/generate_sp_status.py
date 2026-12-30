@@ -6,7 +6,7 @@ import logging
 import random
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, Collection
 
 from synth.services.fieldnames import canon, field_key, missing_role_hint
 from synth.services.generate_master import DATE_FORMATS, GenerateError, MasterLookup, Row, RowResolver, populate_field
@@ -21,6 +21,8 @@ SP_STATUS_FIELDS = {
     "programname", "programconsentflag", "programconsentdate", "marketingconsentflag", "marketingconsentdate",
 }
 REFERRAL_LEAD_DAYS = 10
+# (status, substatus), upper-cased, that mean medication was shipped; clients may add their own pairs
+DEFAULT_SHIPMENTS = frozenset({("ACTIVE", "SHIPMENT")})
 
 
 def field_index(plan: list) -> dict[str, int]:
@@ -131,10 +133,12 @@ def _tracking(carrier: str, seed: int) -> str:
     return _digits(seed, {"FEDEX": 12, "USPS": 22, "DHL": 10}[carrier])
 
 
-def apply_shipment_details(rows: list[list[str]], plan: list, ctx: Row) -> None:
+def apply_shipment_details(
+    rows: list[list[str]], plan: list, ctx: Row, shipments: Collection[tuple[str, str]] = DEFAULT_SHIPMENTS
+) -> None:
     """Set MaterialsSent, ShipDate, productLot, shipCarrier, shipTrackingNum on one patient's rows (after StatusDate).
 
-    ACTIVE/SHIPMENT: all five. ACTIVE/MATERIALS: MaterialsSent and ShipDate only. Other rows stay blank.
+    Shipment rows (``shipments`` pairs): all five. ACTIVE/MATERIALS: MaterialsSent and ShipDate only. Other rows stay blank.
     ShipDate = the row's StatusDate in ShipDate's metadata dataformat. Lot = f(NDC, ship month); carrier = f(patient),
     tracking = carrier-specific format, unique per shipment.
     """
@@ -152,7 +156,8 @@ def apply_shipment_details(rows: list[list[str]], plan: list, ctx: Row) -> None:
     carrier = CARRIERS[_h("carrier", patient) % len(CARRIERS)]
     shipment = 0
     for row in rows:
-        if row[sc].upper() != "ACTIVE" or row[ss].upper() not in ("SHIPMENT", "MATERIALS"):
+        pair = (row[sc].upper(), row[ss].upper())
+        if pair not in shipments and pair != ("ACTIVE", "MATERIALS"):
             continue
         shipped = datetime.strptime(row[sd], DATE_FORMATS[sd_fmt])
         if targets["materialssent"] is not None:
@@ -163,7 +168,7 @@ def apply_shipment_details(rows: list[list[str]], plan: list, ctx: Row) -> None:
         if targets["shiptolocation"] is not None:
             codes = allowed_codes(plan[targets["shiptolocation"]][1])
             row[targets["shiptolocation"]] = next((c for c in codes if c.casefold() == "home"), "Home")
-        if row[ss].upper() != "SHIPMENT":
+        if pair not in shipments:
             continue
         shipment += 1
         if targets["productlot"] is not None:
@@ -178,11 +183,14 @@ RX_REFILLS = 11
 DAW_DEFAULT = "0"
 
 
-def apply_rxdetails(rows: list[list[str]], plan: list, ctx: Row, code: str) -> None:
+def apply_rxdetails(
+    rows: list[list[str]], plan: list, ctx: Row, code: str,
+    shipment_pairs: Collection[tuple[str, str]] = DEFAULT_SHIPMENTS,
+) -> None:
     """Set RxDate, RxNumber, RxRefills, RxFill, RefillRemaining, DAW on one patient's rows (after StatusDate).
 
     RxDate (DENIED/ACTIVE rows) = min StatusDate over all rows with the same NDC. RxNumber/RxRefills/RxFill/RefillRemaining
-    on ACTIVE rows only; RxFill = number of ACTIVE/SHIPMENT rows before the row. DAW = 0 on every row.
+    on ACTIVE rows only; RxFill = number of shipment rows before the row. DAW = 0 on every row.
     """
     idx = field_index(plan)
     t = {k: idx.get(k) for k in ("rxdate", "rxnumber", "rxrefills", "rxfill", "refillremaining", "daw")}
@@ -223,12 +231,14 @@ def apply_rxdetails(rows: list[list[str]], plan: list, ctx: Row, code: str) -> N
                 row[t["rxfill"]] = str(shipments)
             if t["refillremaining"] is not None:
                 row[t["refillremaining"]] = str(RX_REFILLS - shipments)
-        if status == "ACTIVE" and sub == "SHIPMENT":
+        if (status, sub) in shipment_pairs:
             shipments += 1
-def fill_status_dates(rows: list[list[str]], plan: list, now: datetime) -> None:
+def fill_status_dates(
+    rows: list[list[str]], plan: list, now: datetime, shipments: Collection[tuple[str, str]] = DEFAULT_SHIPMENTS
+) -> None:
     """Set StatusDate on one patient's rows (ordered by SpTransactionId, last = latest).
 
-    Latest row gets ``now``; going backwards, an ACTIVE/SHIPMENT row is DaySupply days before the next row,
+    Latest row gets ``now``; going backwards, a shipment row is DaySupply days before the next row,
     any other row 1 day before the next row.
     """
     idx = field_index(plan)
@@ -239,11 +249,11 @@ def fill_status_dates(rows: list[list[str]], plan: list, now: datetime) -> None:
     rows[-1][sd] = _fmt_date(current, name, attrs)
     for i in range(len(rows) - 2, -1, -1):
         row = rows[i]
-        if row[sc].upper() == "ACTIVE" and row[ss].upper() == "SHIPMENT":
+        if (row[sc].upper(), row[ss].upper()) in shipments:
             try:
                 days = int(row[ds])
             except ValueError:
-                raise GenerateError(f"Field 'DaySupply' is '{row[ds]}' on an ACTIVE/SHIPMENT row; cannot derive StatusDate")
+                raise GenerateError(f"Field 'DaySupply' is '{row[ds]}' on a shipment row; cannot derive StatusDate")
         else:
             days = 1
         current = current - timedelta(days=days)
@@ -317,9 +327,11 @@ def apply_context(
     return result
 
 
-def apply_statusdate(rows: list[list[str]], plan: list, now: datetime) -> None:
+def apply_statusdate(
+    rows: list[list[str]], plan: list, now: datetime, shipments: Collection[tuple[str, str]] = DEFAULT_SHIPMENTS
+) -> None:
     """Set StatusDate on one patient's rows (journey order, last = latest): ``now`` on the last row, then back in time."""
-    fill_status_dates(rows, plan, now)
+    fill_status_dates(rows, plan, now, shipments)
 
 
 AMOUNT_KEYS = {"patcopay", "copayassistamount", "copaytotalusedtodate", "copaytotalremaining", "patientfinaloop"}

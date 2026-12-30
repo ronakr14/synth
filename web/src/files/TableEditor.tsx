@@ -79,7 +79,7 @@ export function TableEditor({ file, reload }: { file: FileData; reload: () => vo
 
   useEffect(() => {
     // after "save as copy": leave only once the guard has seen there is nothing to lose
-    if (openCopy) setParams({ path: openCopy })
+    if (openCopy) setParams((p) => { p.set('path', openCopy); return p })
   }, [openCopy])
 
   const save = useMutation({
@@ -94,6 +94,7 @@ export function TableEditor({ file, reload }: { file: FileData; reload: () => vo
     onSuccess: ({ path }, mode) => {
       showSaved(mode === 'copy' ? `Saved as ${path.split('/').pop()}` : 'File saved')
       queryClient.invalidateQueries({ queryKey: ['files', base] })
+      queryClient.invalidateQueries({ queryKey: ['generated', base] })
       queryClient.invalidateQueries({ queryKey: ['pipeline', client] })
       if (mode === 'copy') setOpenCopy(path)
       else reload()

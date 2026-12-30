@@ -36,7 +36,7 @@ export function Files() {
   )
 }
 
-function OpenFile({ path }: { path: string }) {
+export function OpenFile({ path }: { path: string }) {
   const { base } = useClient()
   const file = useQuery({
     queryKey: ['file', base, path],

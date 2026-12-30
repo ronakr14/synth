@@ -143,7 +143,10 @@ def _build_rows(
         )
     # Caregivers are drawn after all per-row draws so the other columns stay identical to earlier runs.
     lines = []
-    caregivers = rng.sample(pools["caregiver"], len(fields_list))  # unique within the file
+    # No repeats until every caregiver is used once; then the pool is drawn again.
+    pool, caregivers = pools["caregiver"], []
+    while len(caregivers) < len(fields_list):
+        caregivers += rng.sample(pool, min(len(pool), len(fields_list) - len(caregivers)))
     for fields, caregiver in zip(fields_list, caregivers):
         fields[CAREGIVER_COL] = caregiver
         lines.append("|".join(fields))
@@ -214,8 +217,6 @@ def run_context_files(
             raise ContextError(f"No journey scenarios for pharmcode '{code}' (pharmcode column ALL or {code})")
         if len(patient_pool) < len(scenarios):
             raise ContextError(f"Only {len(patient_pool)} patients in patients.txt but {len(scenarios)} needed for {code}")
-        if len(pools["caregiver"]) < len(scenarios):
-            raise ContextError(f"Only {len(pools['caregiver'])} caregivers but {len(scenarios)} needed for {code}")
         code_pools = {**pools, "accounts": _accounts_for(code, accounts_client, accounts_root)}
         rng = random.Random(f"{client}:{code}")  # str seed is hashed deterministically
         lines = _build_rows(code, scenarios, patient_pool, code_pools, rng)

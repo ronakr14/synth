@@ -12,8 +12,11 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
+from synth.services import generate_control_totals, generate_inventory
 from synth.services.context_files import ContextError, _load_with_priority, _read_table, run_context_files
 from synth.services.discover import DiscoverError, load_config
+from synth.services.generate_control_totals import CONTROL_TOTALS
+from synth.services.generate_inventory import INVENTORY
 from synth.services.generate_llm_values import complete_rows
 from synth.services.generate_master import (
     GenerateError,
@@ -36,6 +39,7 @@ from synth.services.generate_sp_status import (
     run_column,
 )
 from synth.services.generate_testcase import Case, build_map, build_rows, case_values, read_cases
+from synth.services.journey import JourneyError, load_shipments
 from synth.services.metadata import (
     MetadataError,
     Target,
@@ -48,6 +52,9 @@ from synth.utils.llm import LazyLLM
 
 log = logging.getLogger("synth.generate")
 
+# filetypes built by rules alone: no mapping, context or LLM
+RULE_BUILDERS = {CONTROL_TOTALS: generate_control_totals.build, INVENTORY: generate_inventory.build}
+SUPPORTED_FILETYPES = (SP_STATUS, *RULE_BUILDERS)
 TESTCASE_MODES = ("validation", "schema")
 NEXT_PHASE_TESTCASES = ("process", "custom")
 
@@ -62,7 +69,7 @@ class _Built:
     rows: list[list[str]]
     fields: dict
     context: list[dict[str, str]]
-    context_path: Path
+    context_path: Path | None  # None (and an empty context) for filetypes without a context file
     run: int
     review: list[str]
 
@@ -94,8 +101,8 @@ def run_generate(
 ) -> list[Path]:
     """Generate the files of every target; None for product/filetype/pharmcode means everything under ``ib``.
 
-    Only sp_status is supported. An explicitly requested other filetype is an error; in an all-filetypes run
-    the other filetypes are skipped with a warning.
+    Only sp_status, control_totals and inventory are supported. An explicitly requested other filetype is an error; in an
+    all-filetypes run the other filetypes are skipped with a warning.
 
     Every pharmacy is attempted; if any fail, a GenerateError listing them is raised after the others finish.
 
@@ -112,14 +119,20 @@ def run_generate(
         targets = resolve_targets(load_config(client_dir), client_dir / "config.yaml", product, filetype, pharmcode)
     except (DiscoverError, MetadataError) as exc:
         raise GenerateError(str(exc)) from exc
-    unsupported = [t for t in targets if t.filetype.casefold() != SP_STATUS]
+    supported = f"{', '.join(SUPPORTED_FILETYPES[:-1])} and {SUPPORTED_FILETYPES[-1]}"
+    unsupported = [t for t in targets if t.filetype.casefold() not in SUPPORTED_FILETYPES]
     if unsupported and filetype is not None:
-        raise GenerateError(f"generate only supports {SP_STATUS} for now, not '{filetype}'")
+        raise GenerateError(f"generate only supports {supported} for now, not '{filetype}'")
     for t in unsupported:
-        log.warning("Skipping %s: generate only supports %s for now", t.label, SP_STATUS)
-    targets = [t for t in targets if t.filetype.casefold() == SP_STATUS]
+        log.warning("Skipping %s: generate only supports %s for now", t.label, supported)
+    targets = [t for t in targets if t.filetype.casefold() in SUPPORTED_FILETYPES]
     if not targets:
-        raise GenerateError(f"No {SP_STATUS} entries found under 'ib' for the given arguments")
+        raise GenerateError(f"No {supported} entries found under 'ib' for the given arguments")
+    if any(t.filetype.casefold() == SP_STATUS for t in targets):
+        log.info(
+            "%s: for patient/prescriber state and zip combinations, include IDs from master data, if not included already",
+            SP_STATUS,
+        )
     written: list[Path] = []
     failed: list[str] = []
     llm = LazyLLM()
@@ -181,7 +194,8 @@ def _generate_one(client: str, client_dir: Path, target: Target, testcase: str |
         ]
     else:
         written = [_write_lines(out / f"{target.label}_{stamp}.txt", [header_line, *("|".join(r) for r in built.rows)])]
-        _save_run_counter(built, target.filetype)
+        if built.context:
+            _save_run_counter(built, target.filetype)
 
     for path in written:
         log.info("Wrote %s", path)
@@ -192,9 +206,11 @@ def _generate_one(client: str, client_dir: Path, target: Target, testcase: str |
 
 
 def _build(client: str, client_dir: Path, target: Target, now: datetime, llm: LazyLLM | None) -> _Built:
-    """Valid header and rows from metadata (with its mapping columns), context and patient journey.
+    """Valid header and rows of one target.
 
-    Stages: 1 load/validate inputs (creating a missing context file), 2 plan from the mapping, 3 resolve master rows
+    control_totals and inventory need only the metadata and master data (see ``generate_control_totals`` and
+    ``generate_inventory``). sp_status is built
+    from metadata (with its mapping columns), context and patient journey. Its stages: 1 load/validate inputs (creating a missing context file), 2 plan from the mapping, 3 resolve master rows
     from context ids, 4 populate master-mapped fields, 5 computed sp_status fields, 6 LLM values for blank and invalid
     fields (see ``generate_llm_values``; skipped when ``llm`` is None, as for ``-tc schema``). Writes no output file.
     """
@@ -208,6 +224,10 @@ def _build(client: str, client_dir: Path, target: Target, now: datetime, llm: La
         fields = load_fields(meta_path)
     except MetadataError as exc:
         raise GenerateError(str(exc)) from exc
+    builder = RULE_BUILDERS.get(target.filetype.casefold())
+    if builder:
+        header, rows = builder(client_dir, code, target.product, fields, now)
+        return _Built(header, rows, fields, [], None, 0, [])
     mapping = {
         name: {"master_field": a.get("master_field"), "instance": a.get("instance"), "note": a.get("mapping_note")}
         for name, a in fields.items()
@@ -240,17 +260,21 @@ def _build(client: str, client_dir: Path, target: Target, now: datetime, llm: La
     seq = TxnSequence(code, run)
     log.info("%s run number %d (transaction ids start at %s)", target.filetype, run, TxnSequence(code, run).next())
 
+    try:
+        shipments = load_shipments(client_dir, code)
+    except JourneyError as exc:
+        raise GenerateError(str(exc)) from exc
     patients = apply_context(plan, context, journey, MasterLookup(client_dir), context_path, code, instances)
     for ctx, rows in patients:
-        apply_statusdate(rows, plan, now)
-        apply_shipment_details(rows, plan, ctx)
-        apply_rxdetails(rows, plan, ctx, code)
+        apply_statusdate(rows, plan, now, shipments)
+        apply_shipment_details(rows, plan, ctx, shipments)
+        apply_rxdetails(rows, plan, ctx, code, shipments)
         apply_dates(rows, plan, now)
         apply_misc(rows, plan)
     rows = apply_id(patients, plan, code, seq)
     header = [name for name, *_ in plan]
     if llm is not None:
-        complete_rows(header, rows, fields, llm, now)
+        complete_rows(header, rows, fields, llm, now, shipments)
     return _Built(header, rows, fields, context, context_path, run, review_fields(mapping, fields))
 
 

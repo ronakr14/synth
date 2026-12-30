@@ -47,11 +47,16 @@ Reads the sheet named by `product_details_sheet` in the main requirement Excel (
 
 - Columns: `id|product|ndc|quantity|daysupply|unitmeasure|transtype|medication`
 - NDC must be 11 digits. `transtype` defaults to `COM`.
+- If the sheet gives no value, `quantity` and `daysupply` default to `1` and `unitmeasure` to `tablet`.
 - Existing rows are not duplicated.
 - **Skipped** if `product.txt` already has data rows, unless `-pf`.
 
 ### Step 2 – Patient journeys (`patient_journey.txt`)
-Reads the sheet named by `status_map_sheet`, which lists the valid status/substatus pairs and which SPs support each one. The LLM proposes patient journeys (sequences of statuses). The command validates them and keeps asking until every status/substatus pair is covered, with at most 20 LLM requests per run. It then writes `patient_journey.txt`.
+Reads the sheet named by `status_map_sheet`, which lists the valid status/substatus pairs and which SPs support each one. The LLM proposes patient journeys (sequences of statuses). The command validates them and keeps asking until every status/substatus pair is covered. Each request is for one pharmacy, and the run is capped at 20 requests or two per 12 pairs, whichever is higher. It then writes `patient_journey.txt` and `journey_roles.json`.
+
+- **Client values are never changed.** Status and substatus are written exactly as in the sheet (outer spaces aside). Pairs that differ only in letter case stay separate; repeated pairs have their pharmacy flags combined. The LLM refers to pairs by id, so it cannot alter them.
+- **Start and shipment pairs.** Journeys start with `PENDING/NEW`, and `ACTIVE/SHIPMENT` marks a shipment. A pharmacy without one of these gets the closest pair from its own list, chosen by the LLM and logged as a warning. `journey_roles.json` records the choice so `generate` treats it the same way. A pharmacy with only a shipment pair starts its journey with it; one with no `ACTIVE` pair gets only cancelled journeys.
+- A value containing `|` or a line break stops the run; correct the sheet.
 
 - Journeys are checked against structural rules before they are accepted. Invalid LLM output is retried.
 - SP column names in the sheet must match `sp_pharmcodes` in `config.yaml`.
@@ -77,7 +82,7 @@ Log: `logs/discover_<client>_<YYYYmmdd_HHMMSS>.log` (LLM prompts and responses a
 - Start: `discover start: client=... steps=product+journey force=none use_codes=False`.
 - A WARNING lists any master files that were missing and re-created with headers only.
 - Product step: sheet and columns read, the LLM request(s), then `product.txt: N new row(s) added` or why nothing was added (`use -pf to re-extract`).
-- Journey step: `status_map` clean-up warnings (skipped or duplicate rows), `Request N: ... pair(s) uncovered`, then `patient_journey.txt: N row(s) written` or `unchanged` (`use -stf to regenerate`).
+- Journey step: `status_map` clean-up warnings (skipped rows), the start and shipment pair per pharmacy, `Request N of at most M: ... pair(s) uncovered`, then `patient_journey.txt: N row(s) written` or `unchanged` (`use -stf to regenerate`).
 - A failure is logged as an ERROR with the reason, the command exits with code 1, and later steps do not run.
 
 ## 4. Common failures
@@ -87,7 +92,7 @@ Log: `logs/discover_<client>_<YYYYmmdd_HHMMSS>.log` (LLM prompts and responses a
 | `Client master_data folder not found` | Client was not onboarded. Run `synth onboard` first. |
 | Could not add product data | `config.yaml` still has placeholder values, the Excel or sheet is missing, or the LLM output was invalid. |
 | LLM configuration problem | `FREELLM_*` settings are missing. Set them in `.env`. |
-| Journeys do not cover these status_map pair(s) | The LLM could not cover every pair within 20 requests. Re-run with `-stf`. |
+| Journeys do not cover these status_map pair(s) | The LLM could not cover every pair within the request cap. Re-run with `-stf`. |
 
 ## 5. For developers
 

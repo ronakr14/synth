@@ -17,6 +17,7 @@ import { ClientPage } from './pages/ClientPage'
 import { Clients } from './pages/Clients'
 import { DataEditor } from './pages/DataEditor'
 import { Files } from './pages/Files'
+import { Generated } from './pages/Generated'
 import { Mapping } from './pages/Mapping'
 import { Pipeline } from './pages/Pipeline'
 import { RunDetail, RunList } from './pages/Runs'
@@ -41,6 +42,7 @@ const router = createBrowserRouter([
           { path: 'data', element: <DataEditor /> },
           { path: 'files', element: <Files /> },
           { path: 'runs', element: <RunList /> },
+          { path: 'generated', element: <Generated /> },
           { path: 'runs/:runId', element: <RunDetail /> },
         ],
       },

@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -22,23 +23,21 @@ from synth.utils.llm import LLMClient, LLMConfig, LLMError
 log = logging.getLogger("synth.journey")
 
 JOURNEY_FILE = "patient_journey.txt"
+ROLES_FILE = "journey_roles.json"
 JOURNEY_HEADER = "id|category|category_desc|status|substatus|statuscode|substatuscode|pharmcode"
 _COLUMNS = JOURNEY_HEADER.split("|")
 
-STATUS_CODES = {"PENDING": "PD", "CANCELLED": "CA", "DENIED": "DN", "ACTIVE": "AC", "DISCONTINUED": "DS"}
 TERMINAL = ("CANCELLED", "DISCONTINUED")
 TYPE_ORDER = ("C", "D", "A")  # file order, same as the master file
 TYPE_FINAL_STATUS = {"C": "CANCELLED", "D": "DISCONTINUED", "A": "ACTIVE"}
 SHIPMENT = ("ACTIVE", "SHIPMENT")
-NEW = ("PENDING", "NEW")
 REQUIRED_SHIPMENTS = 10  # at least one journey must have exactly this many ACTIVE/SHIPMENT steps
-MAX_ROUNDS = 20  # safety cap on LLM requests per run
+MAX_ROUNDS = 20  # minimum cap on journey requests per run; larger sheets get two per batch of pairs
 MAX_STALLED_ROUNDS = 2  # stop when this many requests in a row cover no new pair
 BATCH_SIZE = 12  # pairs per request. The proxy's output cap (8192 tokens) is shared with the model's reasoning
 BATCH_MAX_JOURNEYS = 12
 MAX_PURPOSE_CHARS = 200
 MAX_DESC_CHARS = 200
-_SUBSTATUS_RE = re.compile(r"[A-Z0-9_]+")
 # Master scenarios shown to the LLM as format/style examples (only those whose steps exist in the status_map).
 _EXAMPLE_CATEGORIES = ("C03", "D01", "D13", "A06", "A13")
 
@@ -54,8 +53,8 @@ class Combo:
     """One valid (status, substatus) pair from the status_map sheet.
 
     Attributes:
-        status: Upper-case status, e.g. ``ACTIVE``.
-        substatus: Upper-case substatus, e.g. ``SHIPMENT``.
+        status: Status exactly as in the sheet, e.g. ``Active``.
+        substatus: Substatus exactly as in the sheet, e.g. ``Shipped``.
         purpose: Description from the sheet (may be empty).
         sps: Pharmacy codes for which the pair is valid.
         status_code: ``statuscode`` from the sheet (empty if the sheet has no such column).
@@ -83,16 +82,23 @@ class Scenario:
         type: ``C`` (cancelled), ``D`` (discontinued) or ``A`` (active).
         description: Free-text description, becomes ``category_desc``.
         steps: Ordered (status, substatus) pairs.
+        sp: Pharmacy the journey was made for.
+        shipments: Number of steps that are that pharmacy's shipment pair.
     """
 
     type: str
     description: str
     steps: tuple[Step, ...]
+    sp: str
+    shipments: int
 
-    @property
-    def shipments(self) -> int:
-        """Number of ACTIVE/SHIPMENT steps."""
-        return sum(1 for s in self.steps if s == SHIPMENT)
+
+@dataclass(frozen=True)
+class Roles:
+    """The pair each pharmacy's journeys start with, and the pair that means "shipment" for it."""
+
+    starts: dict[str, Step]
+    shipments: dict[str, Step]
 
 
 # --------------------------------------------------------------------------- status_map
@@ -268,29 +274,28 @@ Sheet rows:
     return mapping
 
 
-def _clean_substatus(raw: Any) -> str:
-    """Reduce a possibly multi-name substatus cell to one upper-case name.
-
-    Newline-separated aliases keep the first name. Space-separated ``<OLD> <NEW>`` keeps the last token
-    (the sheet notes the old name was removed).
-    """
-    lines = [p.strip() for p in re.split(r"[\r\n]+", str(raw)) if p.strip()]
-    if not lines:
-        return ""
-    tokens = lines[0].split()
-    return (tokens[-1] if tokens else "").upper()
+def _cell(value: Any, where: str) -> str:
+    """The sheet value exactly as written (outer spaces aside); it must fit in one pipe-delimited cell."""
+    text = "" if value is None else str(value).strip()
+    if any(ch in text for ch in "|\r\n"):
+        raise JourneyError(
+            f"{where}: value {text!r} contains '|' or a line break, which patient_journey.txt cannot hold. "
+            "Correct the sheet; client values are never changed automatically."
+        )
+    return text
 
 
 def normalize_status_map(
     rows: list[dict[str, Any]], sp_codes: list[str], llm: LLMClient | None = None
 ) -> list[Combo]:
-    """Clean the status_map sheet rows into a unique list of valid combinations.
+    """Turn the status_map sheet rows into a unique list of combinations, keeping every value as written.
 
     Columns are found by well-known header names; when that fails, the LLM is given the full sheet
     and maps the columns. A configured pharmacy code with no column in the sheet borrows the
     availability of the first availability column of the sheet (warned). Status and substatus are
-    upper-cased, multi-name substatus cells reduced to one name, duplicate pairs merged (first row
-    wins), and rows that are not available for any SP dropped. Every change is logged as a warning.
+    never trimmed, re-cased or dropped for their spelling: pairs differing only in case stay separate.
+    Rows repeating an exact pair are merged (pharmacy flags combined). Pairs flagged for no pharmacy
+    cannot be written and are skipped with a warning.
 
     Args:
         rows: Rows from ``read_sheet_rows``.
@@ -301,7 +306,7 @@ def normalize_status_map(
         Combos in sheet order.
 
     Raises:
-        JourneyError: If the columns cannot be found or no usable row remains.
+        JourneyError: If the columns cannot be found, a value cannot be written, or no usable row remains.
     """
     headers = _ordered_headers(rows)
     cmap = resolve_columns_by_name(headers, sp_codes)
@@ -326,64 +331,207 @@ def normalize_status_map(
 
     combos: dict[Step, Combo] = {}
     for n, row in enumerate(prepared, start=1):
-        raw_status, raw_sub = row.get(status_col), row.get(sub_col)
-        if raw_status is None or raw_sub is None:
-            log.warning("status_map row %d skipped: blank status or substatus (%r, %r)", n, raw_status, raw_sub)
+        where = f"status_map row {n}"
+        status, substatus = _cell(row.get(status_col), where), _cell(row.get(sub_col), where)
+        if not status or not substatus:
+            log.warning("%s skipped: blank status or substatus (%r, %r)", where, status, substatus)
             continue
-        status = str(raw_status).strip().upper()
-        substatus = _clean_substatus(raw_sub)
-        if str(raw_sub).strip().upper() != substatus:
-            log.warning("status_map row %d: substatus %r reduced to %r", n, raw_sub, substatus)
-        if status not in STATUS_CODES:
-            log.warning("status_map row %d skipped: unknown status %r", n, raw_status)
-            continue
-        if not _SUBSTATUS_RE.fullmatch(substatus):
-            log.warning("status_map row %d skipped: invalid substatus %r", n, raw_sub)
-            continue
-
-        where = f"status_map row {n} ({status}/{substatus})"
-        sps = frozenset(sp for sp, col in sp_cols.items() if _flag(row.get(col), where))
+        sps = frozenset(sp for sp, col in sp_cols.items() if _flag(row.get(col), f"{where} ({status}/{substatus})"))
         purpose = " ".join(str(row.get(purpose_col) or "").split())[:MAX_PURPOSE_CHARS] if purpose_col else ""
-        status_code = str(row.get(cmap.status_code) or "").strip() if cmap.status_code else ""
-        sub_code = str(row.get(cmap.substatus_code) or "").strip() if cmap.substatus_code else ""
+        status_code = _cell(row.get(cmap.status_code), where) if cmap.status_code else ""
+        sub_code = _cell(row.get(cmap.substatus_code), where) if cmap.substatus_code else ""
         key = (status, substatus)
         if key in combos:
-            if combos[key].sps != sps:
-                log.warning("%s duplicates an earlier row with different SP flags; keeping the first", where)
-            else:
-                log.debug("%s duplicates an earlier row; ignored", where)
+            first = combos[key]
+            log.debug("%s repeats %s/%s; pharmacy flags combined", where, status, substatus)
+            combos[key] = replace(first, sps=first.sps | sps)
             continue
         combos[key] = Combo(status, substatus, purpose, sps, status_code, sub_code)
 
     usable = []
     for combo in combos.values():
-        if not combo.sps:
-            log.warning("%s/%s dropped: not available for any of %s", combo.status, combo.substatus, sp_codes)
-        elif len(combo.sps) not in (1, len(sp_codes)):
-            # pharmcode can only be ALL or one SP, so a pair valid for some-but-not-all SPs can never be written
-            log.warning(
-                "%s/%s dropped: valid for %s only; journeys can only be for ALL or exactly one of %s. "
-                "Check the SP flags in the status_map sheet.",
-                combo.status, combo.substatus, sorted(combo.sps), sp_codes,
-            )
-        else:
+        if combo.sps:
             usable.append(combo)
+        else:
+            log.warning("%s/%s skipped: not flagged for any of %s", combo.status, combo.substatus, sp_codes)
     if not usable:
         raise JourneyError("status_map sheet has no usable status/substatus rows")
-    keys = {c.key for c in usable}
-    for needed in (NEW, SHIPMENT):
-        if needed not in keys:
-            raise JourneyError(f"status_map sheet has no {needed[0]}/{needed[1]} row; cannot build journeys")
-    log.info("status_map: %d row(s) -> %d usable combination(s)", len(rows), len(usable))
+    log.info("status_map: %d row(s) -> %d combination(s)", len(rows), len(usable))
     return usable
+
+
+# --------------------------------------------------------------------------- start / shipment pairs
+def _is(combo: Combo, status: str, substatus: str | None = None) -> bool:
+    """Case-insensitive test of a combo's status (and substatus)."""
+    return combo.status.upper() == status and (substatus is None or combo.substatus.upper() == substatus)
+
+
+def _pairs_json(combos: list[Combo], ids: dict[Step, int]) -> str:
+    """One compact JSON object per line: id, status, substatus and purpose (if any)."""
+    return "\n".join(
+        json.dumps({"id": ids[c.key], "status": c.status, "substatus": c.substatus}
+                   | ({"purpose": c.purpose} if c.purpose else {}))
+        for c in combos
+    )
+
+
+_ROLE_MEANING = {
+    "start": "the pair that best represents a brand-new referral or prescription arriving at the pharmacy "
+             "(the first step of every patient journey)",
+    "shipment": "the pair that best represents medication actually shipped / dispensed to the patient "
+                "(not merely scheduled or ready)",
+}
+
+
+def pick_roles(combos: list[Combo], sp_codes: list[str], llm: LLMClient | None = None) -> Roles:
+    """Decide each pharmacy's journey start pair and shipment pair.
+
+    PENDING/NEW and ACTIVE/SHIPMENT (any case) are used where the pharmacy has them. Otherwise the LLM
+    picks the best substitute among that pharmacy's own pairs. A pharmacy with no pair that could start
+    a journey except its shipment pair starts with that; one with no ACTIVE pair has no shipment pair.
+
+    Raises:
+        JourneyError: If a pharmacy with pairs has nothing that can start a journey, or the LLM fails.
+    """
+    ids = {c.key: i for i, c in enumerate(combos, start=1)}
+    by_id = {ids[c.key]: c for c in combos}
+    roles = Roles({}, {})
+    ask: dict[str, dict[str, list[Combo]]] = {}
+
+    for sp in sp_codes:
+        mine = [c for c in combos if sp in c.sps]
+        if not mine:
+            log.warning("Pharmacy %s has no status/substatus pair in the status_map; no journeys for it", sp)
+            continue
+
+        shipment = next((c for c in mine if _is(c, "ACTIVE", "SHIPMENT")), None)
+        active = [c for c in mine if _is(c, "ACTIVE")]
+        if shipment:
+            roles.shipments[sp] = shipment.key
+        elif len(active) == 1:
+            roles.shipments[sp] = active[0].key
+        elif active:
+            ask.setdefault(sp, {})["shipment"] = active
+        else:
+            log.warning("Pharmacy %s has no ACTIVE pair; it gets only cancelled journeys", sp)
+
+        start = next((c for c in mine if _is(c, "PENDING", "NEW")), None)
+        candidates = [
+            c for c in mine
+            if c.status.upper() not in (*TERMINAL, "DENIED") and c.key != roles.shipments.get(sp)
+        ]
+        if start:
+            roles.starts[sp] = start.key
+        elif len(candidates) == 1:
+            roles.starts[sp] = candidates[0].key
+        elif candidates:
+            ask.setdefault(sp, {})["start"] = candidates
+        elif sp in roles.shipments:
+            roles.starts[sp] = roles.shipments[sp]
+            log.warning("Pharmacy %s has no other pair to start with; its journey starts with the shipment pair", sp)
+        else:
+            raise JourneyError(f"status_map sheet has no pair that can start a journey for pharmacy {sp}")
+
+    if ask:
+        if llm is None:
+            raise JourneyError(f"status_map sheet lacks PENDING/NEW or ACTIVE/SHIPMENT for {', '.join(ask)}")
+        _ask_roles(ask, roles, ids, by_id, llm)
+
+    for sp, step in roles.starts.items():
+        log.info("Pharmacy %s: journeys start with %s/%s", sp, *step)
+    for sp, step in roles.shipments.items():
+        log.info("Pharmacy %s: shipment pair is %s/%s", sp, *step)
+    return roles
+
+
+def _ask_roles(
+    ask: dict[str, dict[str, list[Combo]]], roles: Roles, ids: dict[Step, int], by_id: dict[int, Combo], llm: LLMClient
+) -> None:
+    """One LLM request choosing every missing start / shipment pair; fills ``roles``."""
+    sections = []
+    for sp, wanted in ask.items():
+        for role, candidates in wanted.items():
+            sections.append(
+                f'Pharmacy {sp}, role "{role}": {_ROLE_MEANING[role]}. Choose one of:\n{_pairs_json(candidates, ids)}'
+            )
+    shape = json.dumps({"picks": {sp: dict.fromkeys(wanted, 0) for sp, wanted in ask.items()}})
+    prompt = (
+        "A specialty-pharmacy status list has no standard PENDING/NEW or ACTIVE/SHIPMENT pair for some pharmacies.\n"
+        "Choose the best substitute for each role below, only from that role's list. Answer with the pair ids.\n\n"
+        + "\n\n".join(sections)
+        + f"\n\nReturn JSON only, exactly this structure with ids filled in:\n{shape}\n"
+    )
+
+    def parse(text: str) -> dict[str, dict[str, Step]]:
+        obj = _load_json(text)
+        picks = obj.get("picks") if isinstance(obj, dict) else None
+        if not isinstance(picks, dict):
+            raise ValueError("top level must be an object with a 'picks' object")
+        out: dict[str, dict[str, Step]] = {}
+        for sp, wanted in ask.items():
+            for role, candidates in wanted.items():
+                value = picks.get(sp, {}).get(role) if isinstance(picks.get(sp), dict) else None
+                allowed = {ids[c.key] for c in candidates}
+                if not isinstance(value, int) or value not in allowed:
+                    raise ValueError(f"picks.{sp}.{role} = {value!r} is not an id from that list")
+                out.setdefault(sp, {})[role] = by_id[value].key
+            if out[sp].get("start") and out[sp]["start"] == out[sp].get("shipment", roles.shipments.get(sp)):
+                raise ValueError(f"picks.{sp}: start and shipment must be different pairs")
+        return out
+
+    try:
+        picks = llm.complete(SYSTEM_PROMPT, prompt, parse)
+    except LLMError as exc:
+        raise JourneyError(f"Could not choose start/shipment pairs with the LLM: {exc}") from exc
+    for sp, chosen in picks.items():
+        for role, step in chosen.items():
+            (roles.starts if role == "start" else roles.shipments)[sp] = step
+            log.warning("Pharmacy %s: no standard %s pair; the LLM chose %s/%s", sp, role, *step)
+
+
+def save_roles(path: Path, roles: Roles, by_key: dict[Step, Combo]) -> None:
+    """Write each pharmacy's start and shipment pair (names, and codes when present) for ``generate``."""
+    def variants(step: Step | None) -> list[list[str]]:
+        if step is None:
+            return []
+        combo = by_key[step]
+        codes = [combo.status_code, combo.substatus_code]
+        return [list(step), codes] if all(codes) else [list(step)]
+
+    data = {sp: {"start": variants(step), "shipment": variants(roles.shipments.get(sp))} for sp, step in roles.starts.items()}
+    try:
+        path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    except OSError as exc:
+        raise JourneyError(f"Cannot write {path}: {exc}") from exc
+    log.info("Wrote start/shipment pairs to %s", path)
+
+
+def load_shipments(client_dir: Path, pharmcode: str) -> set[Step]:
+    """Upper-cased (status, substatus) values that mean "shipment" for ``pharmcode``.
+
+    ACTIVE/SHIPMENT always counts; ``journey_roles.json`` (written by ``discover``) adds the pharmacy's pair.
+
+    Raises:
+        JourneyError: If the file exists but cannot be read.
+    """
+    shipments = {SHIPMENT}
+    path = client_dir / "master_data" / ROLES_FILE
+    if not path.is_file():
+        return shipments
+    try:
+        entry = json.loads(path.read_text(encoding="utf-8")).get(pharmcode, {})
+        shipments |= {(status.upper(), sub.upper()) for status, sub in entry.get("shipment", [])}
+    except (OSError, ValueError, AttributeError, TypeError) as exc:
+        raise JourneyError(f"Cannot read {path}: {exc}. Regenerate it with 'discover -stf'.") from exc
+    return shipments
 
 
 # --------------------------------------------------------------------------- examples
 def load_examples(combo_keys: set[Step], path: Path | None = None) -> list[dict[str, Any]]:
     """Read a few master scenarios to show the LLM the expected style.
 
-    Only scenarios whose every step exists in ``combo_keys`` are returned. A missing or odd master
-    file just means no examples (logged).
+    Only scenarios whose every step exists in ``combo_keys`` (ignoring case) are returned. A missing or
+    odd master file just means no examples (logged).
     """
     path = path or ROOT_MASTER_DIR / JOURNEY_FILE
     try:
@@ -402,50 +550,48 @@ def load_examples(combo_keys: set[Step], path: Path | None = None) -> list[dict[
             continue
         entry = grouped.setdefault(cells[1], {"type": cells[1][:1], "description": cells[2], "steps": []})
         entry["steps"].append(f"{cells[3]}/{cells[4]}")
+    known = {_fold_step(k) for k in combo_keys}
     examples = []
     for cat in _EXAMPLE_CATEGORIES:
         entry = grouped.get(cat)
-        if entry and all(tuple(x.split("/", 1)) in combo_keys for x in entry["steps"]):
+        if entry and all(_fold_step(x.split("/", 1)) in known for x in entry["steps"]):
             examples.append(entry)
     log.debug("Using %d master example scenario(s)", len(examples))
     return examples
 
 
+def _fold_step(step: Any) -> Step:
+    return _fold(step[0]), _fold(step[1])
+
+
 # --------------------------------------------------------------------------- prompt
 SYSTEM_PROMPT = (
     "You are a specialty-pharmacy patient-status data designer. "
-    "You design realistic patient journeys as ordered lists of (status, substatus) pairs, "
+    "You design realistic patient journeys as ordered lists of status/substatus pair ids, "
     "using only the pairs you are given. Never invent pairs. "
     "You only return JSON text; you do not read, write or modify any file. "
     "Return valid JSON only."
 )
 
 _STATUS_MEANING = """\
-Status meanings:
+Status meanings (letter case does not matter):
 - PENDING: activity before or between dispenses (referral, benefits, prior auth, holds, outreach).
-- ACTIVE: activity to identify or support dispensing. ACTIVE/SHIPMENT is a shipment made to the patient; ACTIVE/READY means the Rx is ready but not yet sent.
+- ACTIVE: activity to identify or support dispensing.
 - DENIED: an insurance denial. It is NOT a termination, so something (appeal, other step) must follow it.
-- CANCELLED: services terminated when NO dispense occurred (no ACTIVE/SHIPMENT before it).
-- DISCONTINUED: services terminated when AT LEAST ONE dispense occurred (ACTIVE/SHIPMENT before it).\
+- CANCELLED: services terminated when NO dispense occurred (no shipment before it).
+- DISCONTINUED: services terminated when AT LEAST ONE dispense occurred (shipment before it).
+- Any other status is in-progress activity, like PENDING.\
 """
 
 
-def _combos_json(combos: list[Combo]) -> str:
-    """JSON list of status/substatus combinations (with purpose and valid pharmcodes) for the prompt."""
-    return json.dumps(
-        [{"status": c.status, "substatus": c.substatus, "purpose": c.purpose, "valid_for": sorted(c.sps)} for c in combos],
-        indent=1,
-    )
-
-
 _OUTPUT_FORMAT = """\
-Return exactly this JSON structure:
+Return exactly this JSON structure ("steps" are pair ids from the two lists):
 {
   "scenarios": [
     {
       "type": "A",
       "description": "Short description of the journey",
-      "steps": ["PENDING/NEW", "PENDING/BENEFITS", "ACTIVE/READY", "ACTIVE/SHIPMENT"]
+      "steps": [1, 4, 9]
     }
   ]
 }
@@ -453,10 +599,19 @@ Return JSON only. No Markdown or explanations.\
 """
 
 
-def _rules(sp_label: str, with_ten: bool, max_journeys: int) -> str:
+def _rules(sp: str, start: int, shipment: int | None, with_ten: bool, max_journeys: int) -> str:
     """Rules section of the journey prompt; ``with_ten`` adds the required long-therapy journey."""
+    if shipment is None:
+        types = "  C = ends CANCELLED. This pharmacy has no shipment pair, so every journey is type C."
+    else:
+        types = (
+            f"  C = ends CANCELLED, does not contain the shipment pair (id {shipment}).\n"
+            f"  D = ends DISCONTINUED, contains the shipment pair (id {shipment}) before it.\n"
+            f"  A = still active: its last step has status ACTIVE, and it contains the shipment pair (id {shipment})."
+        )
+    once = "" if start == shipment else f" and id {start} appears nowhere else"
     ten = (
-        f"- Include exactly one type A journey with EXACTLY {REQUIRED_SHIPMENTS} ACTIVE/SHIPMENT steps "
+        f"- Include exactly one type A journey with the shipment pair EXACTLY {REQUIRED_SHIPMENTS} times "
         "(long-term therapy, patient still active).\n"
         if with_ten
         else ""
@@ -464,74 +619,76 @@ def _rules(sp_label: str, with_ten: bool, max_journeys: int) -> str:
     return f"""\
 Rules:
 - "type" is C, D or A, decided by how the journey ends:
-  C = ends CANCELLED, contains no ACTIVE/SHIPMENT step.
-  D = ends DISCONTINUED, contains at least one ACTIVE/SHIPMENT step before it.
-  A = still active: its last step has status ACTIVE, and it contains at least one ACTIVE/SHIPMENT step.
-- Every journey starts with PENDING/NEW and PENDING/NEW appears nowhere else.
-- Only use (status, substatus) pairs from the two lists. Spell them exactly as listed.
-- CANCELLED / DISCONTINUED steps may only come at the end (one, or a short run of terminal steps such as INSURANCE_OON then TRANSFER_SP). Never put anything but terminal steps of the same status after one.
-- Every pair in the "must use" list must appear in at least one journey. Use the "supporting" pairs for the other steps.
-- Follow realistic order: benefits before prior auth, READY before the first shipment, appeal after a denial, holds resolved by later shipments, and so on.
+{types}
+- Every journey starts with id {start}{once}.
+- Only use ids from the two lists.
+- CANCELLED / DISCONTINUED steps may only come at the end (one, or a short run of terminal steps of the same status). Never put anything else after one.
+- Every id in the "must use" list must appear in at least one journey. Use the "supporting" pairs for the other steps.
+- Follow realistic order: benefits before prior auth, ready before the first shipment, appeal after a denial, holds resolved by later shipments, and so on.
 - Be varied: different reasons and lengths (most 4 to 12 steps). Return at most {max_journeys} journeys, fewer if the "must use" pairs fit in fewer.
 - Every description is one plain sentence under 100 characters, without the "|" character or line breaks.
-{ten}- Pharmacy: {sp_label}\
+{ten}- Pharmacy: all pairs below are valid for {sp}.\
 """
 
 
 def build_prompt(
     batch: list[Combo],
     supporting: list[Combo],
-    sp_codes: list[str],
+    sp: str,
+    ids: dict[Step, int],
+    roles: Roles,
     examples: list[dict[str, Any]] | None = None,
     with_ten: bool = False,
 ) -> str:
-    """Build one generation prompt for a batch of pairs that share the same SP availability.
+    """Build one generation prompt for a batch of pairs of one pharmacy.
 
-    Only status data is included. Keeping a batch to one SP group means the model never has to mix
-    pharmacy rules, and keeping it small keeps each reply well under the output-token cap.
+    Pairs are referred to by id, so the model cannot alter a client value. Only status data is included.
 
     Args:
-        batch: Pairs that must be used (all valid for the same set of pharmacies).
-        supporting: Other pairs valid for those pharmacies, usable as filler steps.
-        sp_codes: Pharmacy codes from the config.
+        batch: Pairs that must be used.
+        supporting: The pharmacy's other pairs, usable as filler steps.
+        sp: Pharmacy the journeys are for.
+        ids: Prompt id of every pair.
+        roles: Start and shipment pairs.
         examples: Master scenarios from ``load_examples`` (style/format only; may be empty).
         with_ten: Also ask for the journey with ``REQUIRED_SHIPMENTS`` shipments.
     """
-    sps = batch[0].sps
-    if len(sps) == len(sp_codes):
-        sp_label = "all listed pairs are valid for every pharmacy, so these journeys apply to every pharmacy."
-    else:
-        sp_label = f"these pairs are valid only for {', '.join(sorted(sps))}; this journey applies to {', '.join(sorted(sps))} only."
-    example_text = ""
-    if examples:
-        example_text = "Example journeys (style and format only):\n" + "\n".join(json.dumps(e) for e in examples) + "\n\n"
+    start = ids[roles.starts[sp]]
+    shipment = ids[roles.shipments[sp]] if sp in roles.shipments else None
+    usable = {_fold_step(c.key): ids[c.key] for c in (*supporting, *batch)}
+    shown = []
+    for example in examples or []:
+        steps = [usable.get(_fold_step(x.split("/", 1))) for x in example["steps"]]
+        if None not in steps and steps[0] == start:
+            shown.append(json.dumps({**example, "steps": steps}))
+    example_text = "Example journeys (style and format only):\n" + "\n".join(shown) + "\n\n" if shown else ""
     return f"""\
 Design synthetic patient journeys for a specialty-pharmacy status feed.
 
 {_STATUS_MEANING}
 
 "must use" pairs:
-{_combos_json(batch)}
+{_pairs_json(batch, ids)}
 
 "supporting" pairs:
-{_combos_json(supporting)}
+{_pairs_json(supporting, ids)}
 
-{_rules(sp_label, with_ten, BATCH_MAX_JOURNEYS)}
+{_rules(sp, start, shipment, with_ten, BATCH_MAX_JOURNEYS)}
 
 {example_text}{_OUTPUT_FORMAT}
 """
 
 
-def next_batch(missing: list[Combo], all_combos: list[Combo]) -> tuple[list[Combo], list[Combo]]:
-    """Pick the next batch of uncovered pairs and the supporting pairs for it.
+def next_batch(missing: list[Combo], all_combos: list[Combo], sp_codes: list[str]) -> tuple[str, list[Combo], list[Combo]]:
+    """Pick the pharmacy, the next batch of uncovered pairs and the supporting pairs for it.
 
-    The batch holds up to ``BATCH_SIZE`` pairs that share the SP set of the first uncovered pair.
-    Supporting pairs are all other pairs valid for at least those pharmacies.
+    The pharmacy is the first configured one that has the first uncovered pair; the batch holds up to
+    ``BATCH_SIZE`` of its uncovered pairs, and supporting pairs are all its other pairs.
     """
-    sps = missing[0].sps
-    batch = [c for c in missing if c.sps == sps][:BATCH_SIZE]
-    supporting = [c for c in all_combos if c not in batch and c.sps >= sps]
-    return batch, supporting
+    sp = next(s for s in sp_codes if s in missing[0].sps)
+    batch = [c for c in missing if sp in c.sps][:BATCH_SIZE]
+    supporting = [c for c in all_combos if c not in batch and sp in c.sps]
+    return sp, batch, supporting
 
 
 # --------------------------------------------------------------------------- validate
@@ -548,62 +705,46 @@ def _load_json(text: str) -> Any:
         raise ValueError(f"not valid JSON ({exc})") from exc
 
 
-def common_sps(steps: tuple[Step, ...], by_key: dict[Step, Combo]) -> frozenset[str]:
-    """Pharmacies for which every step of the journey is valid."""
-    sets = [by_key[s].sps for s in steps]
-    return frozenset.intersection(*sets)
-
-
-def _validate_scenario(sc: Scenario, where: str, by_key: dict[Step, Combo], sp_codes: list[str]) -> None:
+def _validate_scenario(sc: Scenario, where: str, roles: Roles) -> None:
     """Raise ValueError if the journey breaks a structural rule."""
-    unknown = [s for s in sc.steps if s not in by_key]
-    if unknown:
-        raise ValueError(f"{where}: pair(s) not in status_map: {unknown}")
-    if sc.steps[0] != NEW:
-        raise ValueError(f"{where}: must start with PENDING/NEW, starts with {sc.steps[0]}")
-    if any(s == NEW for s in sc.steps[1:]):
-        raise ValueError(f"{where}: PENDING/NEW may only be the first step")
+    start, shipment = roles.starts[sc.sp], roles.shipments.get(sc.sp)
+    if sc.steps[0] != start:
+        raise ValueError(f"{where}: must start with {'/'.join(start)}, starts with {'/'.join(sc.steps[0])}")
+    if start != shipment and start in sc.steps[1:]:
+        raise ValueError(f"{where}: {'/'.join(start)} may only be the first step")
 
-    first_terminal = next((i for i, s in enumerate(sc.steps) if s[0] in TERMINAL), None)
-    if first_terminal is not None:
-        tail = sc.steps[first_terminal:]
-        if any(s[0] != tail[0][0] for s in tail):
-            raise ValueError(f"{where}: only {tail[0][0]} steps may follow a {tail[0][0]} step")
+    statuses = [s[0].upper() for s in sc.steps]
+    first_terminal = next((i for i, s in enumerate(statuses) if s in TERMINAL), None)
+    if first_terminal is not None and any(s != statuses[first_terminal] for s in statuses[first_terminal:]):
+        raise ValueError(f"{where}: only {statuses[first_terminal]} steps may follow a {statuses[first_terminal]} step")
 
     final = TYPE_FINAL_STATUS[sc.type]
-    if sc.steps[-1][0] != final:
+    if statuses[-1] != final:
         raise ValueError(f"{where}: type {sc.type} must end with status {final}, ends with {sc.steps[-1][0]}")
     if sc.type == "A" and first_terminal is not None:
         raise ValueError(f"{where}: type A must not contain CANCELLED/DISCONTINUED steps")
     if sc.type == "C" and sc.shipments:
-        raise ValueError(f"{where}: type C (cancelled) must not contain ACTIVE/SHIPMENT")
+        raise ValueError(f"{where}: type C (cancelled) must not contain the shipment pair")
     if sc.type in ("D", "A") and not sc.shipments:
-        raise ValueError(f"{where}: type {sc.type} must contain at least one ACTIVE/SHIPMENT")
-    if sc.type == "D":
-        # a terminal step must come after a shipment, never before
-        if first_terminal is None or SHIPMENT not in sc.steps[:first_terminal]:
-            raise ValueError(f"{where}: type D needs an ACTIVE/SHIPMENT before the DISCONTINUED step")
-
-    sps = common_sps(sc.steps, by_key)
-    if len(sps) != len(sp_codes) and len(sps) != 1:
-        raise ValueError(
-            f"{where}: steps are valid for {sorted(sps) or 'no pharmacy'} in common; "
-            f"must be all of {sp_codes} or exactly one"
-        )
+        raise ValueError(f"{where}: type {sc.type} must contain the shipment pair")
+    if sc.type == "D" and shipment not in sc.steps[:first_terminal]:
+        raise ValueError(f"{where}: type D needs a shipment before the DISCONTINUED step")
 
 
 def parse_and_validate(
     text: str,
-    by_key: dict[Step, Combo],
-    sp_codes: list[str],
+    by_id: dict[int, Combo],
+    sp: str,
+    roles: Roles,
     require_ten: bool,
 ) -> list[Scenario]:
     """Parse LLM output into validated scenarios. Raises ValueError (=> retry) on any problem.
 
     Args:
         text: Raw model response (JSON, optionally in a Markdown fence).
-        by_key: Valid combinations keyed by (status, substatus).
-        sp_codes: Pharmacy codes from the config.
+        by_id: The pharmacy's pairs keyed by prompt id.
+        sp: Pharmacy the journeys are for.
+        roles: Start and shipment pairs.
         require_ten: Also require a journey with exactly ``REQUIRED_SHIPMENTS`` shipments.
 
     Returns:
@@ -633,16 +774,13 @@ def parse_and_validate(
         raw_steps = raw.get("steps")
         if not isinstance(raw_steps, list) or not raw_steps:
             raise ValueError(f"{where}.steps must be a non-empty list")
-        steps: list[Step] = []
-        for j, s in enumerate(raw_steps):
-            if isinstance(s, str):
-                s = s.split("/", 1)
-            if not (isinstance(s, (list, tuple)) and len(s) == 2 and all(isinstance(x, str) for x in s)):
-                raise ValueError(f'{where}.steps[{j}] must be a "STATUS/SUBSTATUS" string, got {s!r}')
-            steps.append((s[0].strip().upper(), s[1].strip().upper()))
+        bad = [s for s in raw_steps if not isinstance(s, int) or s not in by_id]
+        if bad:
+            raise ValueError(f"{where}.steps: not pair ids from the lists: {bad[:5]}")
+        steps = tuple(by_id[s].key for s in raw_steps)
 
-        sc = Scenario(stype, desc, tuple(steps))
-        _validate_scenario(sc, where, by_key, sp_codes)
+        sc = Scenario(stype, desc, steps, sp, steps.count(roles.shipments.get(sp)))
+        _validate_scenario(sc, where, roles)
         if (sc.type, sc.steps) in seen:
             log.warning("%s duplicates an earlier journey; dropped", where)
             continue
@@ -650,7 +788,7 @@ def parse_and_validate(
         out.append(sc)
 
     if require_ten and not any(sc.shipments == REQUIRED_SHIPMENTS for sc in out):
-        raise ValueError(f"no journey has exactly {REQUIRED_SHIPMENTS} ACTIVE/SHIPMENT steps")
+        raise ValueError(f"no journey has exactly {REQUIRED_SHIPMENTS} shipments")
     return out
 
 
@@ -661,15 +799,27 @@ def uncovered(scenarios: list[Scenario], combos: list[Combo]) -> list[Combo]:
 
 
 # --------------------------------------------------------------------------- render
+def _pharmcode(sc: Scenario, by_key: dict[Step, Combo], sp_codes: list[str], roles: Roles) -> str:
+    """``ALL`` when the journey is equally valid for every pharmacy, else the pharmacy it was made for."""
+    for sp in sp_codes:
+        if (
+            any(sp not in by_key[s].sps for s in sc.steps)
+            or roles.starts.get(sp) != sc.steps[0]
+            or sc.steps.count(roles.shipments.get(sp)) != sc.shipments
+        ):
+            return sc.sp
+    return "ALL"
+
+
 def build_rows(
-    scenarios: list[Scenario], by_key: dict[Step, Combo], sp_codes: list[str], use_codes: bool = False
+    scenarios: list[Scenario], by_key: dict[Step, Combo], sp_codes: list[str], roles: Roles, use_codes: bool = False
 ) -> list[str]:
     """Render scenarios as pipe-delimited rows (without header) in master-file format.
 
     Order is all C journeys, then D, then A. Category ids are numbered per type (``C01``...),
-    ``id`` is contiguous from 1, and ``pharmcode`` is ``ALL`` or the single pharmacy valid for every
-    step. By default ``status``/``substatus`` hold the names and ``statuscode``/``substatuscode`` are
-    blank; with ``use_codes`` the codes from the sheet are written and the name columns are blank.
+    ``id`` is contiguous from 1, and ``pharmcode`` is ``ALL`` or one pharmacy. By default
+    ``status``/``substatus`` hold the sheet values and ``statuscode``/``substatuscode`` are blank; with
+    ``use_codes`` the codes from the sheet are written and the name columns are blank.
 
     Raises:
         JourneyError: If ``use_codes`` and a used pair has no code in the sheet.
@@ -680,8 +830,7 @@ def build_rows(
     for sc in ordered:
         counters[sc.type] += 1
         category = f"{sc.type}{counters[sc.type]:02d}"
-        sps = common_sps(sc.steps, by_key)
-        pharmcode = "ALL" if len(sps) == len(sp_codes) else next(iter(sps))
+        pharmcode = _pharmcode(sc, by_key, sp_codes, roles)
         for status, sub in sc.steps:
             combo = by_key[(status, sub)]
             if use_codes:
@@ -774,6 +923,8 @@ def run_journey(client: str, client_dir: Path, force: bool = False, use_codes: b
         raise JourneyError(f"LLM configuration problem: {exc}") from exc
 
     combos = normalize_status_map(rows, sp_codes, llm)
+    roles = pick_roles(combos, sp_codes, llm)
+    ids = {c.key: i for i, c in enumerate(combos, start=1)}
     by_key = {c.key: c for c in combos}
     if use_codes:
         no_code = [c for c in combos if not c.status_code or not c.substatus_code]
@@ -788,24 +939,28 @@ def run_journey(client: str, client_dir: Path, force: bool = False, use_codes: b
         examples = load_examples(set(by_key))
         scenarios: list[Scenario] = []
         stalled = 0
-        for round_no in range(1, MAX_ROUNDS + 1):
+        need_ten = bool(roles.shipments)
+        max_rounds = max(MAX_ROUNDS, 2 * math.ceil(len(combos) / BATCH_SIZE))
+        for round_no in range(1, max_rounds + 1):
             missing = uncovered(scenarios, combos)
             if not missing:
                 break
-            batch, supporting = next_batch(missing, combos)
-            first = not scenarios  # the first request must also deliver the long (10-shipment) journey
+            sp, batch, supporting = next_batch(missing, combos, sp_codes)
+            with_ten = need_ten and sp in roles.shipments and roles.starts[sp] != roles.shipments[sp]
             log.info(
-                "Request %d: %d pair(s) uncovered, asking for %d (%s): %s",
-                round_no, len(missing), len(batch), "/".join(sorted(batch[0].sps)),
+                "Request %d of at most %d: %d pair(s) uncovered, asking for %d (%s): %s",
+                round_no, max_rounds, len(missing), len(batch), sp,
                 ", ".join(f"{c.status}/{c.substatus}" for c in batch),
             )
+            by_id = {ids[c.key]: c for c in (*batch, *supporting)}
             extra = llm.complete(
                 SYSTEM_PROMPT,
-                build_prompt(batch, supporting, sp_codes, examples if first else None, with_ten=first),
-                lambda t, first=first: parse_and_validate(t, by_key, sp_codes, require_ten=first),
+                build_prompt(batch, supporting, sp, ids, roles, examples, with_ten=with_ten),
+                lambda t, by_id=by_id, sp=sp, with_ten=with_ten: parse_and_validate(t, by_id, sp, roles, with_ten),
             )
-            known = {(s.type, s.steps) for s in scenarios}
-            scenarios += [s for s in extra if (s.type, s.steps) not in known]
+            need_ten = need_ten and not with_ten
+            known = {(s.type, s.steps, s.sp) for s in scenarios}
+            scenarios += [s for s in extra if (s.type, s.steps, s.sp) not in known]
             now_missing = uncovered(scenarios, combos)
             stalled = stalled + 1 if len(now_missing) >= len(missing) else 0
             log.info("Request %d: %d journey(s) in total, %d pair(s) still uncovered", round_no, len(scenarios), len(now_missing))
@@ -825,8 +980,9 @@ def run_journey(client: str, client_dir: Path, force: bool = False, use_codes: b
             + ". Nothing written."
         )
 
-    lines = build_rows(scenarios, by_key, sp_codes, use_codes)
+    lines = build_rows(scenarios, by_key, sp_codes, roles, use_codes)
     write_journey_file(path, lines)
+    save_roles(path.with_name(ROLES_FILE), roles, by_key)
     log.info(
         "patient journey generation done: %d journey(s), %d row(s) in %.2fs",
         len(scenarios), len(lines), time.perf_counter() - t0,

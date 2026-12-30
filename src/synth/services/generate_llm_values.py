@@ -14,10 +14,11 @@ from __future__ import annotations
 import json
 import logging
 from datetime import datetime
-from typing import Any
+from typing import Any, Collection
 
 from synth.services.fieldnames import canon, field_key
 from synth.services.generate_master import GenerateError
+from synth.services.generate_sp_status import DEFAULT_SHIPMENTS
 from synth.services.metadata import STATUS_KEYS, _load_json
 from synth.services.value_check import violation
 from synth.utils.llm import LazyLLM, LLMConfigError, LLMError
@@ -114,7 +115,10 @@ def _parse_pools(text: str, batch: list[str], fields: dict[str, dict[str, Any]],
     return result
 
 
-def _fill_blanks(header: list[str], rows: list[list[str]], fields: dict[str, dict[str, Any]], llm: LazyLLM, now: datetime) -> None:
+def _fill_blanks(
+    header: list[str], rows: list[list[str]], fields: dict[str, dict[str, Any]], llm: LazyLLM, now: datetime,
+    shipments: Collection[tuple[str, str]],
+) -> None:
     keys = {field_key(n): i for i, n in enumerate(header)}
     st, sub, pid = keys.get("statuscode"), keys.get("substatus", keys.get("substatuscode")), keys.get("sppatientid")
     blank = [
@@ -122,7 +126,7 @@ def _fill_blanks(header: list[str], rows: list[list[str]], fields: dict[str, dic
         if not fields[n].get("master_field") and field_key(n) not in COMPUTED_KEYS and not any(r[i] for r in rows)
     ]
     upper = lambda row, i: "" if i is None else row[i].upper()  # noqa: E731
-    full = [upper(r, st) == "ACTIVE" and upper(r, sub) == "SHIPMENT" for r in rows]
+    full = [(upper(r, st), upper(r, sub)) in shipments for r in rows]
     # Without an ACTIVE/SHIPMENT row, a field no status marks as required/optional-to-send stays blank.
     wanted = [n for n in blank if any(full) or fields[n].get("required_for", True)]
     if blank:
@@ -221,10 +225,14 @@ def _replace_invalid(header: list[str], rows: list[list[str]], fields: dict[str,
     pending: list[Bad] = []
     counts: dict[str, int] = {}
     for i, name in enumerate(header):
-        check = field_key(name) not in JOURNEY_KEYS
+        # client status values are never replaced, even when they break the metadata (e.g. its length)
+        journey = field_key(name) in JOURNEY_KEYS or str(fields[name].get("master_field")).startswith("patient_journey.")
         for value in dict.fromkeys(r[i] for r in rows):
-            why = violation(value, fields[name], check)
+            why = violation(value, fields[name], not journey)
             if not why:
+                continue
+            if journey:
+                log.warning("%s: client value %r is %s; kept as is", name, value, why)
                 continue
             counts[name] = counts.get(name, 0) + 1
             fixed = _same_ignoring_case(value, fields[name])
@@ -262,14 +270,17 @@ def _replace_invalid(header: list[str], rows: list[list[str]], fields: dict[str,
     )
 
 
-def complete_rows(header: list[str], rows: list[list[str]], fields: dict[str, dict[str, Any]], llm: LazyLLM, now: datetime) -> None:
+def complete_rows(
+    header: list[str], rows: list[list[str]], fields: dict[str, dict[str, Any]], llm: LazyLLM, now: datetime,
+    shipments: Collection[tuple[str, str]] = DEFAULT_SHIPMENTS,
+) -> None:
     """Fill the blank fields and replace invalid values in ``rows`` (in place).
 
     Raises:
         GenerateError: If the LLM is needed but not configured, or cannot give valid values.
     """
     try:
-        _fill_blanks(header, rows, fields, llm, now)
+        _fill_blanks(header, rows, fields, llm, now, shipments)
         _replace_invalid(header, rows, fields, llm)
     except LLMConfigError as exc:
         raise GenerateError(str(exc)) from exc

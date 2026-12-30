@@ -15,7 +15,7 @@ from synth.services import store
 from synth_web.auth import LoginLimiter
 from synth_web.db import Database
 from synth_web.jobs import JobManager
-from synth_web.routes import accounts, clients, config, files, master, metadata, runs
+from synth_web.routes import accounts, clients, config, files, generated, master, metadata, runs
 
 DB_PATH = Path("synth_web.db")
 # web/dist of the source checkout this package is installed from; SYNTH_WEB_DIST overrides it
@@ -65,7 +65,7 @@ def create_app(db_path: Path = DB_PATH, secure_cookies: bool = True, max_concurr
             response.headers["Cache-Control"] = "no-store"
         return response
 
-    for module in (accounts, clients, config, runs, metadata, master, files):
+    for module in (accounts, clients, config, runs, metadata, master, files, generated):
         app.include_router(module.router)
 
     dist = Path(os.getenv("SYNTH_WEB_DIST", DEFAULT_DIST)).resolve()

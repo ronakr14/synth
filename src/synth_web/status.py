@@ -13,6 +13,7 @@ from synth_web.db import Database
 from synth_web.workspace import read_pipe
 
 SP_STATUS = "sp_status"
+GENERATED = (SP_STATUS, "control_totals", "inventory")  # filetypes generate supports; only sp_status needs a mapping
 
 
 def _filled(config: dict, key: str, client_dir: Path) -> str:
@@ -150,17 +151,18 @@ def pipeline(client: str, client_dir: Path, db: Database) -> dict[str, Any]:
     else:
         steps.append(_step("testcase", "Test cases", "done", f"{len(have)} file(s)"))
 
-    sp = [t for t in targets if t.filetype.casefold() == SP_STATUS]
+    supported = [t for t in targets if t.filetype.casefold() in GENERATED]
     outputs = {
-        t: [p for p in (client_dir / "output").glob(f"{t.label}_*.txt") if "_edited_" not in p.name] for t in sp
+        t: [p for p in (client_dir / "output").glob(f"{t.label}_*.txt") if "_edited_" not in p.name] for t in supported
     }
-    ready = [t for t in sp if t in built and summaries[t]["mapped"]]
+    ready = [t for t in supported if t in built and (t.filetype.casefold() != SP_STATUS or summaries[t]["mapped"])]
     if not ready:
         steps.append(_step("generate", "Generate", "blocked",
-                           "Needs mapped sp_status metadata" if sp else "No sp_status file is configured"))
+                           "Needs metadata (sp_status also needs mapping)" if supported
+                           else "No sp_status, control_totals or inventory file is configured"))
     elif not all(outputs.values()):
         steps.append(_step("generate", "Generate", "not_started",
-                           f"{sum(1 for v in outputs.values() if v)} of {len(sp)} file(s) generated"))
+                           f"{sum(1 for v in outputs.values() if v)} of {len(supported)} file(s) generated"))
     elif any(_mtime(paths[t]) > max(map(_generated_at, outputs[t])) for t in ready):
         steps.append(_step("generate", "Generate", "stale", "Metadata changed after the last generated file"))
     else:

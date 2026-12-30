@@ -25,6 +25,9 @@ _INT_FIELDS = ("quantity", "daysupply")
 _STR_FIELDS = ("unitmeasure", "transtype", "medication")
 _ROW_FIELDS = ("product", "ndc", *_INT_FIELDS, *_STR_FIELDS)
 DEFAULT_TRANSTYPE = "COM"
+DEFAULT_QUANTITY = 1
+DEFAULT_DAYSUPPLY = 1
+DEFAULT_UNITMEASURE = "tablet"
 _PLACEHOLDER_PREFIXES = ("add ", "inbound excel requirement path", "outbound excel requirement path", "main excel requriement path")
 
 
@@ -266,9 +269,10 @@ def parse_and_validate(text: str) -> list[dict[str, Any]]:
 
     Accepts JSON optionally wrapped in a Markdown fence. Checks: non-empty product,
     11-digit NDC, quantity/daysupply integer-or-null, other fields string-or-null,
-    and no '|' / line breaks in text. Defaults are applied here, in code: transtype
-    -> 'COM', medication -> product name. Duplicate (product, ndc, transtype) rows
-    keep the first occurrence; unexpected keys are dropped with a warning.
+    and no '|' / line breaks in text. Defaults are applied here, in code: quantity
+    -> 1, daysupply -> 1, unitmeasure -> 'tablet', transtype -> 'COM', medication
+    -> product name. Duplicate (product, ndc, transtype) rows keep the first
+    occurrence; unexpected keys are dropped with a warning.
 
     Args:
         text: Raw model response.
@@ -328,6 +332,12 @@ def parse_and_validate(text: str) -> list[dict[str, Any]]:
             if v:
                 _check_text(v, f"{where}.{f}")
             row[f] = v or None
+
+        for f, default in (("quantity", DEFAULT_QUANTITY), ("daysupply", DEFAULT_DAYSUPPLY),
+                           ("unitmeasure", DEFAULT_UNITMEASURE)):
+            if row[f] is None:  # not a falsiness check: a 0 from the source is kept
+                log.debug("%s/%s: %s not in source; defaulting to %s", product, ndc, f, default)
+                row[f] = default
 
         if not row["transtype"]:
             log.debug("%s/%s: transtype not in source; defaulting to %s", product, ndc, DEFAULT_TRANSTYPE)

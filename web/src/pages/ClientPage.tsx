@@ -16,7 +16,7 @@ interface Context {
 export const useClient = () => useOutletContext<Context>()
 
 const TABS = [
-  ['', 'Pipeline'], ['setup', 'Setup'], ['mapping', 'Mapping'], ['data', 'Master data'], ['files', 'Files'], ['runs', 'Runs'],
+  ['', 'Pipeline'], ['setup', 'Setup'], ['mapping', 'Mapping'], ['data', 'Master data'], ['files', 'Files'], ['runs', 'Runs'], ['generated', 'Generated files'],
 ]
 
 export function ClientPage() {

@@ -216,15 +216,17 @@ def metadata(
 def generate(
     client: str = typer.Option(..., "--client", "-c", help="Client name"),
     pharmcode: str = typer.Option(None, "--pharmcode", "-ph", help="Pharmacy code, e.g. WSP (default: all)"),
-    filetype: str = typer.Option(None, "--filetype", "-ft", help="File type, e.g. sp_status (default: all under 'ib'; only sp_status is supported)"),
+    filetype: str = typer.Option(None, "--filetype", "-ft", help="File type: sp_status, control_totals or inventory (default: all under 'ib')"),
     product: str = typer.Option(None, "--product", "-p", help="Product key under 'ib' in config.yaml (default: all)"),
     inbound: bool = typer.Option(False, "--inbound", "-i", help="Generate inbound files (default)"),
     outbound: bool = typer.Option(False, "--outbound", "-o", help="Generate outbound files (not implemented yet)"),
     testcase: str = typer.Option(None, "--testcase", "-tc", help="Invalid data for ingestion tests: validation or schema (process, custom: next phase)"),
 ) -> None:
-    """Generate inbound sp_status files. Without -tc the data is valid:
-    clients/<client>/output/<pharmcode>_<filetype>_<product>_<yyyymmddhhmmss>.txt, one row per journey step.
-    The context file is created if it is missing.
+    """Generate inbound sp_status, control_totals and inventory files. Without -tc the data is valid:
+    clients/<client>/output/<pharmcode>_<filetype>_<product>_<yyyymmddhhmmss>.txt. sp_status has one row per journey
+    step (the context file is created if it is missing); control_totals has one row per product NDC with made-up
+    totals for the previous month; inventory has one row per pharmacy location and product NDC with made-up
+    quantities for the previous day.
 
     -tc validation writes one row per test case; -tc schema writes five files with one layout violation each.
     Both need the validation test case file from the 'testcase' command.

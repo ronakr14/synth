@@ -29,8 +29,9 @@ when the cookie is not marked `Secure`, which is what `serve` does without a cer
 | Setup | Upload requirement workbooks, choose sheets, list pharmacy codes and inbound files (writes `config.yaml`) |
 | Mapping | Review the field to master field mapping. Double-click to edit, tick rows and approve to clear review notes |
 | Master data | Client-specific rows; a file without rows uses the shared `master_files/master_data` |
-| Files | View, filter, edit and download `config.yaml`, generated files, test cases, context and metadata |
+| Files | View, filter, edit and download `config.yaml`, test cases, context and metadata |
 | Runs | History, live log, errors with a suggested fix, cancel, run again |
+| Generated files | Filter by pharmacy code, file type, product, test case type, name and date; open, edit, download, delete and restore |
 | Users | Administrators add, disable and reset users |
 
 Rules:
@@ -56,6 +57,8 @@ Every column has a tick-list filter. Tick rows (the header box takes only the fi
 | Context | Cells and rows. Ids come from lists; choosing a scenario sets `scenarios_sequence` |
 | Metadata | View only here; edit on the Mapping tab |
 
+- **Delete** on the Generated files tab hides a file by renaming it to `<name>.deleted`; **Show deleted** lists those
+  files and restores them. A validation file and its test case map are deleted and restored together.
 - Edited generated files are not checked against the metadata again.
 - Lines you do not touch are written back unchanged, so `-tc schema` files stay broken in the intended way.
 - `testcase --force` and **Rebuild context** replace manual edits.

@@ -30,7 +30,7 @@ const WORKBOOKS: [Kind, keyof Config, string, string][] = [
   ['ib', 'ib_requirement', 'Inbound requirement', 'Field layouts of the files you receive'],
   ['ob', 'ob_requirement', 'Outbound requirement', 'Optional: outbound is not supported yet'],
 ]
-const FILETYPES = ['sp_status', 'sp_dispense', 'hub_status', 'hub_dispense', 'spp', 'hub']
+const FILETYPES = ['sp_status', 'control_totals', 'inventory', 'sp_dispense', 'hub_status', 'hub_dispense', 'spp', 'hub']
 const STEPS = ['Workbooks', 'Sheets', 'Pharmacies and files', 'Review']
 
 export function Setup() {

@@ -8,7 +8,7 @@ import { confirm } from '../ui'
 import type { FileEntry } from './types'
 
 const FOLDERS: [string, string][] = [
-  ['config', 'Config'], ['output', 'Generated files'], ['testcase', 'Test cases'], ['context', 'Context'],
+  ['config', 'Config'], ['testcase', 'Test cases'], ['context', 'Context'],
   ['metadata/inbound', 'Metadata'],
 ]
 

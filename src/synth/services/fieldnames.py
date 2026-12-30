@@ -16,6 +16,7 @@ ALIASES: dict[str, str] = {
     "transactionid": "sptransactionid",
     "transactionsequenceno": "transseq",
     "ndc": "ndcnumber",
+    "productndccode": "ndcnumber",
     "dayssupply": "daysupply",
     "materialsshipped": "materialssent",
     "dateshipped": "shipdate",

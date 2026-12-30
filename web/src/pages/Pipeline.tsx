@@ -22,7 +22,7 @@ export function Pipeline() {
 
   return (
     <Stack maw={900}>
-      {!next && <Alert color="green">Everything is up to date. Download the results from the Files tab.</Alert>}
+      {!next && <Alert color="green">Everything is up to date. Download the results from the Generated files tab.</Alert>}
       {pipeline.steps.map((step, i) => {
         const busy = step.state === 'running' || step.state === 'queued'
         return (
@@ -44,7 +44,7 @@ export function Pipeline() {
                   <Button component={Link} to={`${base}/mapping?filter=review`} color="yellow">Review</Button>
                 )}
                 {step.key === 'generate' && step.state === 'done' && (
-                  <Button component={Link} to={`${base}/files`} variant="light">Files</Button>
+                  <Button component={Link} to={`${base}/generated`} variant="light">Generated files</Button>
                 )}
                 {step.key === 'setup' ? (
                   <Button component={Link} to={`${base}/setup`} variant={step === next ? 'filled' : 'light'}>
